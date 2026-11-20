@@ -85,13 +85,20 @@ export function matchBasket(itemName, baskets) {
   return hit ? hit.id : null;
 }
 
-// cols: { email, item, qty?, name?, first?, last? } -> column headers in the export.
+// cols: { email, item, qty?, name?, first?, last?, status? } -> column headers in the export.
+// `email` is the buyer key column; Zeffy's entry list has no email, so it may be a phone column.
+// Rows whose status isn't "Active" (refunded, cancelled) are skipped and counted.
 export function tallyPurchases(rows, cols, baskets) {
   const buyers = new Map();
   const problems = [];
+  let skipped = 0;
 
   rows.forEach((row, index) => {
     const line = index + 2; // +1 for header, +1 for 1-based
+    if (cols.status && normalize(row[cols.status] ?? "") !== "active") {
+      skipped += 1;
+      return;
+    }
     const email = normalize(row[cols.email] ?? "");
     const basketId = matchBasket(row[cols.item] ?? "", baskets);
     const qty = cols.qty ? Number.parseInt(row[cols.qty], 10) : 1;
@@ -108,7 +115,7 @@ export function tallyPurchases(rows, cols, baskets) {
     buyers.set(email, { ...existing, paid });
   });
 
-  return { buyers, problems };
+  return { buyers, problems, skipped };
 }
 
 // Returns Map<basketId, [{ name, email, entries, source }]>

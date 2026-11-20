@@ -55,6 +55,22 @@ test("tallyPurchases groups by email, sums quantities, and reports unknown items
   assert.equal(problems.length, 1);
 });
 
+test("tallyPurchases skips refunded/cancelled rows and keys buyers by phone when there is no email", () => {
+  // Shape of Zeffy's real entry-list export (one row per entry, no email column).
+  const rows = [
+    { "Buyer first name": "Steven", "Buyer last name": "Rossi", "Entry type": "Strategy Showcase", Status: "Active", "Phone Number": "15085550100" },
+    { "Buyer first name": "Steven", "Buyer last name": "Rossi", "Entry type": "Strategy Showcase", Status: "Active", "Phone Number": "15085550100" },
+    { "Buyer first name": "Ref", "Buyer last name": "Unded", "Entry type": "Little Gamers", Status: "Refunded", "Phone Number": "15085550101" },
+  ];
+  const cols = { email: "Phone Number", first: "Buyer first name", last: "Buyer last name", item: "Entry type", status: "Status" };
+  const { buyers, problems, skipped } = tallyPurchases(rows, cols, BASKETS);
+  assert.equal(problems.length, 0);
+  assert.equal(skipped, 1);
+  assert.equal(buyers.size, 1);
+  assert.deepEqual(buyers.get("15085550100").paid, { "strategy-showcase": 2 });
+  assert.equal(buyers.get("15085550100").name, "Steven Rossi");
+});
+
 test("tallyPurchases counts one entry per row when there is no quantity column", () => {
   const rows = [
     { Email: "c@x.com", "Ticket type": "Little Gamers" },

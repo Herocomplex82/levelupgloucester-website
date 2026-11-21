@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo &amp; Video Release | Level Up Gloucester</title>
+    <meta name="description" content="Let Level Up Gloucester know whether we may share photos or video of your child from our programs.">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site.css">
+    <style>
+        .choice-group { border: 1px solid #ddd; border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+        .choice-group legend { font-weight: 700; padding: 0 0.4rem; }
+        .choice-group .form-field { margin-bottom: 0.75rem; }
+        .choice-group .form-field:last-child { margin-bottom: 0; }
+        .form-field.checkbox label, .form-field.radio label { font-weight: 400; margin-bottom: 0; }
+        .form-field.radio { display: flex; align-items: flex-start; gap: 0.75rem; }
+        .hp-field { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+        .release-terms { font-size: 0.95rem; }
+        .release-terms li { margin-bottom: 0.5rem; }
+        .thanks { text-align: center; padding: 2rem 0; }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="images/logo.png" alt="Level Up Gloucester" style="height:100px;width:auto;display:block;"></a>
+            <nav>
+                <a href="index.html#about">About</a>
+                <a href="register.html">Workshop Days</a>
+                <a href="sweepstakes.html">Sweepstakes</a>
+                <a href="donate.html">Donate</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Photo &amp; Video Release</h1>
+                <p class="lead">We love sharing what kids build, play, and create at Level Up Gloucester. Fill this out once to tell us if we may share photos or video of your child, and how. You can say no, and saying no never affects your child's participation.</p>
+            </div>
+        </section>
+
+        <section id="form-error-section" hidden>
+            <div class="container"><div id="form-error" class="form-error" role="alert"></div></div>
+        </section>
+
+        <section id="release-form-section">
+            <div class="container">
+                <form id="release-form" novalidate>
+                    <h3>Your Information</h3>
+                    <div class="form-field"><label for="parentName">Parent/guardian full name</label><input type="text" id="parentName" maxlength="200" autocomplete="name" required></div>
+                    <div class="form-field"><label for="email">Email</label><input type="email" id="email" maxlength="200" autocomplete="email" required></div>
+                    <div class="form-field"><label for="phone">Phone (optional)</label><input type="tel" id="phone" maxlength="50" autocomplete="tel"></div>
+                    <div class="form-field"><label for="childNames">Child's full name (list every child this covers)</label><input type="text" id="childNames" maxlength="500" placeholder="e.g. Sam Smith, Alex Smith" required></div>
+                    <div class="hp-field" aria-hidden="true"><label for="website">Leave this blank</label><input type="text" id="website" tabindex="-1" autocomplete="off"></div>
+
+                    <h3>Your Choice</h3>
+                    <fieldset class="choice-group">
+                        <legend>May Level Up share photos or video of your child?</legend>
+                        <div class="form-field radio"><input type="radio" name="consent" id="consentGranted" value="granted"><label for="consentGranted"><strong>Yes</strong>, for the uses I check below</label></div>
+                        <div class="form-field radio"><input type="radio" name="consent" id="consentDeclined" value="declined"><label for="consentDeclined"><strong>No</strong>, please do not share photos or video of my child</label></div>
+                    </fieldset>
+
+                    <div id="grant-options" hidden>
+                        <fieldset class="choice-group">
+                            <legend>Where may we use them? (check all that apply)</legend>
+                            <div class="form-field checkbox"><input type="checkbox" id="useWebsite"><label for="useWebsite">Level Up Gloucester website</label></div>
+                            <div class="form-field checkbox"><input type="checkbox" id="useSocial"><label for="useSocial">Level Up social media (Facebook, Instagram)</label></div>
+                            <div class="form-field checkbox"><input type="checkbox" id="usePrint"><label for="usePrint">Flyers, newsletters, and reports to grant funders and partners</label></div>
+                            <div class="form-field checkbox"><input type="checkbox" id="usePress"><label for="usePress">Local news media covering Level Up</label></div>
+                        </fieldset>
+                        <fieldset class="choice-group">
+                            <legend>May we use your child's name with a photo?</legend>
+                            <div class="form-field radio"><input type="radio" name="nameUsage" id="nameFirst" value="first_name"><label for="nameFirst">First name only</label></div>
+                            <div class="form-field radio"><input type="radio" name="nameUsage" id="nameNone" value="none"><label for="nameNone">No name at all</label></div>
+                        </fieldset>
+                    </div>
+
+                    <h3>Release Terms</h3>
+                    <ul class="release-terms">
+                        <li>If I said yes, I give Level Up Inc. permission to photograph and record my child during Level Up Gloucester programs and events, and to use those images for the purposes I checked above, without payment to me or my child.</li>
+                        <li>Level Up will never publish my child's last name, school, home address, or other contact information with a photo.</li>
+                        <li>This release covers all Level Up programs and events, including future ones, until I withdraw it.</li>
+                        <li>I may change or withdraw this release at any time by emailing <a href="mailto:levelupgloucester@gmail.com">levelupgloucester@gmail.com</a>. Level Up will stop new uses and remove images from its website and social media accounts within a reasonable time, but cannot recall printed materials already distributed or content already published by news media.</li>
+                        <li>I release Level Up Inc., its directors, officers, staff, and volunteers from any claims arising from the uses I have allowed.</li>
+                        <li>If I said no, Level Up will make reasonable efforts to keep my child out of photos it shares. My child's participation is not affected.</li>
+                    </ul>
+
+                    <div class="form-field checkbox">
+                        <input type="checkbox" id="guardianConfirmed">
+                        <label for="guardianConfirmed">I am the parent or legal guardian of the child(ren) named above, I am at least 18 years old, and I agree to these terms.</label>
+                    </div>
+                    <div class="form-field">
+                        <label for="signatureName">Type your full name as your signature</label>
+                        <input type="text" id="signatureName" maxlength="200" required>
+                    </div>
+
+                    <button type="submit" class="btn">Submit Release</button>
+                </form>
+            </div>
+        </section>
+
+        <section id="thanks-section" hidden>
+            <div class="container thanks">
+                <h2>Thank you!</h2>
+                <p class="lead">We've saved your photo &amp; video preferences. To change them later, email <a href="mailto:levelupgloucester@gmail.com">levelupgloucester@gmail.com</a>.</p>
+                <p><a href="index.html" class="btn">Back to Level Up Gloucester</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact">
+        <div class="container">
+            <p>&copy; Level Up Inc. | levelupgloucester@gmail.com</p>
+        </div>
+    </footer>
+
+    <script>
+        const form = document.getElementById("release-form");
+        const grantOptions = document.getElementById("grant-options");
+        const errorSection = document.getElementById("form-error-section");
+        const errorBox = document.getElementById("form-error");
+
+        function selectedValue(name) {
+            const checked = form.querySelector(`input[name="${name}"]:checked`);
+            return checked ? checked.value : "";
+        }
+
+        function isChecked(id) {
+            return document.getElementById(id).checked;
+        }
+
+        function fieldValue(id) {
+            return document.getElementById(id).value.trim();
+        }
+
+        function showError(message) {
+            errorBox.textContent = message;
+            errorSection.hidden = false;
+            errorSection.scrollIntoView({ behavior: "smooth" });
+        }
+
+        function clientError(body) {
+            if (!body.parentName || !body.email || !body.childNames) return "Please fill in your name, email, and your child's name.";
+            if (!body.consent) return "Please choose Yes or No.";
+            if (body.consent === "granted") {
+                if (!body.useWebsite && !body.useSocial && !body.usePrint && !body.usePress) return "Please check at least one place we may use photos.";
+                if (!body.nameUsage) return "Please choose whether we may use your child's first name.";
+            }
+            if (!body.guardianConfirmed) return "Please check the box confirming you are the parent or legal guardian.";
+            if (!body.signatureName) return "Please type your full name as your signature.";
+            return null;
+        }
+
+        form.addEventListener("change", (e) => {
+            if (e.target.name === "consent") grantOptions.hidden = e.target.value !== "granted";
+        });
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            errorSection.hidden = true;
+
+            const body = {
+                parentName: fieldValue("parentName"),
+                email: fieldValue("email"),
+                phone: fieldValue("phone"),
+                childNames: fieldValue("childNames"),
+                website: fieldValue("website"),
+                consent: selectedValue("consent"),
+                useWebsite: isChecked("useWebsite"),
+                useSocial: isChecked("useSocial"),
+                usePrint: isChecked("usePrint"),
+                usePress: isChecked("usePress"),
+                nameUsage: selectedValue("nameUsage"),
+                guardianConfirmed: isChecked("guardianConfirmed"),
+                signatureName: fieldValue("signatureName"),
+            };
+
+            const problem = clientError(body);
+            if (problem) {
+                showError(problem);
+                return;
+            }
+
+            const submitButton = form.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            try {
+                const response = await fetch("/api/photo-release", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(body),
+                });
+                const result = await response.json().catch(() => ({}));
+                if (!response.ok) {
+                    showError(result.error || "Something went wrong. Please try again.");
+                    return;
+                }
+                document.getElementById("release-form-section").hidden = true;
+                document.getElementById("thanks-section").hidden = false;
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } catch {
+                showError("Network error. Please check your connection and try again.");
+            } finally {
+                submitButton.disabled = false;
+            }
+        });
+    </script>
+</body>
+</html>

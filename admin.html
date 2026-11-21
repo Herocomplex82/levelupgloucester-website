@@ -31,6 +31,9 @@
                 <h2>Donations <a href="/api/admin/entries?type=donations&format=csv" download>Download CSV</a></h2>
                 <div id="donations-table"></div>
 
+                <h2>Photo Releases <a href="/api/admin/entries?type=photo_releases&format=csv" download>Download CSV</a></h2>
+                <div id="photo-releases-table"></div>
+
                 <h2>Baskets</h2>
                 <div id="baskets-table"></div>
 
@@ -126,6 +129,7 @@
                 ["raffle", "raffle-table"],
                 ["registrations", "registrations-table"],
                 ["donations", "donations-table"],
+                ["photo_releases", "photo-releases-table"],
             ]) {
                 const response = await fetch(`/api/admin/entries?type=${type}`);
                 if (response.ok) {

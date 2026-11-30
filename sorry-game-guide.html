@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorry! Game Guide | Level Up Gloucester</title>
+    <meta name="description" content="A free Level Up Gloucester game guide for grown-ups: what kids practice when they play Sorry!, and how to teach bouncing back, playing fair, and a little math at home.">
+
+    <!-- Google Fonts: Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --color-white: #ffffff;
+            --color-blue: #226e93;
+            --color-gray: #8c8c8c;
+            --color-dark: #212121;
+
+            --color-bg-light: #fafafa;
+
+            --font-family: 'Lato', sans-serif;
+            --header-height: 120px;
+            --spacing-section: 6rem;
+            --container-width: 1200px;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-dark);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            padding-top: var(--header-height);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-blue);
+        }
+
+        p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+            opacity: 0.9;
+        }
+
+        /* Layout & Containers */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: var(--spacing-section) 0;
+            position: relative;
+        }
+
+        .bg-light {
+            background-color: var(--color-bg-light);
+            border-top: 1px solid rgba(140, 140, 140, 0.1);
+            border-bottom: 1px solid rgba(140, 140, 140, 0.1);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(140, 140, 140, 0.2);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-blue);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-blue);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Buttons & CTAs */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: var(--color-blue);
+            color: var(--color-white);
+            border: 2px solid var(--color-blue);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 5rem 0 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--color-white);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--color-gray);
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--color-gray);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            color: var(--color-gray);
+        }
+
+        .social-links a:hover {
+            color: var(--color-blue);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(140, 140, 140, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--color-gray);
+            font-size: 0.875rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-section: 4rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .schedule-row {
+                grid-template-columns: 100px 1fr;
+                gap: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Game Guide (series look, scoped to .guide) */
+        .guide {
+            --g-navy: #103A5A; --g-teal: #1C7F98; --g-aqua: #2BB6A8;
+            --g-aqua-soft: #E3F5F2; --g-teal-soft: #E2F0F4; --g-navy-soft: #E4EBF1;
+            --g-sun: #F4B63F; --g-sun-soft: #FDF3DC; --g-coral: #D9604C; --g-coral-soft: #FBE9E5;
+            --g-ink: #1B2A36; --g-muted: #4E6170; --g-rule: #CFDAE2;
+            --g-head: 'Fredoka', 'Trebuchet MS', sans-serif;
+            --g-body: 'Atkinson Hyperlegible', Verdana, sans-serif;
+            font-family: var(--g-body); color: var(--g-ink); font-size: 1.05rem; line-height: 1.55;
+            padding: 2.5rem 0 4rem;
+        }
+        .guide .g-wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+        /* neutralize site-wide heading/paragraph defaults inside the guide */
+        .guide h1, .guide h2, .guide h3 { margin-bottom: 0; padding-bottom: 0; letter-spacing: normal; }
+        .guide h2::after { content: none; }
+        .guide section { padding: 0; }
+        .guide p { font-size: inherit; margin-bottom: 0; opacity: 1; color: inherit; }
+        .guide h1, .guide h2, .guide h3 { font-family: var(--g-head); color: var(--g-navy); line-height: 1.15; }
+        .guide strong { color: var(--g-navy); }
+        .guide .g-src { font-size: .7em; font-weight: 700; vertical-align: super; color: var(--g-teal); text-decoration: none; margin-left: 1px; }
+        .guide .g-src + .g-src::before { content: ","; color: var(--g-muted); }
+        .guide .g-src:hover, .guide .g-src:focus-visible { text-decoration: underline; }
+
+        .guide .g-series { font-family: var(--g-head); font-weight: 600; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--g-teal); margin-bottom: .6rem; }
+        .guide .g-back { color: var(--g-teal); text-decoration: none; }
+        .guide .g-back:hover, .guide .g-back:focus-visible { text-decoration: underline; }
+        .guide .g-hero { position: relative; background: var(--g-navy); color: #fff; border-radius: 18px 18px 18px 3px; padding: 2rem 2.2rem 2.2rem; }
+        .guide .g-hero h1 { color: #fff; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; }
+        .guide .g-hero h1 span { color: var(--g-aqua); }
+        .guide .g-hero p { font-size: 1.2rem; color: #DCE8F0; margin: .6rem 0 1.4rem; max-width: 36rem; }
+        .guide .g-btn { display: inline-flex; align-items: center; gap: .55rem; background: var(--g-aqua); color: var(--g-navy); font-family: var(--g-head); font-weight: 600; font-size: 1.05rem; padding: .7rem 1.3rem; border-radius: 999px; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+        .guide .g-btn:hover { background: #5FD0C4; transform: translateY(-2px); }
+        .guide .g-btn:focus-visible { outline: 3px solid var(--g-sun); outline-offset: 3px; }
+        .guide .g-steps { position: absolute; right: 2.2rem; bottom: 2.2rem; display: flex; align-items: flex-end; gap: 6px; }
+        .guide .g-steps i { display: block; width: 22px; border-radius: 6px; }
+        .guide .g-steps i:nth-child(1) { height: 20px; background: var(--g-aqua); }
+        .guide .g-steps i:nth-child(2) { height: 32px; background: #5FD0C4; }
+        .guide .g-steps i:nth-child(3) { height: 44px; background: #fff; }
+
+        .guide .g-label { font-family: var(--g-head); font-weight: 600; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: var(--g-teal); margin: 2.4rem 0 .9rem; }
+        .guide .g-skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .guide .g-skill { border-top: 5px solid var(--g-aqua); padding-top: .7rem; }
+        .guide .g-skill.s2 { border-color: var(--g-coral); }
+        .guide .g-skill.s3 { border-color: var(--g-navy); }
+        .guide .g-skill h3 { font-size: 1.35rem; font-weight: 600; }
+        .guide .g-skill p { color: var(--g-muted); margin-top: .3rem; }
+
+        .guide .g-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
+        .guide .g-rung { border-radius: 14px; padding: 1.3rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .55rem; }
+        .guide .g-rung.r1 { background: var(--g-aqua-soft); margin-top: 3rem; }
+        .guide .g-rung.r2 { background: var(--g-teal-soft); margin-top: 1.5rem; }
+        .guide .g-rung.r3 { background: var(--g-navy-soft); }
+        .guide .g-age { align-self: flex-start; font-family: var(--g-head); font-weight: 700; font-size: .95rem; color: #fff; padding: .15rem .75rem; border-radius: 999px; }
+        .guide .r1 .g-age { background: var(--g-aqua); } .guide .r2 .g-age { background: var(--g-teal); } .guide .r3 .g-age { background: var(--g-navy); }
+        .guide .g-rung h3 { font-size: 1.55rem; font-weight: 600; }
+        .guide .g-k { font-family: var(--g-head); font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g-teal); }
+        .guide .g-rung ul { padding-left: 1.15em; }
+        .guide .g-rung li { margin-bottom: .35rem; }
+        .guide .g-watch { margin-top: auto; border-top: 2px dashed rgba(16,58,90,.22); padding-top: .8rem; }
+        .guide .g-say { background: #fff; border-left: 4px solid var(--g-sun); border-radius: 12px 12px 12px 3px; padding: .7rem .9rem; font-style: italic; }
+
+        .guide .g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.6rem; align-items: start; }
+        .guide .g-panel h2 { font-size: 1.65rem; font-weight: 600; margin-bottom: .8rem; }
+        .guide .g-tag { display: inline-block; font-family: var(--g-head); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; background: var(--g-sun-soft); color: #8A5A00; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .6rem; }
+        .guide .g-steps-list { list-style: none; counter-reset: s; }
+        .guide .g-steps-list li { counter-increment: s; position: relative; padding-left: 2.3rem; margin-bottom: .8rem; }
+        .guide .g-steps-list li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--g-aqua); color: #fff; font-family: var(--g-head); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+        .guide .g-reflect { background: var(--g-coral-soft); border-radius: 14px; padding: 1.4rem 1.5rem; }
+        .guide .g-reflect .g-steps-list li::before { background: var(--g-coral); }
+        .guide .g-mean { background: #fff; border-radius: 10px; padding: .6rem .85rem; margin-bottom: .9rem; font-size: .98rem; }
+        .guide .g-mean b { color: var(--g-coral); font-family: var(--g-head); font-weight: 600; }
+
+        .guide .g-swap { width: 100%; border-collapse: collapse; }
+        .guide .g-swap th { text-align: left; font-family: var(--g-head); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .6rem; }
+        .guide .g-swap th.no { color: #A8443A; } .guide .g-swap th.yes { color: var(--g-teal); }
+        .guide .g-swap td { padding: .6rem; vertical-align: top; border-top: 1px solid var(--g-rule); }
+        .guide .g-swap td:first-child { color: var(--g-muted); }
+        .guide .g-swap td:last-child { font-weight: 700; color: var(--g-navy); }
+        .guide .g-note { font-size: .95rem; color: var(--g-muted); margin-top: .7rem; }
+        .guide .g-mc { display: flex; gap: .9rem; align-items: center; margin-bottom: .8rem; }
+        .guide .g-card { flex: none; width: 3.2rem; height: 4.3rem; border-radius: 8px; background: var(--g-navy); color: #fff; font-family: var(--g-head); font-weight: 700; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 var(--g-aqua); }
+
+        .guide .g-honest { margin-top: 2.6rem; background: var(--g-sun-soft); border-radius: 14px; padding: 1.4rem 1.6rem; display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; }
+        .guide .g-honest h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: .4rem; }
+        .guide .g-boards { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }
+        .guide .g-boards small { font-size: .75rem; color: var(--g-muted); line-height: 1.2; }
+        .guide .g-line { display: flex; gap: 3px; }
+        .guide .g-line i { width: 22px; height: 22px; border-radius: 4px; background: var(--g-aqua); color: #fff; font-family: var(--g-head); font-weight: 600; font-style: normal; font-size: .75rem; display: flex; align-items: center; justify-content: center; }
+        .guide .g-line i:nth-child(even) { background: var(--g-teal); } .guide .g-line i:last-child { background: var(--g-navy); }
+
+        .guide .g-sources { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--g-rule); font-size: .88rem; color: var(--g-muted); }
+        .guide .g-sources h2 { font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g-teal); margin-bottom: .6rem; }
+        .guide .g-sources ol { padding-left: 1.4em; }
+        .guide .g-sources li { margin-bottom: .45rem; scroll-margin-top: calc(var(--header-height) + 1rem); }
+        .guide .g-sources li:target { background: var(--g-sun-soft); border-radius: 6px; }
+        .guide .g-sources a { color: var(--g-teal); word-break: break-word; }
+        .guide .g-legal { margin-top: 1rem; font-size: .8rem; }
+
+        @media (max-width: 820px) {
+            .guide .g-skills, .guide .g-ladder, .guide .g-two { grid-template-columns: 1fr; }
+            .guide .g-rung.r1, .guide .g-rung.r2 { margin-top: 0; }
+            .guide .g-steps { display: none; }
+            .guide .g-hero { padding: 1.6rem 1.4rem 1.7rem; }
+            .guide .g-honest { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) { .guide .g-btn { transition: none; } .guide .g-btn:hover { transform: none; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="images/logo.png" alt="Level Up Gloucester" style="height:100px;width:auto;display:block;"></a>
+            <nav>
+                <a href="index.html#about">About</a>
+                <a href="index.html#founder">Founder</a>
+                <a href="board-of-directors.html">Board</a>
+                <a href="index.html#programs">Programs</a>
+                <a href="index.html#impact">Our Impact</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="guide">
+      <div class="g-wrap">
+
+        <p class="g-series"><a href="game-guides.html" class="g-back">&larr; All Game Guides</a> &nbsp;·&nbsp; Game Guide · No. 1</p>
+        <section class="g-hero">
+          <h1>Sorry!<span> ·</span> Behind the Game</h1>
+          <p>You've played it a hundred times. Here's what your child is practicing, and how you can turn the next game into a lesson they won't notice.</p>
+          <a class="g-btn" href="assets/guides/sorry-game-guide.pdf" download><i class="fa-solid fa-print" aria-hidden="true"></i> Download the printable PDF</a>
+          <div class="g-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+        </section>
+
+        <h2 class="g-label">Three skills hiding in every game</h2>
+        <div class="g-skills">
+          <div class="g-skill s1">
+            <h3>Bouncing back</h3>
+            <p>In Sorry!, you <em>will</em> get sent back to Start. Every game is a safe place to feel upset, then try again.</p>
+          </div>
+          <div class="g-skill s2">
+            <h3>Playing fair</h3>
+            <p>Every "Sorry!" is a choice about how to treat someone. Who they pick, and how they act about it, says a lot.</p>
+          </div>
+          <div class="g-skill s3">
+            <h3>Waiting my turn</h3>
+            <p>Holding back and watching others is self-control, a skill that helps in school and with friends.<a class="g-src" href="#src4">4</a></p>
+          </div>
+        </div>
+
+        <h2 class="g-label">The ladder: same game, new lessons as they grow</h2>
+        <div class="g-ladder">
+          <div class="g-rung r1">
+            <span class="g-age">Ages 4–6</span>
+            <h3>Little ones</h3>
+            <div class="g-k">Try this</div>
+            <ul>
+              <li>Pick a silly "bounce-back" line for getting bumped: <em>"Back to Start, here I come!"</em></li>
+              <li>Practice saying <strong>"Sorry!"</strong> in a kind voice. It's part of the game, not a put-down.</li>
+              <li>Count each space out loud as the pawn taps it: <em>"1, 2, 3!"</em></li>
+              <li>Keep games short. Two pawns each is plenty.</li>
+            </ul>
+            <div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>Getting bumped doesn't end the game in tears (most of the time!).</p></div>
+            <div class="g-k">Say this</div>
+            <p class="g-say">"You got sent back and you kept playing. That was hard, and you did it!"</p>
+          </div>
+
+          <div class="g-rung r2">
+            <span class="g-age">Ages 6–8</span>
+            <h3>Growing players</h3>
+            <div class="g-k">Try this</div>
+            <ul>
+              <li>Before they play a Sorry! card, ask: <em>"Who are you picking, and why?"</em> No wrong answer. The goal is to think first.</li>
+              <li>Right after <em>they</em> get bumped, ask: <em>"How did that feel?"</em> Bring it up again the next time they bump someone.</li>
+              <li>Guess where a pawn will land, then count to check.</li>
+            </ul>
+            <div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They pause before bumping, and can say how it feels on the other side.</p></div>
+            <div class="g-k">Say this</div>
+            <p class="g-say">"You thought about who to pick. That's what good players do."</p>
+          </div>
+
+          <div class="g-rung r3">
+            <span class="g-age">Ages 9–13</span>
+            <h3>Big kids</h3>
+            <div class="g-k">Try this</div>
+            <ul>
+              <li>Ask: <em>"Is it fair to always bump the person in last place? What would a kind player do? A smart one? Can it be both?"</em></li>
+              <li>The <strong>11</strong> card lets you swap places: <em>"Who does that swap help? Who does it hurt?"</em></li>
+              <li>Have them <strong>think out loud</strong>: <em>"Which pawn, and why?"</em> Planning grows with practice.<a class="g-src" href="#src4">4</a></li>
+              <li><strong>Secret shortcut:</strong> a Backward 4 played right after leaving Start puts a pawn close to Home. Let them find it, then ask: <em>"When is going backward smart?"</em></li>
+            </ul>
+            <div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They choose not to bump someone, or they explain why they did.</p></div>
+            <div class="g-k">Say this</div>
+            <p class="g-say">"Walk me through that choice. I want to hear how you thought about it."</p>
+          </div>
+        </div>
+
+        <div class="g-two">
+          <section class="g-panel">
+            <span class="g-tag">From our Level Up tables</span>
+            <h2>When they get bumped (or lose)</h2>
+            <ol class="g-steps-list">
+              <li><strong>Name the feeling.</strong> "That was frustrating! Getting sent back stinks."</li>
+              <li><strong>Show them how.</strong> Get bumped out loud yourself: "Aw! Oh well. Maybe my next card is better."</li>
+              <li><strong>Wait out the storm.</strong> Big feelings come first. Talk once they've calmed down.</li>
+              <li><strong>Shake and play again.</strong> "Good game" at the end, every time, win or lose.</li>
+            </ol>
+          </section>
+
+          <section class="g-panel g-reflect">
+            <span class="g-tag">From our Level Up tables</span>
+            <h2>When a "Sorry!" gets mean</h2>
+            <p class="g-mean"><b>What it looks like:</b> picking on the same player every time, bumping someone who's already way behind, or teasing and gloating.</p>
+            <ol class="g-steps-list">
+              <li><strong>Pause the game.</strong> Calm voice, no blame: "Let's stop for a second."</li>
+              <li><strong>Ask, don't lecture.</strong> "Why did you pick them? How do you think that felt?"</li>
+              <li><strong>Look for another way.</strong> "Was there a different move you could have made?"</li>
+              <li><strong>Then keep playing.</strong> Bumping is allowed. <em>How</em> we do it is what matters.</li>
+            </ol>
+          </section>
+        </div>
+
+        <div class="g-two">
+          <section class="g-panel">
+            <h2>Praise that helps</h2>
+            <table class="g-swap">
+              <thead><tr><th class="no">Instead of…</th><th class="yes">Try…</th></tr></thead>
+              <tbody>
+                <tr><td>"You're so smart!"</td><td>"You thought about that move. Nice planning!"</td></tr>
+                <tr><td>"Good job." (for winning)</td><td>"Good game! You were kind to play with."</td></tr>
+              </tbody>
+            </table>
+            <p class="g-note">In a well-known study, kids praised for being "smart" lost confidence and did worse after a hard problem. Kids praised for their <strong>effort</strong> stayed confident and kept trying.<a class="g-src" href="#src5">5</a> At Level Up, we praise <em>every</em> player for <em>how</em> they played.</p>
+          </section>
+
+          <section class="g-panel">
+            <h2>A little math, too</h2>
+            <div class="g-mc"><div class="g-card">4</div><p><strong>Backward 4.</strong> You must move a pawn back 4 spaces. Ask: <em>"Where will you land?"</em> Counting backward is early subtraction.</p></div>
+            <div class="g-mc"><div class="g-card">7</div><p><strong>Split it.</strong> Move one pawn 7, or split it between two pawns. <em>"What are all the ways to make 7?"</em></p></div>
+            <div class="g-mc"><div class="g-card">10</div><p><strong>Two choices.</strong> Forward 10 or back 1. <em>"Which gets you closer?"</em></p></div>
+          </section>
+        </div>
+
+        <section class="g-honest">
+          <div class="g-boards" aria-hidden="true">
+            <div class="g-line"><i>1</i><i>2</i><i>3</i><i>4</i><i>5</i></div>
+            <small>Studied board: a numbered line</small>
+            <svg width="54" height="54" viewBox="0 0 44 44"><rect x="4" y="4" width="36" height="36" rx="3" fill="none" stroke="#103A5A" stroke-width="7" stroke-dasharray="5 2"/></svg>
+            <small>Sorry! board: a loop, no numbers</small>
+          </div>
+          <div>
+            <h2>Why the math is the small part</h2>
+            <p>Studies found that board games with <strong>numbered spaces in a straight line</strong> helped preschoolers understand numbers.<a class="g-src" href="#src1">1</a><a class="g-src" href="#src2">2</a> The same game on a <strong>circle</strong> didn't work as well.<a class="g-src" href="#src3">3</a> The Sorry! board loops around and has no numbers, so we <strong>won't</strong> claim it builds number sense. Where Sorry! really shines is bouncing back and choosing how to treat other players. That's why this guide focuses there.</p>
+          </div>
+        </section>
+
+        <section class="g-sources">
+          <h2>Sources</h2>
+          <ol>
+            <li id="src1">Siegler &amp; Ramani (2008). Playing linear numerical board games promotes low-income children's numerical development. <em>Developmental Science</em>. <a href="https://doi.org/10.1111/j.1467-7687.2008.00714.x" target="_blank" rel="noopener noreferrer">doi.org/10.1111/j.1467-7687.2008.00714.x</a></li>
+            <li id="src2">Ramani &amp; Siegler (2008). Promoting broad and stable improvements in low-income children's numerical knowledge through playing number board games. <em>Child Development</em>. <a href="https://doi.org/10.1111/j.1467-8624.2007.01131.x" target="_blank" rel="noopener noreferrer">doi.org/10.1111/j.1467-8624.2007.01131.x</a></li>
+            <li id="src3">Siegler &amp; Ramani (2009). Playing linear number board games, but not circular ones, improves low-income preschoolers' numerical understanding. <em>Journal of Educational Psychology</em>. <a href="https://doi.org/10.1037/a0014239" target="_blank" rel="noopener noreferrer">doi.org/10.1037/a0014239</a></li>
+            <li id="src4">Center on the Developing Child, Harvard University. <em>Enhancing and Practicing Executive Function Skills with Children from Infancy to Adolescence</em>. <a href="https://developingchild.harvard.edu/resources/activities-guide/" target="_blank" rel="noopener noreferrer">developingchild.harvard.edu</a></li>
+            <li id="src5">Mueller &amp; Dweck (1998). Praise for intelligence can undermine children's motivation and performance. <em>Journal of Personality and Social Psychology</em>. <a href="https://doi.org/10.1037/0022-3514.75.1.33" target="_blank" rel="noopener noreferrer">doi.org/10.1037/0022-3514.75.1.33</a></li>
+            <li>Also see: Yogman et al. (2018). The Power of Play. <em>Pediatrics</em>, American Academy of Pediatrics. <a href="https://doi.org/10.1542/peds.2018-2058" target="_blank" rel="noopener noreferrer">doi.org/10.1542/peds.2018-2058</a></li>
+          </ol>
+          <p class="g-legal">© 2026 Level Up Gloucester. Free for families and educators to print and share. Not for resale. Please don't remove our name. Sorry! is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.</p>
+        </section>
+
+      </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>Level Up Gloucester</h4>
+                    <p>A 501(c)(3) nonprofit youth development organization.</p>
+                    <p>Building leaders and community, one game at a time.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <a href="mailto:Levelupgloucester@gmail.com">Levelupgloucester@gmail.com</a>
+                    <a href="tel:978-309-9001">978-309-9001</a>
+                    <a href="https://www.levelupgloucester.org/" target="_blank" rel="noopener noreferrer">www.levelupgloucester.org</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <p>Follow our journey and join the community.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/LevelupGloucester" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; Level Up Gloucester. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

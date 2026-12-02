@@ -105,6 +105,20 @@
             venueSpan.textContent = selectedDay ? selectedDay.location : "the event venue";
         }
 
+        function syncRegistrationTypeOptions() {
+            const selectedDay = workshopDaysById[document.getElementById("workshopDayId").value];
+            const typeSelect = document.getElementById("registrationType");
+            const fullOption = typeSelect.querySelector('option[value="full"]');
+            const halfDayOnly = Boolean(selectedDay && selectedDay.half_day_only);
+            fullOption.disabled = halfDayOnly;
+            if (halfDayOnly) typeSelect.value = "half";
+        }
+
+        function onWorkshopDaySelected() {
+            updateWaiverVenueName();
+            syncRegistrationTypeOptions();
+        }
+
         const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
         const FALLBACK_IMAGE = "images/founder-workshop.jpg";
 
@@ -141,7 +155,7 @@
                 heading.textContent = d.title;
                 const meta = document.createElement("p");
                 meta.className = "workshop-meta";
-                meta.textContent = "Ages 6–15 · Full-day & half-day options";
+                meta.textContent = d.half_day_only ? "Ages 6–15 · Half day only" : "Ages 6–15 · Full-day & half-day options";
                 info.append(heading, meta);
 
                 const schedule = document.createElement("div");
@@ -166,6 +180,10 @@
                 fullPrice.textContent = `$${(d.price_full_cents / 100).toFixed(0)}`;
                 const halfNote = document.createElement("small");
                 halfNote.textContent = `$${(d.price_half_cents / 100).toFixed(0)} half day`;
+                if (d.half_day_only) {
+                    fullPrice.textContent = `$${(d.price_half_cents / 100).toFixed(0)}`;
+                    halfNote.textContent = "half day";
+                }
                 price.append(fullPrice, halfNote);
 
                 const registerBtn = document.createElement("button");
@@ -174,7 +192,7 @@
                 registerBtn.textContent = d.seatsRemaining > 0 ? "Register" : "Join Waitlist";
                 registerBtn.addEventListener("click", () => {
                     document.getElementById("workshopDayId").value = d.id;
-                    updateWaiverVenueName();
+                    onWorkshopDaySelected();
                     document.getElementById("registration-form-section").scrollIntoView({ behavior: "smooth" });
                 });
 
@@ -197,12 +215,12 @@
             });
 
             renderWorkshopList(days);
-            updateWaiverVenueName();
+            onWorkshopDaySelected();
         }
 
         document
             .getElementById("workshopDayId")
-            .addEventListener("change", updateWaiverVenueName);
+            .addEventListener("change", onWorkshopDaySelected);
 
         document.getElementById("registration-form").addEventListener("submit", async (e) => {
             e.preventDefault();

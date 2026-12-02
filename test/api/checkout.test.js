@@ -27,6 +27,24 @@ beforeEach(() => {
   vi.restoreAllMocks();
 });
 
+function validRegistration(workshopDayId) {
+  return {
+    type: "registration",
+    workshopDayId,
+    childName: "Alex Rossi",
+    childDob: "2018-05-01",
+    parentName: "Steve Rossi",
+    address: "1 Main St, Gloucester, MA",
+    phone: "978-555-0100",
+    email: "parent@example.com",
+    emergencyContactName: "Jackie Rossi",
+    emergencyContactPhone: "978-555-0101",
+    waiverAccepted: true,
+    waiverSignatureName: "Steve Rossi",
+    photoRelease: false,
+  };
+}
+
 describe("POST /api/checkout — raffle", () => {
   it("computes 6-for-$5 pricing and returns a checkout url", async () => {
     const { id: basketId } = await insertBasket(env.DB, {
@@ -270,6 +288,53 @@ describe("POST /api/checkout — registration", () => {
 
     const day = await getWorkshopDayById(env.DB, workshopDayId);
     expect(day.seats_taken).toBe(0);
+  });
+
+  it("400s a full-day registration on a half-day-only workshop day and does not reserve a seat", async () => {
+    const { id: workshopDayId } = await insertWorkshopDay(env.DB, {
+      title: "Afternoon Only Workshop",
+      eventDate: "2027-04-24",
+      location: "TBD",
+      priceFullCents: 6500,
+      priceHalfCents: 4000,
+      capacity: 5,
+      halfDayOnly: true,
+    });
+    const stripe = fakeStripe();
+    vi.spyOn(stripeLib, "getStripeClient").mockReturnValue(stripe);
+
+    const response = await onRequestPost({
+      env,
+      request: postJson({ ...validRegistration(workshopDayId), registrationType: "full" }),
+    });
+
+    expect(response.status).toBe(400);
+    expect(stripe.checkout.sessions.create).not.toHaveBeenCalled();
+    const day = await getWorkshopDayById(env.DB, workshopDayId);
+    expect(day.seats_taken).toBe(0);
+  });
+
+  it("charges the half-day price for a half-day registration on a half-day-only workshop day", async () => {
+    const { id: workshopDayId } = await insertWorkshopDay(env.DB, {
+      title: "Afternoon Only Workshop 2",
+      eventDate: "2027-04-25",
+      location: "TBD",
+      priceFullCents: 6500,
+      priceHalfCents: 4000,
+      capacity: 5,
+      halfDayOnly: true,
+    });
+    const stripe = fakeStripe();
+    vi.spyOn(stripeLib, "getStripeClient").mockReturnValue(stripe);
+
+    const response = await onRequestPost({
+      env,
+      request: postJson({ ...validRegistration(workshopDayId), registrationType: "half" }),
+    });
+
+    expect(response.status).toBe(200);
+    const call = stripe.checkout.sessions.create.mock.calls[0][0];
+    expect(call.line_items[0].price_data.unit_amount).toBe(4000);
   });
 
   it("releases the seat and returns a clean 500 when Stripe fails after the seat is reserved", async () => {

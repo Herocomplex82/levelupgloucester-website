@@ -103,6 +103,9 @@ async function handleRegistration(body, env, origin) {
   if (!day) {
     return Response.json({ error: "Workshop day not found" }, { status: 404 });
   }
+  if (day.half_day_only && body.registrationType !== "half") {
+    return Response.json({ error: "This workshop day is half-day only" }, { status: 400 });
+  }
 
   const reserved = await reserveSeat(env.DB, body.workshopDayId);
   if (!reserved) {

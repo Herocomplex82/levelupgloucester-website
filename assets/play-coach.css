@@ -1,0 +1,68 @@
+/* Shared by every Play Coach page. */
+:root {
+  --navy: #103A5A; --teal: #176B81; --aqua: #2BB6A8; --aqua-soft: #E3F5F2;
+  --sun: #F4B63F; --coral: #D9604C; --coral-soft: #FBE9E5;
+  --ink: #1B2A36; --muted: #4E6170; --rule: #CFDAE2; --page: #FAF9F6;
+  --head: 'Space Grotesk', Arial, sans-serif;
+  --body: 'Nunito', Arial, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font: 1.0625rem/1.5 var(--body); color: var(--ink); background: var(--page); padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
+h1, h2, h3 { font-family: var(--head); color: var(--navy); line-height: 1.15; }
+a { color: var(--teal); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+h2:focus { outline: none; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 1.1rem; }
+
+.top { background: var(--navy); color: #fff; padding: 1.1rem 0 1.25rem; }
+.top .org { color: #7FDDD2; font: 600 1rem var(--head); margin: 0 0 .25rem; }
+.top h1 { color: #fff; font-size: 1.9rem; }
+.top p { color: #DCE8F0; margin-top: .2rem; }
+.ages { border: 0; margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.ages legend { font-weight: 700; margin-bottom: .45rem; }
+.ages label { position: relative; }
+.ages input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.ages span { display: block; text-align: center; font: 600 1.1rem var(--head); padding: .6rem 0; border: 2px solid #6C8CA3; border-radius: 10px; }
+.ages input:checked + span { background: var(--aqua); border-color: var(--aqua); color: var(--navy); }
+.ages input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
+.top .mix { font-size: .95rem; margin-top: .55rem; }
+
+main.wrap { padding-top: 1.5rem; }
+h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: .35rem; }
+h3 { font-size: 1.15rem; font-weight: 600; margin: 1.6rem 0 .5rem; }
+.lead { color: var(--muted); margin-bottom: 1rem; }
+
+.moments { display: grid; gap: .6rem; }
+.moments a { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: .75rem 1rem; background: #fff; border: 2px solid var(--rule); border-radius: 12px; font: 600 1.15rem/1.25 var(--head); color: var(--navy); text-decoration: none; }
+.moments a::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-left: 1rem; border: solid var(--teal); border-width: 3px 3px 0 0; transform: rotate(45deg); }
+.moments a:hover, .moments a:active { border-color: var(--teal); background: var(--aqua-soft); }
+.moments .urgent { background: var(--coral-soft); border-color: #EDB9AF; }
+
+.back { display: inline-block; padding: .5rem 0; margin-bottom: .5rem; font-weight: 700; }
+.coach dt { font: 600 1.05rem var(--head); color: var(--teal); margin-top: 1.25rem; }
+.coach dd { font-size: 1.15rem; margin-top: .25rem; }
+.coach .say { background: #fff; border: 2px solid var(--sun); border-radius: 16px 16px 16px 3px; padding: .9rem 1.1rem; font-size: 1.35rem; line-height: 1.35; color: var(--navy); }
+.done { display: block; text-align: center; margin-top: 1.75rem; padding: .9rem; border-radius: 12px; background: var(--navy); color: #fff; font: 600 1.15rem var(--head); text-decoration: none; }
+.done:hover { background: var(--teal); }
+
+.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: .45rem; }
+.cards.words { grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); }
+.cards.words button, .cards.words button:last-child { grid-column: auto; aspect-ratio: auto; min-height: 48px; padding: .4rem .6rem; font-size: 1.05rem; font-weight: 600; }
+.cards button { aspect-ratio: 3 / 4; border: 2px solid var(--rule); border-radius: 8px; background: #fff; font: 700 1.35rem var(--head); color: var(--navy); }
+.cards button:last-child { grid-column: span 2; aspect-ratio: auto; }
+.cards button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.card-help { margin-top: .8rem; min-height: 6.5rem; }
+.card-help p + p { margin-top: .4rem; }
+
+ol, ul { padding-left: 1.4rem; }
+li { margin-bottom: .55rem; padding-left: .2rem; }
+li::marker { color: var(--teal); font-weight: 700; }
+.foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); }
+.foot p + p { margin-top: .5rem; }
+
+.tabs { position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
+.tabs div { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 640px; margin: 0 auto; }
+.tabs a { text-align: center; padding: 1rem 0 .9rem; font: 600 1.05rem var(--head); color: var(--muted); text-decoration: none; border-top: 4px solid transparent; }
+.tabs a[aria-current] { color: var(--navy); border-color: var(--aqua); }

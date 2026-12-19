@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clue Game Guide | Level Up Gloucester</title>
+    <meta name="description" content="A free Level Up Gloucester game guide for grown-ups: what kids practice when they play Clue, and how to teach deduction and checking the evidence before blaming someone.">
+
+    <!-- Google Fonts: Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --color-white: #ffffff;
+            --color-blue: #226e93;
+            --color-gray: #8c8c8c;
+            --color-dark: #212121;
+
+            --color-bg-light: #fafafa;
+
+            --font-family: 'Lato', sans-serif;
+            --header-height: 120px;
+            --spacing-section: 6rem;
+            --container-width: 1200px;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-dark);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            padding-top: var(--header-height);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-blue);
+        }
+
+        p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+            opacity: 0.9;
+        }
+
+        /* Layout & Containers */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: var(--spacing-section) 0;
+            position: relative;
+        }
+
+        .bg-light {
+            background-color: var(--color-bg-light);
+            border-top: 1px solid rgba(140, 140, 140, 0.1);
+            border-bottom: 1px solid rgba(140, 140, 140, 0.1);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(140, 140, 140, 0.2);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-blue);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-blue);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Buttons & CTAs */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: var(--color-blue);
+            color: var(--color-white);
+            border: 2px solid var(--color-blue);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 5rem 0 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--color-white);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--color-gray);
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--color-gray);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            color: var(--color-gray);
+        }
+
+        .social-links a:hover {
+            color: var(--color-blue);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(140, 140, 140, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--color-gray);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom p {
+            color: inherit;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-section: 4rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .schedule-row {
+                grid-template-columns: 100px 1fr;
+                gap: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Game Guide (series look, scoped to .guide) */
+        .guide {
+            --g-navy: #103A5A; --g-teal: #1C7F98; --g-aqua: #2BB6A8;
+            --g-aqua-soft: #E3F5F2; --g-teal-soft: #E2F0F4; --g-navy-soft: #E4EBF1;
+            --g-sun: #F4B63F; --g-sun-soft: #FDF3DC; --g-coral: #D9604C; --g-coral-soft: #FBE9E5;
+            --g-ink: #1B2A36; --g-muted: #4E6170; --g-rule: #CFDAE2;
+            --g-head: 'Space Grotesk', Arial, sans-serif;
+            --g-body: 'Nunito', Arial, sans-serif;
+            font-family: var(--g-body); color: var(--g-ink); font-size: 1.05rem; line-height: 1.55;
+            padding: 2.5rem 0 4rem;
+        }
+        .guide .g-wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+        /* neutralize site-wide heading/paragraph defaults inside the guide */
+        .guide h1, .guide h2, .guide h3 { margin-bottom: 0; padding-bottom: 0; letter-spacing: normal; }
+        .guide h2::after { content: none; }
+        .guide section { padding: 0; }
+        .guide p { font-size: inherit; margin-bottom: 0; opacity: 1; color: inherit; }
+        .guide h1, .guide h2, .guide h3 { font-family: var(--g-head); color: var(--g-navy); line-height: 1.15; }
+        .guide strong { color: var(--g-navy); }
+        .guide .g-src { font-size: .7em; font-weight: 700; vertical-align: super; color: var(--g-teal); text-decoration: none; margin-left: 1px; }
+        .guide .g-src + .g-src::before { content: ","; color: var(--g-muted); }
+        .guide .g-src:hover, .guide .g-src:focus-visible { text-decoration: underline; }
+
+        .guide .g-series { font-family: var(--g-head); font-weight: 600; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--g-teal); margin-bottom: .6rem; }
+        .guide .g-back { color: var(--g-teal); text-decoration: none; }
+        .guide .g-back:hover, .guide .g-back:focus-visible { text-decoration: underline; }
+        .guide .g-hero { position: relative; background: var(--g-navy); color: #fff; border-radius: 18px 18px 18px 3px; padding: 2rem 2.2rem 2.2rem; }
+        .guide .g-hero h1 { color: #fff; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; }
+        .guide .g-hero h1 span { color: var(--g-aqua); }
+        .guide .g-hero p { font-size: 1.2rem; color: #DCE8F0; margin: .6rem 0 1.4rem; max-width: 36rem; }
+        .guide .g-btn { display: inline-flex; align-items: center; gap: .55rem; background: var(--g-aqua); color: var(--g-navy); font-family: var(--g-head); font-weight: 600; font-size: 1.05rem; padding: .7rem 1.3rem; border-radius: 999px; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+        .guide .g-btn:hover { background: #5FD0C4; transform: translateY(-2px); }
+        .guide .g-btn:focus-visible { outline: 3px solid var(--g-sun); outline-offset: 3px; }
+        .guide .g-steps { position: absolute; right: 2.2rem; bottom: 2.2rem; display: flex; align-items: flex-end; gap: 6px; }
+        .guide .g-steps i { display: block; width: 22px; border-radius: 6px; }
+        .guide .g-steps i:nth-child(1) { height: 20px; background: var(--g-aqua); }
+        .guide .g-steps i:nth-child(2) { height: 32px; background: #5FD0C4; }
+        .guide .g-steps i:nth-child(3) { height: 44px; background: #fff; }
+
+        .guide .g-label { font-family: var(--g-head); font-weight: 600; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: var(--g-teal); margin: 2.4rem 0 .9rem; }
+        .guide .g-skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .guide .g-skill { border-top: 5px solid var(--g-aqua); padding-top: .7rem; }
+        .guide .g-skill.s2 { border-color: var(--g-coral); }
+        .guide .g-skill.s3 { border-color: var(--g-navy); }
+        .guide .g-skill h3 { font-size: 1.35rem; font-weight: 600; }
+        .guide .g-skill p { color: var(--g-muted); margin-top: .3rem; }
+
+        .guide .g-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
+        .guide .g-rung { border-radius: 14px; padding: 1.3rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .55rem; }
+        .guide .g-rung.r1 { background: var(--g-aqua-soft); margin-top: 3rem; }
+        .guide .g-rung.r2 { background: var(--g-teal-soft); margin-top: 1.5rem; }
+        .guide .g-rung.r3 { background: var(--g-navy-soft); }
+        .guide .g-age { align-self: flex-start; font-family: var(--g-head); font-weight: 700; font-size: .95rem; color: #fff; padding: .15rem .75rem; border-radius: 999px; }
+        .guide .r1 .g-age { background: var(--g-aqua); } .guide .r2 .g-age { background: var(--g-teal); } .guide .r3 .g-age { background: var(--g-navy); }
+        .guide .g-rung h3 { font-size: 1.55rem; font-weight: 600; }
+        .guide .g-k { font-family: var(--g-head); font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g-teal); }
+        .guide .g-rung ul { padding-left: 1.15em; }
+        .guide .g-rung li { margin-bottom: .35rem; }
+        .guide .g-watch { margin-top: auto; border-top: 2px dashed rgba(16,58,90,.22); padding-top: .8rem; }
+        .guide .g-say { background: #fff; border-left: 4px solid var(--g-sun); border-radius: 12px 12px 12px 3px; padding: .7rem .9rem; font-style: italic; }
+
+        .guide .g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.6rem; align-items: start; }
+        .guide .g-panel h2 { font-size: 1.65rem; font-weight: 600; margin-bottom: .8rem; }
+        .guide .g-tag { display: inline-block; font-family: var(--g-head); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; background: var(--g-sun-soft); color: #8A5A00; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .6rem; }
+        .guide .g-steps-list { list-style: none; counter-reset: s; }
+        .guide .g-steps-list li { counter-increment: s; position: relative; padding-left: 2.3rem; margin-bottom: .8rem; }
+        .guide .g-steps-list li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--g-aqua); color: #fff; font-family: var(--g-head); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+        .guide .g-reflect { background: var(--g-coral-soft); border-radius: 14px; padding: 1.4rem 1.5rem; }
+        .guide .g-reflect .g-steps-list li::before { background: var(--g-coral); }
+        .guide .g-mean { background: #fff; border-radius: 10px; padding: .6rem .85rem; margin-bottom: .9rem; font-size: .98rem; }
+        .guide .g-mean b { color: var(--g-coral); font-family: var(--g-head); font-weight: 600; }
+
+        .guide .g-swap { width: 100%; border-collapse: collapse; }
+        .guide .g-swap th { text-align: left; font-family: var(--g-head); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .6rem; }
+        .guide .g-swap th.no { color: #A8443A; } .guide .g-swap th.yes { color: var(--g-teal); }
+        .guide .g-swap td { padding: .6rem; vertical-align: top; border-top: 1px solid var(--g-rule); }
+        .guide .g-swap td:first-child { color: var(--g-muted); }
+        .guide .g-swap td:last-child { font-weight: 700; color: var(--g-navy); }
+        .guide .g-note { font-size: .95rem; color: var(--g-muted); margin-top: .7rem; }
+        .guide .g-mc { display: flex; gap: .9rem; align-items: center; margin-bottom: .8rem; }
+        .guide .g-card { flex: none; width: 3.2rem; height: 4.3rem; border-radius: 8px; background: var(--g-navy); color: #fff; font-family: var(--g-head); font-weight: 700; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 var(--g-aqua); }
+
+        .guide .g-honest { margin-top: 2.6rem; background: var(--g-sun-soft); border-radius: 14px; padding: 1.4rem 1.6rem; display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; }
+        .guide .g-honest h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: .4rem; }
+        .guide .g-boards { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }
+        .guide .g-boards small { font-size: .75rem; color: var(--g-muted); line-height: 1.2; }
+        .guide .g-line { display: flex; gap: 3px; }
+        .guide .g-line i { width: 22px; height: 22px; border-radius: 4px; background: var(--g-aqua); color: #fff; font-family: var(--g-head); font-weight: 600; font-style: normal; font-size: .75rem; display: flex; align-items: center; justify-content: center; }
+        .guide .g-line i:nth-child(even) { background: var(--g-teal); } .guide .g-line i:last-child { background: var(--g-navy); }
+
+        .guide .g-sources { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--g-rule); font-size: .88rem; color: var(--g-muted); }
+        .guide .g-sources h2 { font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g-teal); margin-bottom: .6rem; }
+        .guide .g-sources ol { padding-left: 1.4em; }
+        .guide .g-sources li { margin-bottom: .45rem; scroll-margin-top: calc(var(--header-height) + 1rem); }
+        .guide .g-sources li:target { background: var(--g-sun-soft); border-radius: 6px; }
+        .guide .g-sources a { color: var(--g-teal); word-break: break-word; }
+        .guide .g-legal { margin-top: 1rem; font-size: .8rem; }
+
+        @media (max-width: 820px) {
+            .guide .g-skills, .guide .g-ladder, .guide .g-two { grid-template-columns: 1fr; }
+            .guide .g-rung.r1, .guide .g-rung.r2 { margin-top: 0; }
+            .guide .g-steps { display: none; }
+            .guide .g-hero { padding: 1.6rem 1.4rem 1.7rem; }
+            .guide .g-honest { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) { .guide .g-btn { transition: none; } .guide .g-btn:hover { transform: none; } }
+
+        /* D&D guide additions (scoped to .guide) */
+        .guide .g-hero .g-theme { font-size: 1rem; font-style: italic; color: #A9C4D6; margin: -.8rem 0 1.4rem; }
+        .guide .g-age.a1 { background: var(--g-aqua); } .guide .g-age.a2 { background: var(--g-teal); } .guide .g-age.a3 { background: var(--g-navy); }
+        .guide .g-ex { margin-bottom: .6rem; padding-left: .8rem; border-left: 3px solid var(--g-aqua); }
+        .guide .g-ex b { font-family: var(--g-head); font-weight: 600; color: var(--g-teal); }
+        .guide .g-steps-list + .g-ex { margin-top: .9rem; }
+        .guide .g-roll { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+        .guide .g-chip { flex: 1 1 4.5rem; min-height: 3.4rem; border-radius: 8px; background: var(--g-navy); color: #fff; font-family: var(--g-head); font-weight: 600; font-size: .95rem; line-height: 1.1; text-align: center; display: flex; align-items: center; justify-content: center; padding: .35rem .5rem; box-shadow: 3px 3px 0 var(--g-aqua); }
+        .guide .g-chip.die { background: var(--g-sun); color: var(--g-navy); }
+        .guide .g-chip.t { background: #fff; color: var(--g-coral); border: 2px solid var(--g-coral); box-shadow: none; }
+        .guide .g-wide { margin-top: 2.6rem; }
+        .guide .g-lead { margin-bottom: 1rem; }
+        .guide .g-dice { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 1rem; }
+        .guide .g-dice span { font-family: var(--g-head); font-weight: 700; font-size: .95rem; color: #fff; background: var(--g-navy); border-radius: 8px; padding: .3rem .8rem; box-shadow: 3px 3px 0 var(--g-aqua); }
+        .guide .g-dice span.big { background: var(--g-sun); color: var(--g-navy); }
+        .guide .g-agecols, .guide .g-dilemmas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+        .guide .g-agecols > div { background: var(--g-teal-soft); border-radius: 14px; padding: 1rem 1.1rem; }
+        .guide .g-agecols ul { padding-left: 1.15em; margin-top: .5rem; }
+        .guide .g-agecols li { margin-bottom: .35rem; }
+        .guide .g-dl { background: var(--g-sun-soft); border-left: 4px solid var(--g-sun); border-radius: 12px; padding: 1rem 1.1rem; }
+        .guide .g-dl p { margin-top: .5rem; }
+        .guide .g-dilemmas { margin-bottom: 1.4rem; }
+        .guide .g-steps-list.cols2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+        .guide .g-honest p + p { margin-top: .7rem; }
+        @media (max-width: 820px) {
+            .guide .g-agecols, .guide .g-dilemmas, .guide .g-steps-list.cols2 { grid-template-columns: 1fr; }
+        }
+
+        .guide .g-hero .g-coach { font-size: 1.05rem; margin: 1rem 0 0; }
+        .guide .g-coach a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+        .guide .g-coach a:hover { color: #5FD0C4; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="images/logo.png" alt="Level Up Gloucester" style="height:100px;width:auto;display:block;"></a>
+            <nav>
+                <a href="index.html#about">About</a>
+                <a href="index.html#founder">Founder</a>
+                <a href="board-of-directors.html">Board</a>
+                <a href="index.html#programs">Programs</a>
+                <a href="index.html#impact">Our Impact</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="guide">
+      <div class="g-wrap">
+        <p class="g-series"><a href="game-guides.html" class="g-back">&larr; All Game Guides</a> &nbsp;·&nbsp; Game Guide · No. 2</p>
+
+  <div class="g-hero">
+    <h1>Clue<span> ·</span> Behind the Game</h1>
+    <p>Every game of Clue is detective training: cross things off, notice what's missing, and don't point a finger without proof.</p>
+    <p class="g-theme">Yes, it's a murder mystery. We say so plainly, then remind kids it's make-believe, like a book or a movie.</p>
+    <a class="g-btn" href="assets/guides/clue-game-guide.pdf" download><i class="fa-solid fa-print" aria-hidden="true"></i> Download the printable PDF</a>
+<p class="g-coach"><a href="clue-play-coach.html">Playing right now? Open the Play Coach</a></p>
+<div class="g-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <h2 class="g-label">Three skills hiding in every game</h2>
+  <div class="g-skills">
+    <div class="g-skill s1">
+      <h3>Crossing it off</h3>
+      <p>Clue starts with 324 possible answers. Kids win by ruling things out, one card at a time. That's deduction.<a class="g-src" href="#src1">1</a></p>
+    </div>
+    <div class="g-skill s2">
+      <h3>This, not that</h3>
+      <p>When a player <em>can't</em> show a card, that's a clue too. Learning from what <em>didn't</em> happen is hard, even for grown-ups.<a class="g-src" href="#src4">4</a></p>
+    </div>
+    <div class="g-skill s3">
+      <h3>Proof before blame</h3>
+      <p>In Clue, a wrong accusation knocks you out. In life, it hurts a friend. Either way: check the evidence first.<a class="g-src" href="#src2">2</a><a class="g-src" href="#src6">6</a></p>
+    </div>
+  </div>
+  <h2 class="g-label">The ladder: same game, new lessons as they grow</h2>
+  <div class="g-ladder">
+    <div class="g-rung r1">
+      <span class="g-age">Ages 8–9</span>
+      <h3>New detectives</h3>
+      <div>
+        <div class="g-k">Try this</div>
+        <ul>
+          <li>First, cross off every card in your <strong>own hand</strong>. Those can't be in the envelope.</li>
+          <li>When someone shows you a card, mark it <strong>right away</strong>.</li>
+          <li>After the game, practice a <strong>"because"</strong>: <em>"I knew it was the Library, because…"</em></li>
+        </ul>
+      </div>
+      <div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They use the notebook without reminders. After the game, they can say why things are crossed off.</p></div>
+      <div class="g-k say-k">Say this</div>
+      <div class="g-say">"You checked your notes before you guessed. That's real detective work."</div>
+    </div>
+    <div class="g-rung r2">
+      <span class="g-age">Ages 10–11</span>
+      <h3>Sharp detectives</h3>
+      <div>
+        <div class="g-k">Try this</div>
+        <ul>
+          <li>A player says <em>"I can't show anything."</em> Ask: <em>"What does that tell us?"</em> (They have none of the three.)</li>
+          <li><strong>Nobody</strong> can show a card? <em>"So where are those three?"</em> (In the envelope, or your own hand.)</li>
+          <li>Before a suggestion: <em>"Which question would teach you the most?"</em></li>
+        </ul>
+      </div>
+      <div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They get as much out of a "no" as a "yes."</p></div>
+      <div class="g-k say-k">Say this</div>
+      <div class="g-say">"Nobody had it, and you figured out what that meant. Nice thinking."</div>
+    </div>
+    <div class="g-rung r3">
+      <span class="g-age">Ages 12–13</span>
+      <h3>Master detectives</h3>
+      <div>
+        <div class="g-k">Try this</div>
+        <ul>
+          <li>Watch <em>other</em> turns. If someone shows a card you can't see, note <strong>which three</strong> it could be.</li>
+          <li><em>"Why name a card you already hold?"</em> (To hide what you're hunting, or test the other two.)</li>
+          <li>Before accusing: <em>"How sure are you? What would prove you wrong?"</em><a class="g-src" href="#src3">3</a></li>
+        </ul>
+      </div>
+      <div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They wait until the case is closed, and can explain why.</p></div>
+      <div class="g-k say-k">Say this</div>
+      <div class="g-say"><b>After the game:</b> "Walk me through your case. What's ruled out, and how do you know?"</div>
+    </div>
+  </div>
+  <div class="g-two">
+    <div class="g-panel">
+      <span class="g-tag">From our Level Up tables</span>
+      <h2>Before they accuse</h2>
+      <ol class="g-steps-list">
+        <li><strong>Ask for a number.</strong> "How sure are you, 1 to 10?"</li>
+        <li><strong>Have them check in secret.</strong> "Check your notes again." Don't peek. It gives away their cards.</li>
+        <li><strong>Ask what could be wrong.</strong> "Anything you haven't ruled out? Don't tell me." We all tend to look for what fits our idea, not what breaks it.<a class="g-src" href="#src3">3</a></li>
+        <li><strong>If they're out, keep them in.</strong> They can't win now, but they still show cards. "The game still needs you."</li>
+      </ol>
+      <div class="g-ex"><b>Make it a story.</b> Call each player by their pawn's name, like Plum or White. Read the final accusation out loud like the last page of a mystery, then say "Case closed!" A story voice reminds everyone it's make-believe.</div>
+      <div class="g-ex"><b>Then open the notebooks.</b> Now it's safe to share. "Show me in your notebook. How did you solve it?"</div>
+    </div>
+    <div class="g-panel g-reflect">
+      <span class="g-tag">From our Level Up tables</span>
+      <h2>When the blame gets real</h2>
+      <div class="g-mean"><b>What it looks like:</b> "You cheated!" "You peeked!" Blaming a real person with no evidence.</div>
+      <ol class="g-steps-list">
+        <li><strong>Pause the game.</strong> "Hold on, detective. What's the evidence?"</li>
+        <li><strong>Split "I think" from "I know."</strong> Kids (and lots of adults) mix up a hunch with proof.<a class="g-src" href="#src2">2</a></li>
+        <li><strong>Look for other answers.</strong> "What else could explain it?"</li>
+        <li><strong>Make it right.</strong> Wrong about someone? "My mistake. Sorry."</li>
+      </ol>
+      <p class="g-note">Kids who jump to "they meant it" are more likely to react with anger.<a class="g-src" href="#src6">6</a> Checking first is calming <em>and</em> kind.</p>
+    </div>
+  </div>
+  <div class="g-two">
+    <div class="g-panel">
+      <h2>Praise that helps</h2>
+      <table class="g-swap">
+        <tr><th class="no">Instead of…</th><th class="yes">Try…</th></tr>
+        <tr><td>"You're so smart!"</td><td>"You crossed things off carefully. That's how you solved it."</td></tr>
+        <tr><td>"You won!"</td><td>"You waited until you were sure. Great detective work."</td></tr>
+        <tr><td>"Too bad, wrong guess."</td><td>"Bold guess! What did the evidence miss?"</td></tr>
+              </table>
+      <p class="g-note">Kids praised for being "smart" tend to give up after a hard problem. Kids praised for <strong>how they worked</strong> keep trying.<a class="g-src" href="#src7">7</a></p>
+    </div>
+    <div class="g-panel">
+      <h2>Seeing what's <em>not</em> there</h2>
+      <div class="g-roll"><div class="g-chip">Colonel Mustard</div><div class="g-chip">Rope</div><div class="g-chip">Kitchen</div></div>
+      <div class="g-ex"><b>You ask:</b> "Colonel Mustard, with the Rope, in the Kitchen?"</div>
+      <div class="g-ex"><b>Player 1:</b> "Can't show anything." → They hold <strong>none</strong> of these three.</div>
+      <div class="g-ex"><b>Player 2:</b> secretly shows the Rope. → Cross it off.</div>
+      <div class="g-ex"><b>Ask your detective:</b> "What did we learn from Player 1?" Most kids only notice Player 2.<a class="g-src" href="#src4">4</a></div>
+    </div>
+  </div>
+  <div class="g-honest">
+    <div class="g-boards" aria-hidden="true">
+      <svg width="64" height="46" viewBox="0 0 64 46"><rect x="2" y="8" width="60" height="36" rx="3" fill="#fff" stroke="#103A5A" stroke-width="2.5"/><path d="M2 10 L32 30 L62 10" fill="none" stroke="#103A5A" stroke-width="2.5"/><circle cx="50" cy="10" r="9" fill="#F4B63F"/><text x="50" y="14.5" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" text-anchor="middle" fill="#103A5A">?</text></svg>
+      <small>The research is on<br>the skills, not the box</small>
+    </div>
+    <div>
+      <h2>What the research does (and doesn't) say</h2>
+      <p>No study we found tests Clue itself. Studies do show that even <strong>preschoolers</strong> can reason by elimination ("it's A or B, and it's not A, so it's B"),<a class="g-src" href="#src1">1</a> and that <strong>keeping track</strong> and <strong>stopping to think</strong> are skills that grow with practice.<a class="g-src" href="#src5">5</a> Clue gives kids lots of that practice. We're connecting those findings to Clue, not claiming Clue was tested.</p>
+    </div>
+  </div>
+  <div class="g-sources">
+    <h2>Sources</h2>
+    <ol>
+      <li id="src1">Mody &amp; Carey (2016). The emergence of reasoning by the disjunctive syllogism in early childhood. <em>Cognition</em>. <a href="https://doi.org/10.1016/j.cognition.2016.05.012" target="_blank" rel="noopener noreferrer">doi.org/10.1016/j.cognition.2016.05.012</a></li>
+      <li id="src2">Kuhn (1989). Children and adults as intuitive scientists. <em>Psychological Review</em>. <a href="https://doi.org/10.1037/0033-295X.96.4.674" target="_blank" rel="noopener noreferrer">doi.org/10.1037/0033-295X.96.4.674</a></li>
+      <li id="src3">Klayman &amp; Ha (1987). Confirmation, disconfirmation, and information in hypothesis testing. <em>Psychological Review</em>. <a href="https://doi.org/10.1037/0033-295X.94.2.211" target="_blank" rel="noopener noreferrer">doi.org/10.1037/0033-295X.94.2.211</a></li>
+      <li id="src4">Newman, Wolff &amp; Hearst (1980). The feature-positive effect in adult human subjects. <em>Journal of Experimental Psychology: Human Learning and Memory</em>. <a href="https://doi.org/10.1037/0278-7393.6.5.630" target="_blank" rel="noopener noreferrer">doi.org/10.1037/0278-7393.6.5.630</a></li>
+      <li id="src5">Diamond (2013). Executive functions. <em>Annual Review of Psychology</em>. <a href="https://doi.org/10.1146/annurev-psych-113011-143750" target="_blank" rel="noopener noreferrer">doi.org/10.1146/annurev-psych-113011-143750</a></li>
+      <li id="src6">Crick &amp; Dodge (1994). A review and reformulation of social information-processing mechanisms in children's social adjustment. <em>Psychological Bulletin</em>. <a href="https://doi.org/10.1037/0033-2909.115.1.74" target="_blank" rel="noopener noreferrer">doi.org/10.1037/0033-2909.115.1.74</a></li>
+      <li id="src7">Mueller &amp; Dweck (1998). Praise for intelligence can undermine children's motivation and performance. <em>Journal of Personality and Social Psychology</em>. <a href="https://doi.org/10.1037/0022-3514.75.1.33" target="_blank" rel="noopener noreferrer">doi.org/10.1037/0022-3514.75.1.33</a></li>
+    </ol>
+  <p class="g-legal">© 2026 Level Up Gloucester. Free for families and educators to print and share. Not for resale. Please don't remove our name. Clue is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.</p>
+</div>
+
+      </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>Level Up Gloucester</h4>
+                    <p>A 501(c)(3) nonprofit youth development organization.</p>
+                    <p>Building leaders and community, one game at a time.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <a href="mailto:Levelupgloucester@gmail.com">Levelupgloucester@gmail.com</a>
+                    <a href="tel:978-309-9001">978-309-9001</a>
+                    <a href="https://www.levelupgloucester.org/" target="_blank" rel="noopener noreferrer">www.levelupgloucester.org</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <p>Follow our journey and join the community.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/LevelupGloucester" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; Level Up Gloucester. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

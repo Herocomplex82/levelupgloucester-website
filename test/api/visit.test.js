@@ -24,6 +24,14 @@ describe("POST /api/visit", () => {
     await env.DB.prepare("DELETE FROM page_visits").run();
   });
 
+  it.each([
+    "sorry", "clue", "dnd", "uno", "taco-cat", "battleship",
+    "forbidden-island", "guess-who", "the-mind", "puzzles", "pokemon", "magic",
+  ])("counts the %s Play Coach", async (game) => {
+    const response = await visit({ page: `${game}-play-coach` });
+    expect(response.status).toBe(204);
+  });
+
   it("counts a first visit as new and sets a cookie holding only today's date", async () => {
     const response = await visit({ page: PAGE });
     expect(response.status).toBe(204);

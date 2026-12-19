@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Battleship Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing Battleship with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>Battleship Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>7–8</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>9–10</span></label>
+      <label><input type="radio" name="age" value="2"><span>11–13</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/battleship-game-guide.html">Battleship game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>The rules in one minute</h3>
+    <ul>
+      <li>Hide your ships on your own grid, across or down. Once you start, they can't move.</li>
+      <li>Take turns calling one spot, such as B-7.</li>
+      <li>The other player says &quot;hit&quot; or &quot;miss.&quot; Mark it with a peg.</li>
+      <li>When every hole in a ship is hit, say that it sank.</li>
+      <li>Sink the whole fleet to win.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">These are the classic rules. Some editions are different, so if your box disagrees, go with your box.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>How big is each ship?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap a ship. Names vary by edition.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/battleship-game-guide.html">full Battleship game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester, a 501(c)(3) nonprofit. Battleship is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"battleship","ages":["7–8","9–10","11–13"],"setup":{"lead":["Make the grid easy to read first.","Set up, then talk about keeping track.","Let them hide a fleet and make a plan."],"steps":[["Show them how B-7 works: one finger on the letter, one on the number, and slide until they meet.","Use three ships each for a shorter game.","Check that their ships sit across or down, never diagonal.","Say: \"I can't see your board, so I'm trusting you. You can trust me too.\""],["Place all the ships across or down, never diagonal.","Ask: \"How will you keep track of your misses?\"","Say: \"I can't see your board, so I'm trusting you. You can trust me too.\"","Agree on when to stop if the game runs long."],["Place all the ships across or down, never diagonal.","Ask: \"Where do most people hide their ships?\"","Have them pick a search pattern before the first shot.","Agree on whether you'll announce which ship was hit."]]},"rules":["Hide your ships on your own grid, across or down. Once you start, they can't move.","Take turns calling one spot, such as B-7.","The other player says \"hit\" or \"miss.\" Mark it with a peg.","When every hole in a ship is hit, say that it sank.","Sink the whole fleet to win."],"moments":[{"id":"misses","title":"Miss after miss","do":"Name the frustration, then look at the board together.","say":["\"Lots of misses! Look at all the places it isn't.\"","\"That's frustrating. Look how much ocean you've ruled out.\"","\"Where is there still room for the biggest ship?\""],"nextLabel":"Then","next":"Ask them to pick the next three shots as a plan."},{"id":"hit","title":"They got a hit","do":"Cheer, then wait. See if they figure out where to aim next.","say":["\"A hit! Where could the rest of the ship be?\"","\"Nice! Which spots touch that one?\"","\"What does that hit tell you?\""],"nextLabel":"If they guess far away","next":"Ask: \"Could the ship still be near your hit?\" Then let them choose."},{"id":"truth","title":"That \"miss\" was really a hit","do":"Leave room for an honest mistake. Talk quietly, away from other players.","say":["\"Let's both check our boards again.\"","\"Oops, I think we mixed one up. Can you double-check?\"","\"This game only works if we trust each other. Anything you want to fix?\""],"nextLabel":"If they tell you","next":"Say \"Thanks for telling me. That took guts.\" Fix the peg and keep playing."},{"id":"sunk","title":"Their ship got sunk","do":"Give them a moment. Then point them back to their own search.","say":["\"Oh no, your ship! You still have more.\"","\"They found it. What do you know about their fleet?\"","\"That one hurt. How do you think they found it?\""],"nextLabel":"When yours sinks","next":"Say \"You got me!\" in a fun voice and tell them what they did well."},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"rules","title":"They bent the rules","do":"Assume it was a mistake first. Fix it together without making it a big deal.","say":["\"Let's try that turn again together.\"","\"Hmm, I saw that differently. Let's check.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"They lost","do":"Let them be disappointed. Don't rush to cheer them up or explain that it's only a game.","say":["\"You kept playing even when it got hard. I saw that!\"","\"Losing stinks. You stuck with it to the end.\"","\"Tough one. You played it out, and I noticed.\""],"nextLabel":"Then","next":"Say \"Good game,\" and ask if they want to play again today or another day."},{"id":"won","title":"They won","do":"Celebrate, and talk about how they played more than the win.","say":["\"You did it! And you took such good turns.\"","\"Good game! You were kind to play with.\"","\"Nice game. Which move made the difference?\""],"nextLabel":"Then","next":"Have them say \"Good game\" to everyone and tell one player something they did well."}],"lookup":{"title":"How big is each ship?","prompt":"Tap a ship. Names vary by edition.","words":true,"items":[["Carrier","Five holes.","Where is there room for five in a row?"],["Battleship","Four holes.","Where could it not fit anymore?"],["Destroyer","Three holes. Older sets call it the Cruiser.","How many three-hole ships are left?"],["Submarine","Three holes.","Did that hit belong to this ship or another one?"],["Patrol Boat","Two holes. Older sets call this one the Destroyer.","Why is the smallest ship so hard to find?"]]},"wrap":{"do":"Shake hands and say \"Good game.\" Do it every time, win or lose, and let them see you do it when you lose.","say":["\"You marked every shot. That's careful work.\"","\"You used your hits to make a plan.\"","\"I trusted you the whole game, and you earned it.\""],"ask":["\"Where was your best hiding spot?\"","\"What did your misses teach you?\"","\"What would you change about where you hid your ships?\""],"next":["Add one more ship.","Try a new search pattern.","Have them draw a bigger grid on paper and play on that."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

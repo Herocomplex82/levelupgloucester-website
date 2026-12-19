@@ -1,0 +1,53 @@
+import { moment, GOOD_GAME } from '../common.mjs';
+export default {
+  published: true,
+  slug: 'magic', name: 'Magic: The Gathering', short: 'Magic', no: 12, ages: 'Ages 9–13+',
+  blurb: 'Thinking before you act, learning from a loss, and making room for new players.',
+  legal: 'Magic: The Gathering is a trademark of Wizards of the Coast. Level Up Gloucester is not affiliated with or endorsed by Wizards of the Coast.',
+  guide: {
+    hero: 'Part chess, part story, part deck you built yourself. Every turn asks the same thing: what matters most right now?',
+    theme: 'Magic is usually marked 13+. Some art has monsters, magic, and scary scenes. Look through a deck first if you\'re playing with younger kids.',
+    skills: [
+      ['Thinking before acting', 'You can\'t cast everything. Stopping to choose is self-control and planning working together.{diamond}'],
+      ['Explaining your thinking', 'Cards are dense. Students who explained ideas to themselves as they read understood them better.{chi}'],
+      ['Learning from a loss', 'Good players lose often. The useful question is <em>"What would I change?"</em>'],
+    ],
+    rungs: [
+      ['Ages 9–10', 'Apprentices', ['Use a <strong>simple, ready-made deck</strong> with mostly creatures.', 'Play with hands face up for the first few games.', 'Every turn: untap, draw, land, spell, attack. Say it together.', 'Read new cards out loud.'], 'They play a land first and count their mana without help.', 'You read that whole card and worked out what it does.'],
+      ['Ages 11–12', 'Spellcasters', ['<em>"What could they do if you attack with everything?"</em>', 'In a <strong>practice game</strong>, have them explain each play before they make it.', '<em>"Do you need to cast that now?"</em>', 'Swap decks, so they see how each one works.'], 'They keep a blocker back on purpose.', 'You left a blocker home. What were you worried about?'],
+      ['Ages 13+', 'Deck designers', ['<em>"What\'s your deck\'s plan in one sentence?"</em>', 'After a loss, change <strong>two cards</strong>, not twenty.', 'Set a budget for cards and have them stick to it.', 'In a group game, talk about deals and keeping your word.'], 'They can name the turn that decided the game, win or lose.', 'Which turn would you want back? What would you do?'],
+    ],
+    panel: ['After a tough loss', ['<strong>Give it a minute.</strong> Nobody wants a lesson while they\'re shuffling.', '<strong>Ask one question.</strong> "Which turn would you want back?"', '<strong>Split luck from choices.</strong> "No lands was luck. What was up to you?"', '<strong>Change one thing.</strong> Swap two cards or try one new plan. Then play again.']],
+    reflect: ['When the table stops being fun', 'a much stronger deck, rushing a new player, or sighing at someone\'s slow turn.', ['<strong>Check the match.</strong> "Are these decks a fair fight?"', '<strong>Protect learning time.</strong> "Take your time. We all learned once."', '<strong>Switch it up.</strong> Trade decks, or team up two against two.', '<strong>Say what we want.</strong> "A good game is one where everyone got to play."']],
+    praise: [['"You\'re a genius!"', '"You thought about their turn before you took yours."'], ['"You just got lucky."', '"You were ready when that card showed up."'], ['"You should have blocked."', '"What did you see there?"']],
+    example: ['To attack or not?', ['You: 3/3', 'Them: 2/2', 'You: 4 life'], [['The numbers:', 'a 3/3 deals 3 damage and takes 3 to destroy.'], ['If you attack:', 'your 3/3 taps, so it can\'t block on their next turn.'], ['Their turn:', 'the 2/2 gets through. You go from 4 life to 2.'], ['Ask:', '"Can you win before that matters?"']]],
+    honest: 'These studies didn\'t test Magic. The study on explaining your thinking had <strong>24 eighth graders</strong> read about the human body.{chi} It\'s a small study of a different task, but "tell me why you\'re making that play" is easy to try. Packs also cost money and what\'s inside is luck, so set a budget.',
+  },
+  coach: {
+    ages: ['9–10', '11–12', '13+'],
+    setup: { lead: ['Use simple decks and play with hands showing.', 'Use two decks that are a fair match.', 'Talk about the kind of game you want.'],
+      steps: [['Pick two simple, ready-made decks. Look through the art first.', 'Shuffle and draw 7 cards each. Lay your hands face up.', 'Start at 20 life and write it down.', 'Practice one turn together: untap, draw, land, spell, attack.'],
+        ['Pick two decks that are about equally strong.', 'Shuffle and draw 7 cards. Agree on one free redraw.', 'Start at 20 life and write it down.', 'Say: "Read your cards out loud when you play them."'],
+        ['Ask: "Fast game or relaxed game?"', 'Check that the decks are a fair fight.', 'Shuffle, draw 7, and start at 20 life. Commander starts at 40.', 'If someone is new, agree to slow down and explain.']] },
+    rulesNote: 'These are the basics for a two-player game. Magic has thousands of cards, and if a card breaks a rule, the card wins.',
+    rules: ['Start your turn by untapping your cards and drawing one. The player who goes first skips their first draw.', 'Play one land per turn. Tap lands to pay for spells.', 'Cast spells, attack, then cast more if you still have mana.', 'A creature can\'t attack on the turn it comes in, but it can block on the next player\'s turn.', 'Blocked creatures fight each other. Unblocked ones hit the player.', 'Bring your opponent from 20 life to zero to win.'],
+    moments: [
+      { id: 'mana', title: 'They can\'t draw any lands', do: 'Say out loud that this part is luck. It happens to everyone.', say: ['"The deck is being mean today! It\'s not your fault."', '"That\'s just bad luck. What can you do with what you have?"', '"What\'s the best you can do to stay alive?"'], nextLabel: 'If it\'s not fun anymore', next: 'Shuffle up and start over. No shame in it, and it doesn\'t count as a loss.' },
+      { id: 'card', title: 'A card is confusing', do: 'Read it out loud together, one sentence at a time.', say: ['"Let\'s read it one piece at a time."', '"Tell me what you think it does."', '"What does the card say exactly? Let\'s look up the ruling."'], nextLabel: 'If you can\'t agree', next: 'Pick a fair answer, keep playing, and look it up after the game.' },
+      { id: 'bigcard', title: 'Their best creature got destroyed', do: 'Let it sting. Then ask what they can do next.', say: ['"Aw, that was a great one. What else do you have?"', '"They used a good card to stop it. That counts for something."', '"What does that tell you about what they\'re holding?"'], nextLabel: 'When it happens to you', next: 'Say "Good play" and mean it. They\'re learning how to react from you.' },
+      { id: 'attack', title: 'They attack with everything', do: 'Ask one question before the attack is final. Then let them choose.', say: ['"If they all attack, who\'s left to block?"', '"What happens on my turn if you do that?"', '"Does this win the game? If not, what\'s the risk?"'], nextLabel: 'If it goes badly', next: 'Don\'t say "I told you so." Ask: "What did you learn?"' },
+      { id: 'uneven', title: 'It isn\'t a fair fight', do: 'Say so. An uneven match isn\'t anyone\'s fault.', say: ['"Let\'s trade decks!"', '"These decks don\'t match up well. Want to swap?"', '"What would make this fun for both of you?"'], nextLabel: 'Then', next: 'Swap decks, lend a stronger one, or team up.' },
+      moment('upset'), moment('rules'), moment('lost', { next: 'Give it a minute. Then ask one question: "Which turn would you want back?"' }), moment('won')],
+    lookup: { title: 'What does this mean?', prompt: 'Tap one.', words: true, items: [
+      ['Land', 'Makes mana to pay for spells. Play one per turn.', 'Which color do you need?'],
+      ['Creature', 'Attacks and blocks. The numbers are power and toughness, so a 3/2 deals 3 and is destroyed by 2.', 'Better at attacking, or blocking?'],
+      ['Instant', 'You can cast it almost any time, even on someone else\'s turn.', 'Is it better to wait?'],
+      ['Sorcery', 'You can only cast it on your own turn, outside of combat.', 'Before you attack, or after?'],
+      ['Enchantment', 'Stays on the table and keeps working.', 'How does this change your plan?'],
+      ['Artifact', 'An object that stays on the table. Most work with any color.', 'What does it work well with?'],
+      ['Tap', 'Turn a card sideways to show it has been used.', 'Do you want to save it for later?'],
+      ['Flying', 'Can only be blocked by creatures with flying or reach.', 'Who can stop it?'],
+      ['Trample', 'Extra damage goes through to the player.', 'How much gets through?']] },
+    wrap: { do: GOOD_GAME, say: ['"You read some really hard cards today."', '"You thought about my turn before you took yours."', '"You made that fun to play against."'], ask: ['"Which card was your favorite?"', '"Which turn would you want back?"', '"What\'s one thing you\'d change about your deck?"'], next: ['Play with hands hidden.', 'Trade decks and play again.', 'Swap two cards and test the deck.'] },
+  },
+};

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNO Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing UNO with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>UNO Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>4–5</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>6–8</span></label>
+      <label><input type="radio" name="age" value="2"><span>9–13</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/uno-game-guide.html">UNO game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>The rules in one minute</h3>
+    <ul>
+      <li>Match the top card by color, number, or symbol.</li>
+      <li>Can't play? Draw one card. If it works, you can play it.</li>
+      <li>Say &quot;UNO!&quot; when you have one card left. If someone catches you first, draw two.</li>
+      <li>Officially, you can only play a Wild Draw Four when you have no card that matches the color.</li>
+      <li>First player out of cards wins the round.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">These are the classic rules. Some editions are different, so if your box disagrees, go with your box.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>What does this card do?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap a card.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/uno-game-guide.html">full UNO game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester, a 501(c)(3) nonprofit. UNO is a trademark of Mattel. Level Up Gloucester is not affiliated with or endorsed by Mattel.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"uno","ages":["4–5","6–8","9–13"],"setup":{"lead":["Keep the hands small and the rules simple.","Agree on the rules before you deal.","Let the table choose its rules."],"steps":[["Take out every card that isn't a number.","Deal 3 cards each and lay them face up.","Play by color. Add numbers when they notice a match.","Call it done when someone runs out, then deal again."],["Deal 7 cards each, or 5 for a shorter game.","Start with number cards, Skip, and Draw Two. Add the rest over time.","Agree now: if you draw a card that works, can you play it right away?","Say it out loud: \"Somebody is going to draw a lot of cards today. What will we do when it happens?\""],["Deal 7 cards each.","Vote on house rules, such as stacking. Write down what you decide.","Pick who settles arguments about who said \"UNO!\" first.","Ask: \"What's your plan for your Wild cards?\""]]},"rules":["Match the top card by color, number, or symbol.","Can't play? Draw one card. If it works, you can play it.","Say \"UNO!\" when you have one card left. If someone catches you first, draw two.","Officially, you can only play a Wild Draw Four when you have no card that matches the color.","First player out of cards wins the round."],"moments":[{"id":"draw","title":"They got hit with a Draw Four","do":"Give them a second to groan. Then help them look for something good in the new cards.","say":["\"Whoa, so many cards! Let's count them together.\"","\"Ugh, four cards. Did you get anything good?\"","\"That one hurt. What can you do with a bigger hand?\""],"nextLabel":"When it happens to you","next":"Take your cards with a laugh: \"Okay, okay. I'll be back.\""},{"id":"target","title":"Someone keeps getting picked on","do":"Pause the game. Talk about the pattern without blaming one player.","say":["\"Let's give someone else a turn to draw.\"","\"Let's look at who keeps getting hit. How would that feel?\"","\"Is that strategy, or are we piling on?\""],"nextLabel":"Then","next":"Keep playing. Stopping someone who has one card left is fair."},{"id":"uno","title":"A fight over who said \"UNO!\"","do":"Don't be the judge. Ask what each player saw.","say":["\"Let's all say UNO together!\"","\"You both saw something different. What's fair?\"","\"You two work it out. What rule do you want from here on?\""],"nextLabel":"If they're stuck","next":"Nobody draws, and the next call counts."},{"id":"stuck","title":"They don't see a card to play","do":"Wait. Let them look at every card before you help.","say":["\"What color is on top? Do you have that color?\"","\"You checked the color. What about the number?\"","\"You have more than one move. Want a hint?\""],"nextLabel":"If nothing works","next":"Drawing is a normal turn, not a mistake. Say so."},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"rules","title":"They bent the rules","do":"Assume it was a mistake first. Fix it together without making it a big deal.","say":["\"Let's try that turn again together.\"","\"Hmm, I saw that differently. Let's check.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"They lost","do":"Let them be disappointed. Don't rush to cheer them up or explain that it's only a game.","say":["\"You kept playing even when it got hard. I saw that!\"","\"Losing stinks. You stuck with it to the end.\"","\"Tough one. You played it out, and I noticed.\""],"nextLabel":"Then","next":"Say \"Good game,\" and ask if they want to play again today or another day."},{"id":"won","title":"They won","do":"Celebrate, and talk about how they played more than the win.","say":["\"You did it! And you took such good turns.\"","\"Good game! You were kind to play with.\"","\"Nice game. Which move made the difference?\""],"nextLabel":"Then","next":"Have them say \"Good game\" to everyone and tell one player something they did well."}],"lookup":{"title":"What does this card do?","prompt":"Tap a card.","words":true,"items":[["Number","Play it on the same color or the same number.","Is there another card that would work?"],["Skip","The next player loses a turn.","Who does this help?"],["Reverse","Play goes the other way. With two players, it works like a Skip.","Who goes next now?"],["Draw Two","The next player draws two cards and loses a turn.","Use it now, or save it?"],["Wild","Play it on anything and choose the color.","Which color do you have the most of?"],["Wild Draw Four","Choose the color. The next player draws four and loses a turn. Officially, only play it if you have no card in the current color.","Do you have to use it right now?"]]},"wrap":{"do":"Shake hands and say \"Good game.\" Do it every time, win or lose, and let them see you do it when you lose.","say":["\"You waited for your turn, and that's hard!\"","\"You drew all those cards and you kept going.\"","\"I liked how you held that card until you needed it.\""],"ask":["\"What's your favorite color card?\"","\"What was the hardest part? What did you do about it?\"","\"Which house rule should we keep? Which one should go?\""],"next":["Add one new kind of card.","Let them deal and explain the rules.","Have them invent a house rule and test it."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

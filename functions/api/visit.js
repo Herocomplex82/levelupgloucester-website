@@ -4,7 +4,10 @@
 import { recordPageVisit } from "../../lib/db.js";
 import { easternDate, lastVisitDate } from "../../lib/visits.js";
 
-const COUNTED_PAGES = new Set(["sorry-play-coach"]);
+const COUNTED_PAGES = new Set(
+  ["sorry", "clue", "dnd", "uno", "taco-cat", "battleship", "forbidden-island", "guess-who", "the-mind", "puzzles", "pokemon", "magic"]
+    .map((game) => `${game}-play-coach`)
+);
 const COOKIE_MAX_AGE_SECONDS = 400 * 24 * 60 * 60;
 
 export async function onRequestPost({ request, env }) {

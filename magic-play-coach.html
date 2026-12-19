@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Magic Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing Magic: The Gathering with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>Magic Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>9–10</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>11–12</span></label>
+      <label><input type="radio" name="age" value="2"><span>13+</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/magic-game-guide.html">Magic game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>The rules in one minute</h3>
+    <ul>
+      <li>Start your turn by untapping your cards and drawing one. The player who goes first skips their first draw.</li>
+      <li>Play one land per turn. Tap lands to pay for spells.</li>
+      <li>Cast spells, attack, then cast more if you still have mana.</li>
+      <li>A creature can't attack on the turn it comes in, but it can block on the next player's turn.</li>
+      <li>Blocked creatures fight each other. Unblocked ones hit the player.</li>
+      <li>Bring your opponent from 20 life to zero to win.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">These are the basics for a two-player game. Magic has thousands of cards, and if a card breaks a rule, the card wins.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>What does this mean?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap one.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/magic-game-guide.html">full Magic game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester, a 501(c)(3) nonprofit. Magic: The Gathering is a trademark of Wizards of the Coast. Level Up Gloucester is not affiliated with or endorsed by Wizards of the Coast.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"magic","ages":["9–10","11–12","13+"],"setup":{"lead":["Use simple decks and play with hands showing.","Use two decks that are a fair match.","Talk about the kind of game you want."],"steps":[["Pick two simple, ready-made decks. Look through the art first.","Shuffle and draw 7 cards each. Lay your hands face up.","Start at 20 life and write it down.","Practice one turn together: untap, draw, land, spell, attack."],["Pick two decks that are about equally strong.","Shuffle and draw 7 cards. Agree on one free redraw.","Start at 20 life and write it down.","Say: \"Read your cards out loud when you play them.\""],["Ask: \"Fast game or relaxed game?\"","Check that the decks are a fair fight.","Shuffle, draw 7, and start at 20 life. Commander starts at 40.","If someone is new, agree to slow down and explain."]]},"rulesNote":"These are the basics for a two-player game. Magic has thousands of cards, and if a card breaks a rule, the card wins.","rules":["Start your turn by untapping your cards and drawing one. The player who goes first skips their first draw.","Play one land per turn. Tap lands to pay for spells.","Cast spells, attack, then cast more if you still have mana.","A creature can't attack on the turn it comes in, but it can block on the next player's turn.","Blocked creatures fight each other. Unblocked ones hit the player.","Bring your opponent from 20 life to zero to win."],"moments":[{"id":"mana","title":"They can't draw any lands","do":"Say out loud that this part is luck. It happens to everyone.","say":["\"The deck is being mean today! It's not your fault.\"","\"That's just bad luck. What can you do with what you have?\"","\"What's the best you can do to stay alive?\""],"nextLabel":"If it's not fun anymore","next":"Shuffle up and start over. No shame in it, and it doesn't count as a loss."},{"id":"card","title":"A card is confusing","do":"Read it out loud together, one sentence at a time.","say":["\"Let's read it one piece at a time.\"","\"Tell me what you think it does.\"","\"What does the card say exactly? Let's look up the ruling.\""],"nextLabel":"If you can't agree","next":"Pick a fair answer, keep playing, and look it up after the game."},{"id":"bigcard","title":"Their best creature got destroyed","do":"Let it sting. Then ask what they can do next.","say":["\"Aw, that was a great one. What else do you have?\"","\"They used a good card to stop it. That counts for something.\"","\"What does that tell you about what they're holding?\""],"nextLabel":"When it happens to you","next":"Say \"Good play\" and mean it. They're learning how to react from you."},{"id":"attack","title":"They attack with everything","do":"Ask one question before the attack is final. Then let them choose.","say":["\"If they all attack, who's left to block?\"","\"What happens on my turn if you do that?\"","\"Does this win the game? If not, what's the risk?\""],"nextLabel":"If it goes badly","next":"Don't say \"I told you so.\" Ask: \"What did you learn?\""},{"id":"uneven","title":"It isn't a fair fight","do":"Say so. An uneven match isn't anyone's fault.","say":["\"Let's trade decks!\"","\"These decks don't match up well. Want to swap?\"","\"What would make this fun for both of you?\""],"nextLabel":"Then","next":"Swap decks, lend a stronger one, or team up."},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"rules","title":"They bent the rules","do":"Assume it was a mistake first. Fix it together without making it a big deal.","say":["\"Let's try that turn again together.\"","\"Hmm, I saw that differently. Let's check.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"They lost","do":"Let them be disappointed. Don't rush to cheer them up or explain that it's only a game.","say":["\"You kept playing even when it got hard. I saw that!\"","\"Losing stinks. You stuck with it to the end.\"","\"Tough one. You played it out, and I noticed.\""],"nextLabel":"Then","next":"Give it a minute. Then ask one question: \"Which turn would you want back?\""},{"id":"won","title":"They won","do":"Celebrate, and talk about how they played more than the win.","say":["\"You did it! And you took such good turns.\"","\"Good game! You were kind to play with.\"","\"Nice game. Which move made the difference?\""],"nextLabel":"Then","next":"Have them say \"Good game\" to everyone and tell one player something they did well."}],"lookup":{"title":"What does this mean?","prompt":"Tap one.","words":true,"items":[["Land","Makes mana to pay for spells. Play one per turn.","Which color do you need?"],["Creature","Attacks and blocks. The numbers are power and toughness, so a 3/2 deals 3 and is destroyed by 2.","Better at attacking, or blocking?"],["Instant","You can cast it almost any time, even on someone else's turn.","Is it better to wait?"],["Sorcery","You can only cast it on your own turn, outside of combat.","Before you attack, or after?"],["Enchantment","Stays on the table and keeps working.","How does this change your plan?"],["Artifact","An object that stays on the table. Most work with any color.","What does it work well with?"],["Tap","Turn a card sideways to show it has been used.","Do you want to save it for later?"],["Flying","Can only be blocked by creatures with flying or reach.","Who can stop it?"],["Trample","Extra damage goes through to the player.","How much gets through?"]]},"wrap":{"do":"Shake hands and say \"Good game.\" Do it every time, win or lose, and let them see you do it when you lose.","say":["\"You read some really hard cards today.\"","\"You thought about my turn before you took yours.\"","\"You made that fun to play against.\""],"ask":["\"Which card was your favorite?\"","\"Which turn would you want back?\"","\"What's one thing you'd change about your deck?\""],"next":["Play with hands hidden.","Trade decks and play again.","Swap two cards and test the deck."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

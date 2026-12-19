@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puzzles Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing Puzzles with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>Puzzles Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>3–5</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>6–8</span></label>
+      <label><input type="radio" name="age" value="2"><span>9–13</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/puzzles-game-guide.html">Puzzles game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>A simple plan</h3>
+    <ul>
+      <li>Turn every piece picture side up.</li>
+      <li>Find the corners and edges.</li>
+      <li>Sort the rest by color or pattern.</li>
+      <li>Build the parts that stand out first.</li>
+      <li>Join the parts, then fill in the hard spots.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">There's no wrong way to do a puzzle. If they have their own system, go with it.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>Need a hint to give?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap what they're working on.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/puzzles-game-guide.html">full Puzzles game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester. Level Up Gloucester is a 501(c)(3) nonprofit. This guide works with any jigsaw puzzle.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"puzzles","ages":["3–5","6–8","9–13"],"setup":{"lead":["Pick one they can finish today.","Sort first, then build.","Pick a challenge and let them lead."],"steps":[["Choose a small puzzle with big pieces.","Turn all the pieces picture side up together.","Look at the box and name what you see.","Find the corners first."],["Turn all the pieces picture side up.","Sort the edges into one pile.","Ask: \"What's our plan?\"","Give each person a section to build."],["Let them pick the puzzle.","Set it up somewhere it can stay for a few days.","Have them choose how to sort and who does what.","Agree: ask before you help with someone else's section."]]},"rulesTitle":"A simple plan","rulesNote":"There's no wrong way to do a puzzle. If they have their own system, go with it.","rules":["Turn every piece picture side up.","Find the corners and edges.","Sort the rest by color or pattern.","Build the parts that stand out first.","Join the parts, then fill in the hard spots."],"moments":[{"id":"stuck","title":"They're stuck","do":"Count to ten before you help. Then ask a question instead of placing a piece.","say":["\"What color are we looking for?\"","\"What have you tried so far?\"","\"Do you want a hint, or more time?\""],"nextLabel":"Still stuck?","next":"Push five pieces toward them and say \"I think it's one of these.\""},{"id":"force","title":"They're forcing a piece","do":"Don't fix it right away. Help them notice how a good fit looks and feels.","say":["\"Hmm, does it lie flat? Let's turn it.\"","\"Close! Does the picture match up?\"","\"How can you tell when a piece really fits?\""],"nextLabel":"Then","next":"If they want to leave it for now, let them. They'll find the mistake later."},{"id":"quit","title":"They want to quit","do":"Find out if they need a break or an easier puzzle. Both are fine.","say":["\"Let's find one more piece, then take a break.\"","\"This is a hard part. Want to switch to another spot?\"","\"Leave it out. We can come back tomorrow.\""],"nextLabel":"When they come back","next":"Tell them you noticed: \"You took a break and came back to it.\""},{"id":"takeover","title":"Someone took over","do":"Ask for hands back, then give everyone their own section.","say":["\"Let's let them find it.\"","\"Ask first: do you want a hint, or time?\"","\"How can you help without doing it for them?\""],"nextLabel":"If it's you","next":"Sit on your hands. Your job is to ask questions."},{"id":"missing","title":"A piece is missing","do":"Make it a hunt. Check the floor, the box, and under sleeves.","say":["\"Piece hunt! Who can find it?\"","\"Where have we not looked yet?\"","\"If it's gone, what could we do about the hole?\""],"nextLabel":"If it's really gone","next":"Trace the hole onto cardboard, then draw and cut a new piece."},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Move the puzzle aside. Get down at their level and keep your voice low.","say":["\"You're really upset. I'm right here. The puzzle can wait.\"","\"That's so frustrating. Let's take a break. It'll be here.\"","\"Looks like you need a minute. Take it. We can come back to it or not.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep going, or stop for today. Stopping is fine."},{"id":"done","title":"They finished it","do":"Stop and look at it together before anyone takes it apart.","say":["\"You did it! Look at the whole picture.\"","\"Which part was the hardest? You did that.\"","\"How is that different from how you started?\""],"nextLabel":"Then","next":"Take a photo with them next to it, if they'd like one."}],"lookup":{"title":"Need a hint to give?","prompt":"Tap what they're working on.","words":true,"items":[["Edges","Look for pieces with one flat side.","Where would a flat side go?"],["Colors","Sort pieces by color, then match them to the box.","Where is that color in the picture?"],["Shapes","Look at the tabs and holes around the empty spot.","How many tabs does this spot need?"],["All one color","For sky or grass, sort by shape and try pieces one by one.","How could we keep track of what we tried?"]]},"wrap":{"do":"Look at what got done today, even if it isn't finished. Point to one part each person built.","say":["\"You kept trying until it fit.\"","\"You got stuck and you didn't give up.\"","\"You changed your plan when it wasn't working.\""],"ask":["\"What's your favorite part of the picture?\"","\"What did you do when you got stuck?\"","\"What else in your life works like this?\""],"next":["Try a puzzle with a few more pieces.","Try it without looking at the box.","Make your own puzzle from a photo or drawing."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

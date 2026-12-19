@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taco Cat Goat Cheese Pizza Game Guide | Level Up Gloucester</title>
+    <meta name="description" content="A free Level Up Gloucester game guide for grown-ups: what kids practice when they play Taco Cat Goat Cheese Pizza, and how to teach it at home.">
+
+    <!-- Google Fonts: Lato -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* CSS Custom Properties */
+        :root {
+            --color-white: #ffffff;
+            --color-blue: #226e93;
+            --color-gray: #8c8c8c;
+            --color-dark: #212121;
+
+            --color-bg-light: #fafafa;
+
+            --font-family: 'Lato', sans-serif;
+            --header-height: 120px;
+            --spacing-section: 6rem;
+            --container-width: 1200px;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+        }
+
+        body {
+            font-family: var(--font-family);
+            color: var(--color-dark);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            padding-top: var(--header-height);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.3s ease;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            line-height: 1.2;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--color-dark);
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.02em;
+        }
+
+        h2 {
+            font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+            position: relative;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 60px;
+            height: 4px;
+            background-color: var(--color-blue);
+        }
+
+        p {
+            font-size: 1.125rem;
+            margin-bottom: 1.5rem;
+            color: var(--color-dark);
+            opacity: 0.9;
+        }
+
+        /* Layout & Containers */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: var(--spacing-section) 0;
+            position: relative;
+        }
+
+        .bg-light {
+            background-color: var(--color-bg-light);
+            border-top: 1px solid rgba(140, 140, 140, 0.1);
+            border-bottom: 1px solid rgba(140, 140, 140, 0.1);
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.98);
+            border-bottom: 1px solid rgba(140, 140, 140, 0.2);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-blue);
+            letter-spacing: -0.02em;
+            text-transform: uppercase;
+        }
+
+        nav {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            font-weight: 700;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -4px;
+            width: 100%;
+            height: 2px;
+            background-color: var(--color-blue);
+            transform: scaleX(0);
+            transform-origin: right;
+            transition: transform 0.3s ease;
+        }
+
+        nav a:hover::after {
+            transform: scaleX(1);
+            transform-origin: left;
+        }
+
+        /* Buttons & CTAs */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            background-color: var(--color-blue);
+            color: var(--color-white);
+            border: 2px solid var(--color-blue);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--color-blue);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-dark);
+            color: var(--color-white);
+            padding: 5rem 0 3rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 4rem;
+            margin-bottom: 4rem;
+        }
+
+        .footer-col h4 {
+            color: var(--color-white);
+            font-size: 1.25rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--color-gray);
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--color-gray);
+            font-size: 1rem;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .footer-col a:hover {
+            color: var(--color-white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            font-size: 1.5rem;
+            color: var(--color-gray);
+        }
+
+        .social-links a:hover {
+            color: var(--color-blue);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(140, 140, 140, 0.2);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--color-gray);
+            font-size: 0.875rem;
+        }
+
+        .footer-bottom p {
+            color: inherit;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            :root {
+                --spacing-section: 4rem;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .schedule-row {
+                grid-template-columns: 100px 1fr;
+                gap: 1rem;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        /* Game Guide (series look, scoped to .guide) */
+        .guide {
+            --g-navy: #103A5A; --g-teal: #1C7F98; --g-aqua: #2BB6A8;
+            --g-aqua-soft: #E3F5F2; --g-teal-soft: #E2F0F4; --g-navy-soft: #E4EBF1;
+            --g-sun: #F4B63F; --g-sun-soft: #FDF3DC; --g-coral: #D9604C; --g-coral-soft: #FBE9E5;
+            --g-ink: #1B2A36; --g-muted: #4E6170; --g-rule: #CFDAE2;
+            --g-head: 'Space Grotesk', Arial, sans-serif;
+            --g-body: 'Nunito', Arial, sans-serif;
+            font-family: var(--g-body); color: var(--g-ink); font-size: 1.05rem; line-height: 1.55;
+            padding: 2.5rem 0 4rem;
+        }
+        .guide .g-wrap { max-width: 1040px; margin: 0 auto; padding: 0 1.5rem; }
+        /* neutralize site-wide heading/paragraph defaults inside the guide */
+        .guide h1, .guide h2, .guide h3 { margin-bottom: 0; padding-bottom: 0; letter-spacing: normal; }
+        .guide h2::after { content: none; }
+        .guide section { padding: 0; }
+        .guide p { font-size: inherit; margin-bottom: 0; opacity: 1; color: inherit; }
+        .guide h1, .guide h2, .guide h3 { font-family: var(--g-head); color: var(--g-navy); line-height: 1.15; }
+        .guide strong { color: var(--g-navy); }
+        .guide .g-src { font-size: .7em; font-weight: 700; vertical-align: super; color: var(--g-teal); text-decoration: none; margin-left: 1px; }
+        .guide .g-src + .g-src::before { content: ","; color: var(--g-muted); }
+        .guide .g-src:hover, .guide .g-src:focus-visible { text-decoration: underline; }
+
+        .guide .g-series { font-family: var(--g-head); font-weight: 600; font-size: .85rem; letter-spacing: .14em; text-transform: uppercase; color: var(--g-teal); margin-bottom: .6rem; }
+        .guide .g-back { color: var(--g-teal); text-decoration: none; }
+        .guide .g-back:hover, .guide .g-back:focus-visible { text-decoration: underline; }
+        .guide .g-hero { position: relative; background: var(--g-navy); color: #fff; border-radius: 18px 18px 18px 3px; padding: 2rem 2.2rem 2.2rem; }
+        .guide .g-hero h1 { color: #fff; font-size: clamp(2.2rem, 1.4rem + 3vw, 3.4rem); font-weight: 700; }
+        .guide .g-hero h1 span { color: var(--g-aqua); }
+        .guide .g-hero p { font-size: 1.2rem; color: #DCE8F0; margin: .6rem 0 1.4rem; max-width: 36rem; }
+        .guide .g-btn { display: inline-flex; align-items: center; gap: .55rem; background: var(--g-aqua); color: var(--g-navy); font-family: var(--g-head); font-weight: 600; font-size: 1.05rem; padding: .7rem 1.3rem; border-radius: 999px; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+        .guide .g-btn:hover { background: #5FD0C4; transform: translateY(-2px); }
+        .guide .g-btn:focus-visible { outline: 3px solid var(--g-sun); outline-offset: 3px; }
+        .guide .g-steps { position: absolute; right: 2.2rem; bottom: 2.2rem; display: flex; align-items: flex-end; gap: 6px; }
+        .guide .g-steps i { display: block; width: 22px; border-radius: 6px; }
+        .guide .g-steps i:nth-child(1) { height: 20px; background: var(--g-aqua); }
+        .guide .g-steps i:nth-child(2) { height: 32px; background: #5FD0C4; }
+        .guide .g-steps i:nth-child(3) { height: 44px; background: #fff; }
+
+        .guide .g-label { font-family: var(--g-head); font-weight: 600; font-size: .9rem; letter-spacing: .12em; text-transform: uppercase; color: var(--g-teal); margin: 2.4rem 0 .9rem; }
+        .guide .g-skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+        .guide .g-skill { border-top: 5px solid var(--g-aqua); padding-top: .7rem; }
+        .guide .g-skill.s2 { border-color: var(--g-coral); }
+        .guide .g-skill.s3 { border-color: var(--g-navy); }
+        .guide .g-skill h3 { font-size: 1.35rem; font-weight: 600; }
+        .guide .g-skill p { color: var(--g-muted); margin-top: .3rem; }
+
+        .guide .g-ladder { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; align-items: stretch; }
+        .guide .g-rung { border-radius: 14px; padding: 1.3rem 1.3rem 1.4rem; display: flex; flex-direction: column; gap: .55rem; }
+        .guide .g-rung.r1 { background: var(--g-aqua-soft); margin-top: 3rem; }
+        .guide .g-rung.r2 { background: var(--g-teal-soft); margin-top: 1.5rem; }
+        .guide .g-rung.r3 { background: var(--g-navy-soft); }
+        .guide .g-age { align-self: flex-start; font-family: var(--g-head); font-weight: 700; font-size: .95rem; color: #fff; padding: .15rem .75rem; border-radius: 999px; }
+        .guide .r1 .g-age { background: var(--g-aqua); } .guide .r2 .g-age { background: var(--g-teal); } .guide .r3 .g-age { background: var(--g-navy); }
+        .guide .g-rung h3 { font-size: 1.55rem; font-weight: 600; }
+        .guide .g-k { font-family: var(--g-head); font-weight: 600; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g-teal); }
+        .guide .g-rung ul { padding-left: 1.15em; }
+        .guide .g-rung li { margin-bottom: .35rem; }
+        .guide .g-watch { margin-top: auto; border-top: 2px dashed rgba(16,58,90,.22); padding-top: .8rem; }
+        .guide .g-say { background: #fff; border-left: 4px solid var(--g-sun); border-radius: 12px 12px 12px 3px; padding: .7rem .9rem; font-style: italic; }
+
+        .guide .g-two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.6rem; align-items: start; }
+        .guide .g-panel h2 { font-size: 1.65rem; font-weight: 600; margin-bottom: .8rem; }
+        .guide .g-tag { display: inline-block; font-family: var(--g-head); font-weight: 600; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; background: var(--g-sun-soft); color: #8A5A00; padding: .2rem .7rem; border-radius: 999px; margin-bottom: .6rem; }
+        .guide .g-steps-list { list-style: none; counter-reset: s; }
+        .guide .g-steps-list li { counter-increment: s; position: relative; padding-left: 2.3rem; margin-bottom: .8rem; }
+        .guide .g-steps-list li::before { content: counter(s); position: absolute; left: 0; top: .05rem; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--g-aqua); color: #fff; font-family: var(--g-head); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+        .guide .g-reflect { background: var(--g-coral-soft); border-radius: 14px; padding: 1.4rem 1.5rem; }
+        .guide .g-reflect .g-steps-list li::before { background: var(--g-coral); }
+        .guide .g-mean { background: #fff; border-radius: 10px; padding: .6rem .85rem; margin-bottom: .9rem; font-size: .98rem; }
+        .guide .g-mean b { color: var(--g-coral); font-family: var(--g-head); font-weight: 600; }
+
+        .guide .g-swap { width: 100%; border-collapse: collapse; }
+        .guide .g-swap th { text-align: left; font-family: var(--g-head); font-weight: 600; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; padding: .3rem .6rem; }
+        .guide .g-swap th.no { color: #A8443A; } .guide .g-swap th.yes { color: var(--g-teal); }
+        .guide .g-swap td { padding: .6rem; vertical-align: top; border-top: 1px solid var(--g-rule); }
+        .guide .g-swap td:first-child { color: var(--g-muted); }
+        .guide .g-swap td:last-child { font-weight: 700; color: var(--g-navy); }
+        .guide .g-note { font-size: .95rem; color: var(--g-muted); margin-top: .7rem; }
+        .guide .g-mc { display: flex; gap: .9rem; align-items: center; margin-bottom: .8rem; }
+        .guide .g-card { flex: none; width: 3.2rem; height: 4.3rem; border-radius: 8px; background: var(--g-navy); color: #fff; font-family: var(--g-head); font-weight: 700; font-size: 1.6rem; display: flex; align-items: center; justify-content: center; box-shadow: 3px 3px 0 var(--g-aqua); }
+
+        .guide .g-honest { margin-top: 2.6rem; background: var(--g-sun-soft); border-radius: 14px; padding: 1.4rem 1.6rem; display: grid; grid-template-columns: 9rem 1fr; gap: 1.5rem; align-items: center; }
+        .guide .g-honest h2 { font-size: 1.4rem; font-weight: 600; margin-bottom: .4rem; }
+        .guide .g-boards { display: flex; flex-direction: column; align-items: center; gap: .4rem; text-align: center; }
+        .guide .g-boards small { font-size: .75rem; color: var(--g-muted); line-height: 1.2; }
+        .guide .g-line { display: flex; gap: 3px; }
+        .guide .g-line i { width: 22px; height: 22px; border-radius: 4px; background: var(--g-aqua); color: #fff; font-family: var(--g-head); font-weight: 600; font-style: normal; font-size: .75rem; display: flex; align-items: center; justify-content: center; }
+        .guide .g-line i:nth-child(even) { background: var(--g-teal); } .guide .g-line i:last-child { background: var(--g-navy); }
+
+        .guide .g-sources { margin-top: 2.6rem; padding-top: 1.4rem; border-top: 1px solid var(--g-rule); font-size: .88rem; color: var(--g-muted); }
+        .guide .g-sources h2 { font-size: 1rem; letter-spacing: .1em; text-transform: uppercase; color: var(--g-teal); margin-bottom: .6rem; }
+        .guide .g-sources ol { padding-left: 1.4em; }
+        .guide .g-sources li { margin-bottom: .45rem; scroll-margin-top: calc(var(--header-height) + 1rem); }
+        .guide .g-sources li:target { background: var(--g-sun-soft); border-radius: 6px; }
+        .guide .g-sources a { color: var(--g-teal); word-break: break-word; }
+        .guide .g-legal { margin-top: 1rem; font-size: .8rem; }
+
+        @media (max-width: 820px) {
+            .guide .g-skills, .guide .g-ladder, .guide .g-two { grid-template-columns: 1fr; }
+            .guide .g-rung.r1, .guide .g-rung.r2 { margin-top: 0; }
+            .guide .g-steps { display: none; }
+            .guide .g-hero { padding: 1.6rem 1.4rem 1.7rem; }
+            .guide .g-honest { grid-template-columns: 1fr; }
+        }
+        @media (prefers-reduced-motion: reduce) { .guide .g-btn { transition: none; } .guide .g-btn:hover { transform: none; } }
+
+        /* D&D guide additions (scoped to .guide) */
+        .guide .g-hero .g-theme { font-size: 1rem; font-style: italic; color: #A9C4D6; margin: -.8rem 0 1.4rem; }
+        .guide .g-age.a1 { background: var(--g-aqua); } .guide .g-age.a2 { background: var(--g-teal); } .guide .g-age.a3 { background: var(--g-navy); }
+        .guide .g-ex { margin-bottom: .6rem; padding-left: .8rem; border-left: 3px solid var(--g-aqua); }
+        .guide .g-ex b { font-family: var(--g-head); font-weight: 600; color: var(--g-teal); }
+        .guide .g-steps-list + .g-ex { margin-top: .9rem; }
+        .guide .g-roll { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .9rem; }
+        .guide .g-chip { flex: 1 1 4.5rem; min-height: 3.4rem; border-radius: 8px; background: var(--g-navy); color: #fff; font-family: var(--g-head); font-weight: 600; font-size: .95rem; line-height: 1.1; text-align: center; display: flex; align-items: center; justify-content: center; padding: .35rem .5rem; box-shadow: 3px 3px 0 var(--g-aqua); }
+        .guide .g-chip.die { background: var(--g-sun); color: var(--g-navy); }
+        .guide .g-chip.t { background: #fff; color: var(--g-coral); border: 2px solid var(--g-coral); box-shadow: none; }
+        .guide .g-wide { margin-top: 2.6rem; }
+        .guide .g-lead { margin-bottom: 1rem; }
+        .guide .g-dice { display: flex; flex-wrap: wrap; gap: .5rem; margin: .2rem 0 1rem; }
+        .guide .g-dice span { font-family: var(--g-head); font-weight: 700; font-size: .95rem; color: #fff; background: var(--g-navy); border-radius: 8px; padding: .3rem .8rem; box-shadow: 3px 3px 0 var(--g-aqua); }
+        .guide .g-dice span.big { background: var(--g-sun); color: var(--g-navy); }
+        .guide .g-agecols, .guide .g-dilemmas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.1rem; }
+        .guide .g-agecols > div { background: var(--g-teal-soft); border-radius: 14px; padding: 1rem 1.1rem; }
+        .guide .g-agecols ul { padding-left: 1.15em; margin-top: .5rem; }
+        .guide .g-agecols li { margin-bottom: .35rem; }
+        .guide .g-dl { background: var(--g-sun-soft); border-left: 4px solid var(--g-sun); border-radius: 12px; padding: 1rem 1.1rem; }
+        .guide .g-dl p { margin-top: .5rem; }
+        .guide .g-dilemmas { margin-bottom: 1.4rem; }
+        .guide .g-steps-list.cols2 { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+        .guide .g-honest p + p { margin-top: .7rem; }
+        @media (max-width: 820px) {
+            .guide .g-agecols, .guide .g-dilemmas, .guide .g-steps-list.cols2 { grid-template-columns: 1fr; }
+        }
+
+        .guide .g-hero .g-coach { font-size: 1.05rem; margin: 1rem 0 0; }
+        .guide .g-coach a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+        .guide .g-coach a:hover { color: #5FD0C4; }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container header-inner">
+            <a href="index.html" class="logo"><img src="images/logo.png" alt="Level Up Gloucester" style="height:100px;width:auto;display:block;"></a>
+            <nav>
+                <a href="index.html#about">About</a>
+                <a href="index.html#founder">Founder</a>
+                <a href="board-of-directors.html">Board</a>
+                <a href="index.html#programs">Programs</a>
+                <a href="index.html#impact">Our Impact</a>
+                <a href="index.html#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="guide">
+      <div class="g-wrap">
+        <p class="g-series"><a href="game-guides.html" class="g-back">&larr; All Game Guides</a> &nbsp;·&nbsp; Game Guide · No. 5</p>
+
+<div class="g-hero">
+<h1>Taco Cat<span> ·</span> Behind the Game</h1>
+<p>In Taco Cat Goat Cheese Pizza, you say one thing, see another, and don't slap too soon. It looks like chaos. It's really practice at stopping.</p>
+<a class="g-btn" href="assets/guides/taco-cat-game-guide.pdf" download><i class="fa-solid fa-print" aria-hidden="true"></i> Download the printable PDF</a>
+<p class="g-coach"><a href="taco-cat-play-coach.html">Playing right now? Open the Play Coach</a></p>
+<div class="g-steps" aria-hidden="true"><i></i><i></i><i></i></div>
+</div>
+<h2 class="g-label">Three skills hiding in every game</h2>
+<div class="g-skills">
+<div class="g-skill s1">
+<h3>Hitting the brakes</h3>
+<p>The hard part isn't slapping. It's <em>not</em> slapping. Stopping an action you want to do is a core thinking skill.<a class="g-src" href="#src1">1</a></p>
+</div>
+<div class="g-skill s2">
+<h3>Tuning out the noise</h3>
+<p>Your mouth says "goat" while your eyes see a taco. When words and eyes disagree, everyone slows down.<a class="g-src" href="#src2">2</a></p>
+</div>
+<div class="g-skill s3">
+<h3>Laughing it off</h3>
+<p>Everybody flinches, grown-ups too. Mistakes here are fast, small, and funny.</p>
+</div>
+</div>
+<h2 class="g-label">The ladder: same game, new lessons as they grow</h2>
+<div class="g-ladder">
+<div class="g-rung r1">
+<span class="g-age">Ages 6–7</span>
+<h3>Warm-up crew</h3>
+<div>
+<div class="g-k">Try this</div>
+<ul>
+<li>Practice the chant first with no cards: <em>"Taco, cat, goat, cheese, pizza!"</em></li>
+<li>Go slowly. Speed comes later.</li>
+<li>Take out the <strong>special cards</strong> at first.</li>
+<li>A wrong slap? Say "oops" and play on.</li>
+</ul>
+</div>
+<div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They can keep the chant going while looking at the cards.</p></div>
+<div class="g-k say-k">Say this</div>
+<div class="g-say">"You almost slapped and you stopped yourself. That's hard!"</div>
+</div>
+<div class="g-rung r2">
+<span class="g-age">Ages 8–10</span>
+<h3>Quick hands</h3>
+<div>
+<div class="g-k">Try this</div>
+<ul>
+<li>Play the full rules, with the special cards.</li>
+<li>Ask: <em>"What helps you wait?"</em> Some kids hover. Some sit on their hand.</li>
+<li>Pick a <strong>gentle hands</strong> rule together before the first slap.</li>
+<li>Speed up a little each round.</li>
+</ul>
+</div>
+<div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They laugh at a flinch and take the pile without a fight.</p></div>
+<div class="g-k say-k">Say this</div>
+<div class="g-say">"You flinched, laughed, and jumped right back in."</div>
+</div>
+<div class="g-rung r3">
+<span class="g-age">Ages 11–13</span>
+<h3>Chaos masters</h3>
+<div>
+<div class="g-k">Try this</div>
+<ul>
+<li>Let them set the pace and run the table.</li>
+<li><em>"What tricks your brain the most?"</em> Let them explain it.</li>
+<li>Have them <strong>invent a new special card</strong> and its action.</li>
+<li>Ask them to teach a younger player, slowly.</li>
+</ul>
+</div>
+<div class="g-watch"><div class="g-k">You'll know it's working when…</div><p>They slow down on purpose so someone else can keep up.</p></div>
+<div class="g-k say-k">Say this</div>
+<div class="g-say">"You made that fun for someone who was just learning."</div>
+</div>
+</div>
+<div class="g-two">
+<div class="g-panel">
+<span class="g-tag">At the table</span>
+<h2>Keep it safe and silly</h2>
+<ol class="g-steps-list">
+<li><strong>Rings and watches off.</strong> Do it before you deal.</li>
+<li><strong>Flat, open hands.</strong> Show what a gentle slap looks like.</li>
+<li><strong>Same distance.</strong> Everyone starts with hands the same distance from the pile.</li>
+<li><strong>Offer another way.</strong> Some kids don't like being touched. Let them slap the table beside the pile.</li>
+</ol>
+</div>
+<div class="g-panel g-reflect">
+<span class="g-tag">At the table</span>
+<h2>When it gets too rough</h2>
+<div class="g-mean"><b>What it looks like:</b> hard slaps, grabbing, or laughing <em>at</em> someone instead of <em>with</em> them.</div>
+<ol class="g-steps-list">
+<li><strong>Stop the chant.</strong> "Freeze! Hands in laps."</li>
+<li><strong>Check on people first.</strong> "Is everybody's hand okay?"</li>
+<li><strong>Reset the rule.</strong> "Show me gentle hands."</li>
+<li><strong>Start slower.</strong> Play one round at half speed, then build back up.</li>
+</ol>
+</div>
+</div>
+<div class="g-two">
+<div class="g-panel">
+<h2>Praise that helps</h2>
+<table class="g-swap">
+<tr><th class="no">Instead of…</th><th class="yes">Try…</th></tr>
+<tr><td>"You're so fast!"</td><td>"You waited until you were sure."</td></tr>
+<tr><td>"You messed up."</td><td>"That card got me too! Ready for the next one?"</td></tr>
+<tr><td>"Calm down."</td><td>"Let's take one big breath and go again."</td></tr>
+</table>
+<p class="g-note">Kids praised for being "smart" tend to give up after a hard problem. Kids praised for <strong>how they worked</strong> keep trying.<a class="g-src" href="#src3">3</a></p>
+</div>
+<div class="g-panel">
+<h2>Why your brain trips</h2>
+<div class="g-roll"><div class="g-chip">Say: goat</div><div class="g-chip">See: taco</div><div class="g-chip">Don't slap</div></div>
+<div class="g-ex"><b>The chant:</b> keeps going in order, no matter which card is turned over.</div>
+<div class="g-ex"><b>No match:</b> you say "goat" and see a taco. Hands stay still.</div>
+<div class="g-ex"><b>Match:</b> you say "goat" and see a goat. Slap!</div>
+<div class="g-ex"><b>Ask:</b> "Did you hear it or see it first?" Kids love figuring out what fooled them.</div>
+</div>
+</div>
+<div class="g-honest">
+<div class="g-boards" aria-hidden="true">
+<svg width="60" height="46" viewBox="0 0 60 46"><rect x="4" y="28" width="13" height="16" rx="4" fill="#2BB6A8"/><rect x="23" y="17" width="13" height="27" rx="4" fill="#1C7F98"/><rect x="42" y="4" width="13" height="40" rx="4" fill="#103A5A"/></svg>
+<small>The research is on<br>the skills, not the box</small>
+</div>
+<div>
+<h2>What the research does (and doesn't) say</h2>
+<p>These studies didn't test this game. One study of preschool stop-and-go games found <strong>no gain for the whole group</strong>, but kids who started with weaker self-control did improve.<a class="g-src" href="#src4">4</a> So play it because it's fun, and treat the practice as a bonus.</p>
+</div>
+</div>
+<div class="g-sources">
+<h2>Sources</h2>
+<ol>
+<li id="src1">Diamond (2013). Executive functions. <em>Annual Review of Psychology</em>. <a href="https://doi.org/10.1146/annurev-psych-113011-143750" target="_blank" rel="noopener noreferrer">doi.org/10.1146/annurev-psych-113011-143750</a></li>
+<li id="src2">Stroop (1935). Studies of interference in serial verbal reactions. <em>Journal of Experimental Psychology</em>. <a href="https://doi.org/10.1037/h0054651" target="_blank" rel="noopener noreferrer">doi.org/10.1037/h0054651</a></li>
+<li id="src3">Mueller &amp; Dweck (1998). Praise for intelligence can undermine children's motivation and performance. <em>Journal of Personality and Social Psychology</em>. <a href="https://doi.org/10.1037/0022-3514.75.1.33" target="_blank" rel="noopener noreferrer">doi.org/10.1037/0022-3514.75.1.33</a></li>
+<li id="src4">Tominey &amp; McClelland (2011). Red light, purple light: Findings from a randomized trial using circle time games to improve behavioral self-regulation in preschool. <em>Early Education and Development</em>. <a href="https://doi.org/10.1080/10409289.2011.574258" target="_blank" rel="noopener noreferrer">doi.org/10.1080/10409289.2011.574258</a></li>
+</ol>
+<p class="g-legal">© 2026 Level Up Gloucester. Free for families and educators to print and share. Not for resale. Please don't remove our name. Taco Cat Goat Cheese Pizza is a trademark of its owner. Level Up Gloucester is not affiliated with or endorsed by its publisher.</p>
+</div>
+
+      </div>
+    </main>
+
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <h4>Level Up Gloucester</h4>
+                    <p>A 501(c)(3) nonprofit youth development organization.</p>
+                    <p>Building leaders and community, one game at a time.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <a href="mailto:Levelupgloucester@gmail.com">Levelupgloucester@gmail.com</a>
+                    <a href="tel:978-309-9001">978-309-9001</a>
+                    <a href="https://www.levelupgloucester.org/" target="_blank" rel="noopener noreferrer">www.levelupgloucester.org</a>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <p>Follow our journey and join the community.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/LevelupGloucester" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                            <i class="fa-brands fa-facebook-f"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; Level Up Gloucester. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

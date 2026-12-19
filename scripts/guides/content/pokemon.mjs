@@ -1,0 +1,51 @@
+import { moment, GOOD_GAME } from '../common.mjs';
+export default {
+  published: true,
+  slug: 'pokemon', name: 'Pokémon TCG', no: 11, ages: 'Ages 6–13',
+  blurb: 'Reading and math with a purpose, planning ahead, and trading fairly.',
+  legal: 'Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK inc. Level Up Gloucester is not affiliated with or endorsed by them.',
+  guide: {
+    hero: 'They already love the cards. The game behind them is full of reading, adding, planning, and deciding what\'s fair.',
+    skills: [
+      ['Reading for a reason', 'Every card is a tiny set of directions. Interest grows with support, so start from what they already love.{hidi}'],
+      ['Planning ahead', 'One Energy each turn. Use it now, or build up the Pokémon waiting on the Bench?{diamond}'],
+      ['Trading fairly', 'Between about 3 and 8, kids come to care much more about what\'s equal.{fehr} Trades are great practice.'],
+    ],
+    rungs: [
+      ['Ages 6–7', 'New trainers', ['Play with <strong>hands face up</strong> so you can read cards together.', 'Use 3 Prize cards instead of 6.', 'Count damage by tens: <em>"10, 20, 30!"</em>', 'Skip Weakness and Resistance for now.'], 'They know what they can do on their turn: draw, Energy, attack.', 'You read that card and figured out what it does!'],
+      ['Ages 8–10', 'Deck testers', ['Play the full rules with a ready-made deck.', '<em>"How many more Energy until it can attack?"</em>', '<em>"How much HP is left?"</em> Let them do the math.', 'Ask: <em>"Who\'s next if this one gets Knocked Out?"</em>'], 'They build up a second Pokémon before they need it.', 'You had a backup ready. That\'s planning ahead.'],
+      ['Ages 11–13', 'Deck builders', ['Have them build a 60-card deck and <strong>explain the choices</strong>.{chi}', 'After a loss: <em>"Change two cards. Which two?"</em>', '<em>"What will they do next turn?"</em>', 'Let them teach a new player with a simple deck.'], 'They can say what their deck is trying to do.', 'What did you change, and how did it work out?'],
+    ],
+    panel: ['Trading without tears', ['<strong>Set a rule first.</strong> No trades until both kids say yes twice.', '<strong>Ask both sides.</strong> "Why do you want it? Will you miss yours?"', '<strong>Look it up together.</strong> Some cards are worth real money. Check before big trades.', '<strong>"No" is fine.</strong> Nobody has to explain why they\'re keeping a card.']],
+    reflect: ['When someone gets taken advantage of', 'an older kid pushes a lopsided trade, or someone makes fun of a deck.', ['<strong>Pause the trade.</strong> "Let\'s wait on that one."', '<strong>Check in.</strong> "Do you both feel good about it? Really?"', '<strong>Talk about power.</strong> "You know more about cards. How can you use that to help?"', '<strong>Undo it if you need to.</strong> A fair friend matters more than a rare card.']],
+    praise: [['"You have the best deck!"', '"You found cards that work well together."'], ['"You won!"', '"You planned for your next Pokémon early."'], ['"It\'s just a card."', '"That card matters to you. Let\'s keep it safe."']],
+    example: ['Math hiding in a battle', ['90 HP', '30 damage', '60 left'], [['Attack one:', '90 − 30 = 60 HP left.'], ['Ask:', '"How many more hits like that until it\'s Knocked Out?" (Two.)'], ['With Weakness ×2:', '30 becomes 60. Now how many?'], ['For bigger kids:', '"Is it worth waiting a turn for a stronger attack?"']]],
+    honest: 'We\'re connecting research on <strong>interest, planning, and fairness</strong> to this game. None of these studies tested Pokémon cards. The fairness study had kids share candy, not trade cards.{fehr} Reading cards is still reading, though, and kids will often work harder at it when they care.',
+  },
+  coach: {
+    ages: ['6–7', '8–10', '11–13'],
+    setup: { lead: ['Play with hands showing and fewer Prize cards.', 'Use ready-made decks and take your time.', 'Let them run the setup.'],
+      steps: [['Shuffle and draw 7 cards each. Lay your hands face up.', 'Each put one Basic Pokémon in the Active Spot.', 'Set aside 3 Prize cards each instead of 6.', 'Practice a turn together: draw, add an Energy, attack.'],
+        ['Shuffle and draw 7 cards each. No Basic Pokémon? Shuffle and draw again.', 'Put one Basic Pokémon in the Active Spot and up to five on the Bench.', 'Set aside 6 Prize cards each.', 'Put special cards in sleeves, or leave them at home.'],
+        ['Have them walk you through the setup.', 'Set aside 6 Prize cards each.', 'Ask: "What is your deck trying to do?"', 'Agree on trades: before, after, or not today.']] },
+    rulesNote: 'These are the basics. The rules change a little over time, so check the current rulebook on pokemon.com.',
+    rules: ['Draw a card to start your turn.', 'Then, in any order: play Basic Pokémon to your Bench, evolve, play Trainer cards, and retreat once.', 'Attach one Energy per turn.', 'Attack last. Attacking ends your turn. The player who goes first can\'t attack on their first turn.', 'Knock Out a Pokémon to take a Prize card.', 'You win if you take your last Prize card, or if your opponent has no Pokémon left to play, or can\'t draw at the start of their turn.'],
+    moments: [
+      { id: 'ko', title: 'Their favorite got Knocked Out', do: 'Give them a second. It may be their favorite card, not just a game piece.', say: ['"Oh no! It fought so hard. Who\'s next?"', '"That one hurt. Who do you have on your Bench?"', '"What did it buy you time to do?"'], nextLabel: 'Then', next: 'Help them choose a new Active Pokémon. Remind them that the card is still theirs.' },
+      { id: 'turn', title: 'They don\'t know what to do', do: 'Walk through the turn in the same order every time.', say: ['"Draw, Energy, attack. Which one are we on?"', '"Did you add an Energy yet? Anyone for the Bench?"', '"What do you want your next turn to look like?"'], nextLabel: 'If they\'re still stuck', next: 'Offer two good choices and let them pick.' },
+      { id: 'trade', title: 'A trade feels unfair', do: 'Pause it before any cards change hands. Talk to both kids.', say: ['"Let\'s hold on to our cards for now."', '"Do you both still want this trade? Say yes twice."', '"You know a lot about cards. Would you want this deal if you were them?"'], nextLabel: 'If the trade already happened', next: 'Offer both kids a chance to undo it today, with no hard feelings.' },
+      { id: 'reading', title: 'A card is hard to read', do: 'Read it together. Let them do the parts they can.', say: ['"You read the name, and I\'ll read the rest."', '"What do you think this word means?"', '"Read it to me and tell me what it does."'], nextLabel: 'Then', next: 'Have them explain the card back to you in their own words.' },
+      { id: 'deck', title: 'Someone made fun of a deck', do: 'Step in right away, and keep it short.', say: ['"We\'re kind about each other\'s cards."', '"Everyone starts somewhere. What do you like about your deck?"', '"You could help them make it better. Want to?"'], nextLabel: 'Then', next: 'Ask the player with the deck to show their favorite card.' },
+      moment('upset'), moment('rules'), moment('lost'), moment('won')],
+    lookup: { title: 'What does this do?', prompt: 'Tap one.', words: true, items: [
+      ['Active Spot', 'The Pokémon in front. It\'s the one that attacks and usually the one that gets hit.', 'Who should go first?'],
+      ['Bench', 'Up to five Pokémon waiting their turn.', 'Who will you need next?'],
+      ['Energy', 'Powers attacks. Attach one per turn.', 'How many more until it can attack?'],
+      ['Evolve', 'Put the next stage on top of a Pokémon. Not on the turn it came into play, or on your first turn.', 'What gets better when it evolves?'],
+      ['Weakness', 'Some types do extra damage. Look in the bottom corner of the card.', 'How much damage is that now?'],
+      ['Retreat', 'Discard the Energy shown to switch with a Benched Pokémon, once per turn.', 'Save it, or let it fight?'],
+      ['Supporter', 'A strong Trainer card. Play only one per turn.', 'What do you need most right now?'],
+      ['Prize cards', 'Take one when you Knock Out a Pokémon. Some special ones are worth more.', 'How many are left?']] },
+    wrap: { do: GOOD_GAME, say: ['"You read so many cards today!"', '"You planned for your next Pokémon."', '"You were a good sport with that deck."'], ask: ['"Which Pokémon helped you the most?"', '"What would you do differently on your first turn?"', '"Which two cards would you swap out?"'], next: ['Play with 4 Prize cards.', 'Let them try your deck.', 'Change two cards and test it.'] },
+  },
+};

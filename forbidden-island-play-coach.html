@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forbidden Island Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing Forbidden Island with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>Forbidden Island Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>7–8</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>9–10</span></label>
+      <label><input type="radio" name="age" value="2"><span>11–13</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/forbidden-island-game-guide.html">Forbidden Island game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>The rules in one minute</h3>
+    <ul>
+      <li>On your turn, take up to three actions: move, shore up a tile, give a treasure card, or capture a treasure.</li>
+      <li>You usually have to be on the same tile to give someone a card.</li>
+      <li>Turn in four matching cards at the right tile to capture that treasure.</li>
+      <li>Then draw two treasure cards, and flip flood cards to match the water level.</li>
+      <li>You can hold five cards. A flooded tile that floods again is gone for good.</li>
+      <li>Get all four treasures and bring everyone to Fools' Landing. Then use a Helicopter Lift card to win.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">These are the classic rules. Some editions are different, so if your box disagrees, go with your box.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>What does this card or action do?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap one.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/forbidden-island-game-guide.html">full Forbidden Island game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester, a 501(c)(3) nonprofit. Forbidden Island is a trademark of Gamewright. Level Up Gloucester is not affiliated with or endorsed by Gamewright.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"forbidden-island","ages":["7–8","9–10","11–13"],"setup":{"lead":["Start easy, and play as one team.","Pick your adventurers and talk about the plan.","Let them lead the expedition."],"steps":[["Set the water level to Novice.","Tell them: \"We're all on the same team. We win together or lose together.\"","Explain their adventurer's power in one sentence.","Play with everyone's treasure cards face up."],["Set the water level to Novice or Normal.","Have each player say what their adventurer can do.","Find Fools' Landing together. The team needs it to escape.","Agree: we can give advice, but the player decides."],["Let them choose the water level.","Have them set up the island and explain the rules.","Agree: we can give advice, but the player decides.","Ask: \"What will we do if we disagree?\""]]},"rules":["On your turn, take up to three actions: move, shore up a tile, give a treasure card, or capture a treasure.","You usually have to be on the same tile to give someone a card.","Turn in four matching cards at the right tile to capture that treasure.","Then draw two treasure cards, and flip flood cards to match the water level.","You can hold five cards. A flooded tile that floods again is gone for good.","Get all four treasures and bring everyone to Fools' Landing. Then use a Helicopter Lift card to win."],"moments":[{"id":"bossy","title":"One player is running everything","do":"Thank them for the ideas, then hand the turn back to the player whose turn it is.","say":["\"Good idea! Let's see what they want to do.\"","\"Let's hear from someone who hasn't talked yet.\"","\"Can you turn that into a question instead of an order?\""],"nextLabel":"If it's you","next":"It happens to grown-ups a lot. Say \"I'll be quiet this round\" and mean it."},{"id":"waters","title":"A Waters Rise! card came up","do":"Let everyone groan. Then bring the team back to one problem.","say":["\"Uh-oh! Let's all take a big breath.\"","\"Okay, team. Which tile worries you the most?\"","\"What did that change about our plan?\""],"nextLabel":"Then","next":"Ask each player for one idea before the next turn."},{"id":"disagree","title":"The team can't agree","do":"Ask for two ideas, with one reason for each. Then the player whose turn it is picks.","say":["\"You both want to help! What's one good thing about each idea?\"","\"It's their turn, so they choose. How can we help?\"","\"What does each plan risk?\""],"nextLabel":"If the plan fails","next":"Say \"We tried it together.\" No one says \"I told you so.\""},{"id":"quiet","title":"Someone stopped talking","do":"Give them something only they can answer, like how to use their own power.","say":["\"You're the only one who can do that! Want to?\"","\"What do you see that we're missing?\"","\"We need your call on this one.\""],"nextLabel":"Then","next":"Wait. Count to ten in your head before anyone else talks."},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"rules","title":"They bent the rules","do":"Assume it was a mistake first. Fix it together without making it a big deal.","say":["\"Let's try that turn again together.\"","\"Hmm, I saw that differently. Let's check.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"The island sank","do":"Lose out loud as a team. Let it be dramatic, then look back together.","say":["\"Glub, glub! We all went down together.\"","\"So close. What almost worked?\"","\"Where did it turn? What would we do differently?\""],"nextLabel":"Then","next":"Give every player credit for one thing they did to help. Then ask if they want to try again."},{"id":"won","title":"The team escaped","do":"Celebrate together. Ask who helped, not who was best.","say":["\"We did it! High fives for everybody.\"","\"Who helped you today?\"","\"What was the moment we pulled it off?\""],"nextLabel":"Then","next":"Have each player thank a teammate for one thing. Next time, raise the water level."}],"lookup":{"title":"What does this card or action do?","prompt":"Tap one.","words":true,"items":[["Shore Up","Flip a flooded tile back over. It has to be your tile or one right next to it, not diagonal.","Which tile can we not lose?"],["Give a card","Hand a treasure card to a player on your tile. The Messenger can do it from anywhere.","Who is closest to four of a kind?"],["Waters Rise!","The water level goes up, and the flooded tiles you already drew go back on top of the pile.","Which tiles might flood again soon?"],["Sandbags","Shore up any one tile on the island, at any time.","Use it now, or save it?"],["Helicopter Lift","Move players who are together on one tile to any other tile. You also need one to win.","Should we save one for the end?"]]},"wrap":{"do":"High five every teammate. You won or lost together, so finish together.","say":["\"You helped the team today.\"","\"You listened to other people's ideas.\"","\"You led without taking over.\""],"ask":["\"How did someone help you?\"","\"When did we work best as a team?\"","\"What's hard about letting someone else decide?\""],"next":["Let them pick their adventurer.","Try new adventurers together.","Start at a higher water level."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

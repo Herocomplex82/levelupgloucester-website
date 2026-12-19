@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mind Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing The Mind with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>The Mind Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>8–9</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>10–11</span></label>
+      <label><input type="radio" name="age" value="2"><span>12–13</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/the-mind-game-guide.html">The Mind game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>The rules in one minute</h3>
+    <ul>
+      <li>Each player gets as many cards as the level number: one card in level 1, two in level 2.</li>
+      <li>Together, play all the cards from lowest to highest. There are no turns.</li>
+      <li>You can't talk or signal about your cards.</li>
+      <li>If someone plays too high, the team loses one life. Set aside any lower cards and keep going.</li>
+      <li>Throwing star: raise a hand to suggest it. If everyone agrees, each player sets aside their lowest card.</li>
+      <li>Lives: 2 for two players, 3 for three, 4 for four. Run out, and the game ends.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">These are the classic rules. Some editions are different, so if your box disagrees, go with your box.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>What does this do?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap one.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/the-mind-game-guide.html">full The Mind game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester, a 501(c)(3) nonprofit. The Mind is a trademark of its owner. Level Up Gloucester is not affiliated with or endorsed by its publisher.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"the-mind","ages":["8–9","10–11","12–13"],"setup":{"lead":["Keep it short and calm.","Play the real rules, and talk between levels.","See how far the team can go."],"steps":[["Start with one extra life.","Practice with numbers: \"12, then 15. Quick or slow? 12, then 80?\"","Deal one card each. That's level 1.","Everyone puts a hand on the table and takes a breath."],["Set out the lives and one throwing star.","Deal one card each for level 1, two for level 2, and so on.","Agree: no talking, no pointing, no faces that give away a number.","Everyone puts a hand on the table and takes a breath."],["Set out the lives and one throwing star.","Let one of them deal and run the levels.","Agree: no talking and no signals.","Ask: \"How will we bounce back after a mistake?\""]]},"rules":["Each player gets as many cards as the level number: one card in level 1, two in level 2.","Together, play all the cards from lowest to highest. There are no turns.","You can't talk or signal about your cards.","If someone plays too high, the team loses one life. Set aside any lower cards and keep going.","Throwing star: raise a hand to suggest it. If everyone agrees, each player sets aside their lowest card.","Lives: 2 for two players, 3 for three, 4 for four. Run out, and the game ends."],"moments":[{"id":"life","title":"The team lost a life","do":"Pause for one breath. Keep your own face relaxed, because they're watching it.","say":["\"Oops! We're okay. Hands on the table.\"","\"We lost one together. Ready?\"","\"What did we just learn about each other?\""],"nextLabel":"Then","next":"Nobody plays again until everyone nods."},{"id":"blame","title":"Someone is getting blamed","do":"Step in quickly and make it about the team.","say":["\"We're all on the same team.\"","\"We win as a team, so we miss as a team.\"","\"Anyone here ever jump too soon? I have.\""],"nextLabel":"Then","next":"Let the player who got blamed say when the next level starts."},{"id":"talking","title":"They're talking or signaling","do":"Keep it light. Staying quiet is hard.","say":["\"Shh, secret agents! No clues.\"","\"That was a clue! Let's reset.\"","\"Can you do it with no signals at all?\""],"nextLabel":"Between levels","next":"Talk all you want. Ask what they noticed about each other."},{"id":"frozen","title":"Nobody will play a card","do":"Let the quiet last a little. If it drags on, raise your hand to suggest a star.","say":["\"It's okay to try one!\"","\"Should we use a star?\"","\"What is everyone waiting for? Tell me after this level.\""],"nextLabel":"After the level","next":"Ask who was close to playing and what held them back."},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"rules","title":"They peeked or gave it away","do":"Assume it was a mistake first. Fix it together without making it a big deal.","say":["\"Let's try that turn again together.\"","\"Hmm, I saw that differently. Let's check.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"The team ran out of lives","do":"Let them be disappointed. Don't rush to cheer them up or explain that it's only a game.","say":["\"We made it to a new level! Want to try again?\"","\"Good run. What was our best moment?\"","\"Where did we fall out of sync?\""],"nextLabel":"Then","next":"Write down the level you reached. Next time, try to beat it."},{"id":"won","title":"The team beat a level","do":"Celebrate fast, then ask how they did it.","say":["\"We did it without talking!\"","\"How did you know when to go?\"","\"What are you starting to notice about each other?\""],"nextLabel":"Then","next":"Check the level card for a reward, then deal the next level."}],"lookup":{"title":"What does this do?","prompt":"Tap one.","words":true,"items":[["Lives","You lose one each time a card gets played too high. The most you can have is five.","How do we want to act when we lose one?"],["Throwing star","If everyone agrees, each player sets aside their lowest card face up.","Are we stuck, or just nervous?"],["Level","The level number is how many cards each player gets.","What gets harder with more cards?"],["Rewards","Some levels give the team a new life or a star. Look at the corner of the level card.","Which would help us more?"]]},"wrap":{"do":"Put all your hands on the table one last time. Then thank each other out loud.","say":["\"You waited when it was really hard to wait.\"","\"You paid attention to your teammates.\"","\"You made it easy for people to mess up and keep going.\""],"ask":["\"Was it hard to be quiet?\"","\"Who was easy to read? What gave it away?\"","\"When do you notice how a friend feels without words?\""],"next":["Take away the extra life.","Try to beat your best level.","Play with someone you don't know well."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

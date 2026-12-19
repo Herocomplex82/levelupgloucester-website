@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taco Cat Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing Taco Cat Goat Cheese Pizza with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>Taco Cat Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>6–7</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>8–10</span></label>
+      <label><input type="radio" name="age" value="2"><span>11–13</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/taco-cat-game-guide.html">Taco Cat game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>The rules in one minute</h3>
+    <ul>
+      <li>Take turns flipping a card into the middle while saying the next word: taco, cat, goat, cheese, pizza.</li>
+      <li>If the card matches the word, everyone slaps the pile. The last hand down takes it.</li>
+      <li>Slap or flinch at the wrong time, and you take the pile.</li>
+      <li>Special cards: everyone does the action, then slaps.</li>
+      <li>Out of cards? Keep chanting and slapping. To win, be first to slap the next match.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">These are the classic rules. Some editions are different, so if your box disagrees, go with your box.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>What does this special card do?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap a card. Other editions have different special cards.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/taco-cat-game-guide.html">full Taco Cat game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester, a 501(c)(3) nonprofit. Taco Cat Goat Cheese Pizza is a trademark of its owner. Level Up Gloucester is not affiliated with or endorsed by its publisher.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"taco-cat","ages":["6–7","8–10","11–13"],"setup":{"lead":["Learn the chant before you touch the cards.","Agree on gentle hands before the first slap.","Let them run the table."],"steps":[["Take off rings and watches.","Say the chant together five times: \"Taco, cat, goat, cheese, pizza!\"","Take out the gorilla, narwhal, and groundhog cards for now.","Deal the rest face down. No peeking."],["Take off rings and watches.","Deal all the cards face down. No peeking.","Practice the special card actions once.","Ask: \"What does a gentle slap look like?\""],["Take off rings and watches.","Deal all the cards face down. No peeking.","Let them explain the rules and set the speed.","If someone is new, ask: \"How will we help them keep up?\""]]},"rules":["Take turns flipping a card into the middle while saying the next word: taco, cat, goat, cheese, pizza.","If the card matches the word, everyone slaps the pile. The last hand down takes it.","Slap or flinch at the wrong time, and you take the pile.","Special cards: everyone does the action, then slaps.","Out of cards? Keep chanting and slapping. To win, be first to slap the next match."],"moments":[{"id":"flinch","title":"They slapped too soon","do":"Laugh with them, not at them. Keep the game moving.","say":["\"Oops! Sneaky card. Let's keep going.\"","\"That one almost got me too!\"","\"What fooled you, the word or the picture?\""],"nextLabel":"When you flinch","next":"Make a big show of it: \"It got me! Give me that pile.\""},{"id":"rough","title":"The slapping got rough","urgent":true,"do":"Stop the round and have everyone put their hands in their laps. Check that nobody is hurt.","say":["\"Freeze! Show me gentle hands.\"","\"Hands in laps. Is everybody okay?\"","\"That was too hard. How do we keep it fun for everyone?\""],"nextLabel":"Then","next":"Play one round at half speed. If it happens again, slap the table instead of the pile."},{"id":"behind","title":"They can't keep up","do":"Slow the whole table down instead of singling anyone out.","say":["\"Let's all go turtle speed.\"","\"New rule: one slow round.\"","\"Can you set a pace that works for everybody?\""],"nextLabel":"Still too fast?","next":"Let them be the caller. They say the chant while the others flip and slap."},{"id":"tie","title":"Two hands landed at once","do":"Don't study it. Pick a quick, fair fix and move on.","say":["\"Tie! Split the pile.\"","\"Looks like a tie to me. Split it?\"","\"How do you two want to settle it?\""],"nextLabel":"If it keeps happening","next":"Agree on one rule for ties before the next round."},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"rules","title":"They bent the rules","do":"Assume it was a mistake first. Fix it together without making it a big deal.","say":["\"Let's try that turn again together.\"","\"Hmm, I saw that differently. Let's check.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"They lost","do":"Let them be disappointed. Don't rush to cheer them up or explain that it's only a game.","say":["\"You kept playing even when it got hard. I saw that!\"","\"Losing stinks. You stuck with it to the end.\"","\"Tough one. You played it out, and I noticed.\""],"nextLabel":"Then","next":"Say \"Good game,\" and ask if they want to play again today or another day."},{"id":"won","title":"They won","do":"Celebrate, and talk about how they played more than the win.","say":["\"You did it! And you took such good turns.\"","\"Good game! You were kind to play with.\"","\"Nice game. Which move made the difference?\""],"nextLabel":"Then","next":"Have them say \"Good game\" to everyone and tell one player something they did well."}],"lookup":{"title":"What does this special card do?","prompt":"Tap a card. Other editions have different special cards.","words":true,"items":[["Gorilla","Pound your chest, then slap the pile.","Can you do it without laughing?"],["Narwhal","Clap your hands together over your head like a horn, then slap the pile.","Which action is the hardest to remember?"],["Groundhog","Knock on the table with both hands, then slap the pile.","What action would you invent?"]]},"wrap":{"do":"Shake hands and say \"Good game.\" Do it every time, win or lose, and let them see you do it when you lose.","say":["\"You stopped your hand so many times!\"","\"You made mistakes and kept laughing.\"","\"You kept it fun for everybody.\""],"ask":["\"Which card is the silliest?\"","\"What helped you wait?\"","\"What other times do you have to stop yourself like that?\""],"next":["Add one special card.","Let them set the speed.","Make up a new special card together."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

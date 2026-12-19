@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clue Play Coach | Level Up Gloucester</title>
+<meta name="description" content="Playing Clue with a kid? Tap what just happened and get one thing to do and one thing to say.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/play-coach.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Level Up Gloucester</p>
+    <h1>Clue Play Coach</h1>
+    <p>Keep this open while you play together.</p>
+    <fieldset class="ages">
+      <legend>How old is your player?</legend>
+      <label><input type="radio" name="age" value="0"><span>8–9</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>10–11</span></label>
+      <label><input type="radio" name="age" value="2"><span>12–13</span></label>
+    </fieldset>
+    <p class="mix">More than one kid? Go with the youngest.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <noscript><p>This page needs JavaScript. You can read our <a href="https://www.levelupgloucester.org/clue-game-guide.html">Clue game guide</a> instead.</p></noscript>
+
+  <section id="view-setup" hidden>
+    <h2 tabindex="-1">Set up</h2>
+    <p class="lead" id="setup-lead"></p>
+    <ol id="setup-steps"></ol>
+    <h3>The rules in one minute</h3>
+    <ul>
+      <li>One suspect, one weapon, and one room are hidden in the envelope.</li>
+      <li>Move into a room and make a suggestion: who, with what, in that room.</li>
+      <li>Going left, the first player who has one of those cards secretly shows you one.</li>
+      <li>Cross off anything you see. Those cards can't be in the envelope.</li>
+      <li>When you're sure, make an accusation and check the envelope.</li>
+      <li>If you're wrong, you can't win, but you keep showing cards.</li>
+    </ul>
+    <p class="lead" style="margin-top:.8rem">These are the classic rules. Some editions are different, so if your box disagrees, go with your box.</p>
+    <a class="done" href="#play">Start playing</a>
+  </section>
+
+  <section id="view-play" hidden>
+    <h2 tabindex="-1">What just happened?</h2>
+    <p class="lead">Tap one for something to do and something to say.</p>
+    <nav class="moments" id="moments" aria-label="Game moments"></nav>
+    <h3>What does this clue mean?</h3>
+    <div class="cards words" id="cards"></div>
+    <div class="card-help" id="card-help" aria-live="polite"><p class="lead">Tap what just happened.</p></div>
+  </section>
+
+  <section id="view-moment" hidden>
+    <a class="back" href="#play">Back to all moments</a>
+    <h2 tabindex="-1" id="moment-title"></h2>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="moment-do"></dd>
+      <dt>Say this</dt><dd class="say" id="moment-say"></dd>
+      <dt id="moment-next-label"></dt><dd id="moment-next"></dd>
+    </dl>
+    <a class="done" href="#play">Back to the game</a>
+  </section>
+
+  <section id="view-wrap" hidden>
+    <h2 tabindex="-1">Wrap up</h2>
+    <p class="lead">Two minutes, then you're done.</p>
+    <dl class="coach">
+      <dt>Do this</dt><dd id="wrap-do"></dd>
+      <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
+      <dt>Ask one question</dt><dd id="wrap-ask"></dd>
+      <dt>Next time</dt><dd id="wrap-next"></dd>
+    </dl>
+  </section>
+
+  <footer class="foot">
+    <p>Want the why behind this? Read the <a href="https://www.levelupgloucester.org/clue-game-guide.html">full Clue game guide</a>, with sources.</p>
+    <p>We count visits to see if this page helps. A cookie remembers only the date you last opened it.</p>
+    <p>Free from Level Up Gloucester, a 501(c)(3) nonprofit. Clue is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.</p>
+  </footer>
+</main>
+
+<nav class="tabs" aria-label="Play Coach"><div>
+  <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
+</div></nav>
+
+<script type="application/json" id="coach-data">{"slug":"clue","ages":["8–9","10–11","12–13"],"setup":{"lead":["Go slowly, and practice using the notebook before you start.","Agree on how you'll take notes.","Make every question count."],"steps":[["Say it plainly: \"It's a murder mystery, and it's make-believe, like a book.\"","Put one suspect, one weapon, and one room in the envelope without looking.","Deal the rest. Have them cross off every card in their own hand.","Show them how to hide their notes."],["Say it plainly: \"It's a mystery story, and it's make-believe.\"","Fill the envelope and deal the rest.","Cross off your own cards first.","Ask: \"How will you mark it when someone can't show a card?\""],["Let them fill the envelope and deal.","Have each player choose their own way to take notes.","Ask: \"What can you learn when it isn't your turn?\"","Agree: no accusations until you can prove it."]]},"rules":["One suspect, one weapon, and one room are hidden in the envelope.","Move into a room and make a suggestion: who, with what, in that room.","Going left, the first player who has one of those cards secretly shows you one.","Cross off anything you see. Those cards can't be in the envelope.","When you're sure, make an accusation and check the envelope.","If you're wrong, you can't win, but you keep showing cards."],"moments":[{"id":"noshow","title":"Nobody could show a card","do":"Stop and let it sink in. This is the biggest clue in the game.","say":["\"Nobody has them! So where could they be?\"","\"What does that tell us?\"","\"What are the only two places those cards can be?\""],"nextLabel":"The answer","next":"They're in the envelope or in the hand of the player who asked."},{"id":"early","title":"They want to accuse too soon","do":"Help them slow down, then let them decide. Don't ask to see their notebook. Their own cards are in there.","say":["\"How sure are you, 1 to 10?\"","\"Look over your notes one more time. Keep them secret.\"","\"Anything you haven't ruled out? Don't tell me.\""],"nextLabel":"If they're wrong","next":"Say \"Bold guess! What did the evidence miss?\" They still show cards, so the game needs them."},{"id":"notes","title":"Their notes are a mess","do":"Help them catch up without reading their secrets out loud.","say":["\"Let's check your own cards first. Are they all crossed off?\"","\"Start with what you know for sure. Keep it secret.\"","\"Is there a faster way to mark a maybe?\""],"nextLabel":"Then","next":"Give them a fresh sheet if they want one. Starting over is fine."},{"id":"blame","title":"Someone yelled \"You cheated!\"","do":"Pause the game. Treat it like a case: ask for the evidence.","say":["\"Hold on, detective. What did you see?\"","\"Do you think so, or do you know so?\"","\"What else could explain it?\""],"nextLabel":"If they were wrong","next":"Help them make it right: \"My mistake. Sorry.\""},{"id":"scary","title":"The story feels scary","do":"Take it seriously. Remind them it's a story, and change it if that helps.","say":["\"It's pretend, like a movie. Want to change the story?\"","\"We could say someone stole the cookies. Better?\"","\"Want to rewrite the mystery?\""],"nextLabel":"An easy swap","next":"Make it a missing treasure: who took it, what did they use, and where?"},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"rules","title":"They bent the rules","do":"Assume it was a mistake first. Fix it together without making it a big deal.","say":["\"Let's try that turn again together.\"","\"Hmm, I saw that differently. Let's check.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"They lost","do":"Let them be disappointed. Don't rush to cheer them up or explain that it's only a game.","say":["\"You kept playing even when it got hard. I saw that!\"","\"Losing stinks. You stuck with it to the end.\"","\"Tough one. You played it out, and I noticed.\""],"nextLabel":"Then","next":"Say \"Good game,\" and ask if they want to play again today or another day."},{"id":"won","title":"They won","do":"Celebrate, and talk about how they played more than the win.","say":["\"You solved it! You used your notes so well.\"","\"You waited until you were sure.\"","\"Walk me through how you cracked it.\""],"nextLabel":"Then","next":"Have them say \"Good game\" to everyone and tell one player something they did well."}],"lookup":{"title":"What does this clue mean?","prompt":"Tap what just happened.","words":true,"items":[["They showed me a card","That card isn't in the envelope. Cross it off.","What's left in that group?"],["They couldn't show one","That player has none of the three cards.","How will you mark that?"],["They showed someone else","That player has at least one of the three. You just don't know which.","Can you rule out any of them?"],["Secret passage","Corner rooms connect. You can use one instead of rolling.","Which room do you need to check?"]]},"wrap":{"do":"Shake hands and say \"Good game.\" Do it every time, win or lose, and let them see you do it when you lose. Then open the notebooks. The game is over, so it's safe to share.","say":["\"You kept careful notes the whole time.\"","\"You learned something from every no.\"","\"You built a real case.\""],"ask":["\"Show me in your notebook. What was your best clue?\"","\"Show me in your notebook. When did you know for sure?\"","\"When have you been sure about something and been wrong?\""],"next":["Let them write down a \"maybe.\"","Take notes on other players' turns.","Have them write their own mystery."]}}</script>
+<script src="assets/play-coach.js"></script>
+</body>
+</html>

@@ -4,89 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorry! Play Coach | Level Up Gloucester</title>
-<meta name="description" content="Playing Sorry! with your kid? Tap what just happened and get one thing to do and one thing to say.">
+<meta name="description" content="Playing Sorry! with a kid? Tap what just happened and get one thing to do and one thing to say.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-<style>
-:root {
-  --navy: #103A5A; --teal: #176B81; --aqua: #2BB6A8; --aqua-soft: #E3F5F2;
-  --sun: #F4B63F; --coral: #D9604C; --coral-soft: #FBE9E5;
-  --ink: #1B2A36; --muted: #4E6170; --rule: #CFDAE2; --page: #FAF9F6;
-  --head: 'Space Grotesk', Arial, sans-serif;
-  --body: 'Nunito', Arial, sans-serif;
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-[hidden] { display: none !important; }
-body { font: 1.0625rem/1.5 var(--body); color: var(--ink); background: var(--page); padding-bottom: calc(5.5rem + env(safe-area-inset-bottom)); }
-h1, h2, h3 { font-family: var(--head); color: var(--navy); line-height: 1.15; }
-a { color: var(--teal); }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
-h2:focus { outline: none; }
-.wrap { max-width: 640px; margin: 0 auto; padding: 0 1.1rem; }
-
-.top { background: var(--navy); color: #fff; padding: 1.1rem 0 1.25rem; }
-.top .org { color: #7FDDD2; font: 600 1rem var(--head); margin: 0 0 .25rem; }
-.top h1 { color: #fff; font-size: 1.9rem; }
-.top p { color: #DCE8F0; margin-top: .2rem; }
-.ages { border: 0; margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
-.ages legend { font-weight: 700; margin-bottom: .45rem; }
-.ages label { position: relative; }
-.ages input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
-.ages span { display: block; text-align: center; font: 600 1.1rem var(--head); padding: .6rem 0; border: 2px solid #6C8CA3; border-radius: 10px; }
-.ages input:checked + span { background: var(--aqua); border-color: var(--aqua); color: var(--navy); }
-.ages input:focus-visible + span { outline: 3px solid var(--sun); outline-offset: 2px; }
-.top .mix { font-size: .95rem; margin-top: .55rem; }
-
-main.wrap { padding-top: 1.5rem; }
-h2 { font-size: 1.6rem; font-weight: 600; margin-bottom: .35rem; }
-h3 { font-size: 1.15rem; font-weight: 600; margin: 1.6rem 0 .5rem; }
-.lead { color: var(--muted); margin-bottom: 1rem; }
-
-.moments { display: grid; gap: .6rem; }
-.moments a { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding: .75rem 1rem; background: #fff; border: 2px solid var(--rule); border-radius: 12px; font: 600 1.15rem/1.25 var(--head); color: var(--navy); text-decoration: none; }
-.moments a::after { content: ""; flex: none; width: .55rem; height: .55rem; margin-left: 1rem; border: solid var(--teal); border-width: 3px 3px 0 0; transform: rotate(45deg); }
-.moments a:hover, .moments a:active { border-color: var(--teal); background: var(--aqua-soft); }
-.moments .urgent { background: var(--coral-soft); border-color: #EDB9AF; }
-
-.back { display: inline-block; padding: .5rem 0; margin-bottom: .5rem; font-weight: 700; }
-.coach dt { font: 600 1.05rem var(--head); color: var(--teal); margin-top: 1.25rem; }
-.coach dd { font-size: 1.15rem; margin-top: .25rem; }
-.coach .say { background: #fff; border: 2px solid var(--sun); border-radius: 16px 16px 16px 3px; padding: .9rem 1.1rem; font-size: 1.35rem; line-height: 1.35; color: var(--navy); }
-.done { display: block; text-align: center; margin-top: 1.75rem; padding: .9rem; border-radius: 12px; background: var(--navy); color: #fff; font: 600 1.15rem var(--head); text-decoration: none; }
-.done:hover { background: var(--teal); }
-
-.cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: .45rem; }
-.cards button { aspect-ratio: 3 / 4; border: 2px solid var(--rule); border-radius: 8px; background: #fff; font: 700 1.35rem var(--head); color: var(--navy); }
-.cards button:last-child { grid-column: span 2; aspect-ratio: auto; }
-.cards button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-.card-help { margin-top: .8rem; min-height: 6.5rem; }
-.card-help p + p { margin-top: .4rem; }
-
-ol, ul { padding-left: 1.4rem; }
-li { margin-bottom: .55rem; padding-left: .2rem; }
-li::marker { color: var(--teal); font-weight: 700; }
-.foot { margin-top: 2.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: .9rem; color: var(--muted); }
-.foot p + p { margin-top: .5rem; }
-
-.tabs { position: fixed; inset: auto 0 0; background: #fff; border-top: 1px solid var(--rule); padding-bottom: env(safe-area-inset-bottom); }
-.tabs div { display: grid; grid-template-columns: repeat(3, 1fr); max-width: 640px; margin: 0 auto; }
-.tabs a { text-align: center; padding: 1rem 0 .9rem; font: 600 1.05rem var(--head); color: var(--muted); text-decoration: none; border-top: 4px solid transparent; }
-.tabs a[aria-current] { color: var(--navy); border-color: var(--aqua); }
-</style>
+<link rel="stylesheet" href="assets/play-coach.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <p class="org">Level Up Gloucester</p>
     <h1>Sorry! Play Coach</h1>
-    <p>Keep this open while you play with your kid.</p>
+    <p>Keep this open while you play together.</p>
     <fieldset class="ages">
       <legend>How old is your player?</legend>
-      <label><input type="radio" name="age" value="little"><span>4–5</span></label>
-      <label><input type="radio" name="age" value="middle" checked><span>6–8</span></label>
-      <label><input type="radio" name="age" value="big"><span>9–13</span></label>
+      <label><input type="radio" name="age" value="0"><span>4–5</span></label>
+      <label><input type="radio" name="age" value="1" checked><span>6–8</span></label>
+      <label><input type="radio" name="age" value="2"><span>9–13</span></label>
     </fieldset>
     <p class="mix">More than one kid? Go with the youngest.</p>
   </div>
@@ -136,7 +70,7 @@ li::marker { color: var(--teal); font-weight: 700; }
     <h2 tabindex="-1">Wrap up</h2>
     <p class="lead">Two minutes, then you're done.</p>
     <dl class="coach">
-      <dt>Do this</dt><dd>Shake hands and say "Good game." Do it every time, win or lose, and let your kid see you do it when you lose.</dd>
+      <dt>Do this</dt><dd id="wrap-do"></dd>
       <dt>Say this</dt><dd class="say" id="wrap-say"></dd>
       <dt>Ask one question</dt><dd id="wrap-ask"></dd>
       <dt>Next time</dt><dd id="wrap-next"></dd>
@@ -154,137 +88,7 @@ li::marker { color: var(--teal); font-weight: 700; }
   <a href="#setup">Set up</a><a href="#play">Play</a><a href="#wrap">Wrap up</a>
 </div></nav>
 
-<script>
-// Text is either one string for everyone or { little, middle, big }.
-const SETUP = {
-  lead: { little: 'Keep it short and easy to win.', middle: 'Agree on a few things before the first card.', big: 'Let them run the game.' },
-  steps: {
-    little: ['Use two pawns each, and put one on the space just outside Start so nobody waits for a 1 or 2.', 'Teach them a silly line to say when they get bumped: "Back to Start, here I come!" Practice it in a goofy voice, or let them make up their own.', 'Let them draw the cards and tap each space as they count.', 'Decide when you\'ll stop, such as when the first pawn gets Home.'],
-    middle: ['Use three or four pawns each. Three makes a shorter game.', 'Say it out loud: "We\'re all going to get bumped today. What will we do when it happens?"', 'Ask them to teach you the rules. Help only where they get stuck.', 'Agree on when you\'ll stop if the game runs long.'],
-    big: ['Use all the pawns in your box.', 'Put them in charge of setup and rules questions.', 'For more strategy, try a house rule: everyone holds three cards, plays one, then draws one.', 'Ask: "What\'s your plan this game?" Check back at the end.']
-  }
-};
-
-const MOMENTS = [
-  { id: 'bumped', title: 'My kid got bumped',
-    do: { little: 'Wait a second, then name the feeling. When they\'re ready, say a silly line together to shake it off.', middle: 'Wait a second before you talk. Then name the feeling and leave it there.', big: 'Wait a second before you talk. Then name the feeling and leave it there.' },
-    say: { little: '"Oh no, back to Start! That stinks. Let\'s say it together: Back to Start, here I come!"', middle: '"That was frustrating. You were so close."', big: '"Ouch. That one hurt. What\'s your move from here?"' },
-    nextLabel: 'When you get bumped', next: { little: 'Say the silly line yourself, as goofy as you can: "Back to Start, here I come!"', middle: 'Show them how it\'s done: "Aw! Oh well. Maybe my next card is better."', big: 'Show them how it\'s done: "Aw! Oh well. Maybe my next card is better."' } },
-  { id: 'upset', title: 'Tears or a meltdown', urgent: true,
-    do: 'Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.',
-    say: { little: '"You\'re really sad. I\'m right here. The game can wait."', middle: '"That felt really unfair. Let\'s take a break. The game will be here."', big: '"Looks like you need a minute. Take it. We can finish or not, your call."' },
-    nextLabel: 'Once they\'re calm', next: 'Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed.' },
-  { id: 'mean', title: 'A “Sorry!” got mean',
-    do: 'Pause the game with a calm voice and no blame. Bumping is allowed. Gloating or going after one person is what you\'re talking about.',
-    say: { little: '"Let\'s try that again with a kind voice. Sorry!"', middle: '"Let\'s stop for a second. How do you think that felt for them?"', big: '"You can bump anyone you want. What made you pick them again?"' },
-    nextLabel: 'Then', next: 'Ask if there was another move they could have made, and keep playing.' },
-  { id: 'choosing', title: 'They\'re choosing who to bump',
-    do: 'Give them time, and don\'t point out the best move.',
-    say: { little: '"You get to pick! Which pawn?"', middle: '"Who are you picking, and why?"', big: '"What would a kind player do? What would a smart one do? Can it be both?"' },
-    nextLabel: 'After they pick', next: { little: 'Help them say "Sorry!" in a kind voice.', middle: 'Any answer is fine. Try: "You thought about who to pick. That\'s what good players do."', big: 'Try: "Walk me through that choice. I want to hear how you thought about it."' } },
-  { id: 'restless', title: 'They\'re bored or can\'t wait',
-    do: { little: 'Give them a job: flip everyone\'s cards, or count your spaces with you.', middle: 'Have them guess where each pawn will land before it moves.', big: 'Ask them to predict what the next player will do, and why.' },
-    say: { little: '"Can you be my counter? Tap the spaces with me."', middle: '"Where do you think I\'ll land?"', big: '"If you were me, which pawn would you move?"' },
-    nextLabel: 'Still restless?', next: 'End the game early: whoever is closest to Home on the next three turns wins. A short, happy game beats a long one.' },
-  { id: 'cheating', title: 'They bent the rules',
-    do: 'Assume it was a mistake first. Fix the move together without making it a big deal.',
-    say: { little: '"Let\'s count that one again together."', middle: '"Hmm, I counted different. Let\'s check it."', big: '"That\'s not the rule we agreed on. Do you want to change it for everyone?"' },
-    nextLabel: 'If it keeps happening', next: 'They may be worried about losing. Try: "It\'s hard when you\'re behind. I still like playing with you."' },
-  { id: 'lost', title: 'My kid lost',
-    do: 'Let them be disappointed. Don\'t rush to cheer them up or explain that it\'s only a game.',
-    say: { little: '"You got sent back and you kept playing. That was hard, and you did it!"', middle: '"Losing stinks. You stuck with it to the end."', big: '"Tough one. You played it out, and I noticed."' },
-    nextLabel: 'Then', next: 'Shake hands, say "Good game," and ask if they want to play again today or another day.' },
-  { id: 'won', title: 'My kid won',
-    do: 'Celebrate, and talk about how they played more than the win.',
-    say: { little: '"You did it! And you took such good turns."', middle: '"Good game! You were kind to play with."', big: '"Nice game. Which move made the difference?"' },
-    nextLabel: 'Then', next: 'Have them say "Good game" to everyone and tell one player something they did well.' }
-];
-
-const CARDS = [
-  ['1', 'Move a pawn out of Start, or move forward 1.', 'Which pawn needs it more?'],
-  ['2', 'Move a pawn out of Start, or move forward 2. Then draw again.', 'What are you hoping to draw next?'],
-  ['3', 'Move forward 3.', 'Where will you land?'],
-  ['4', 'Move backward 4.', 'Where will you land? When is going backward smart?'],
-  ['5', 'Move forward 5.', 'Where will you land?'],
-  ['7', 'Move forward 7, or split the 7 between two pawns. You can\'t use it to leave Start.', 'What are all the ways to make 7?'],
-  ['8', 'Move forward 8.', 'Will you land on a slide?'],
-  ['10', 'Move forward 10, or move backward 1.', 'Which one gets you closer to Home?'],
-  ['11', 'Move forward 11, or swap places with another player\'s pawn.', 'Who does the swap help? Who does it hurt?'],
-  ['12', 'Move forward 12.', 'Where will you land?'],
-  ['Sorry!', 'Take a pawn from your Start and trade places with another player\'s pawn. Theirs goes back to Start.', 'Who are you picking, and why?']
-];
-
-const WRAP = {
-  say: { little: '"I loved playing with you. You waited for your turns!"', middle: '"You got bumped and you kept going. I saw that."', big: '"I liked hearing how you thought through your moves."' },
-  ask: { little: '"What was the silliest part?"', middle: '"How did it feel to get bumped? How about when you bumped someone?"', big: '"What would you do differently next game?"' },
-  next: { little: 'Let them choose your pawn color.', middle: 'Let them explain the rules to someone new.', big: 'Have them invent one new card, then play with it.' }
-};
-
-const byId = id => document.getElementById(id);
-const forAge = text => typeof text === 'string' ? text : text[currentAge()];
-const currentAge = () => document.querySelector('input[name=age]:checked').value;
-const make = (tag, props) => Object.assign(document.createElement(tag), props);
-
-function renderAgeText() {
-  byId('setup-lead').textContent = forAge(SETUP.lead);
-  byId('setup-steps').replaceChildren(...forAge(SETUP.steps).map(textContent => make('li', { textContent })));
-  byId('wrap-say').textContent = forAge(WRAP.say);
-  byId('wrap-ask').textContent = forAge(WRAP.ask);
-  byId('wrap-next').textContent = forAge(WRAP.next);
-  const moment = MOMENTS.find(m => '#' + m.id === location.hash);
-  if (!moment) return;
-  byId('moment-title').textContent = moment.title;
-  byId('moment-do').textContent = forAge(moment.do);
-  byId('moment-say').textContent = forAge(moment.say);
-  byId('moment-next-label').textContent = moment.nextLabel;
-  byId('moment-next').textContent = forAge(moment.next);
-}
-
-function showView(moveFocus) {
-  const hash = location.hash.slice(1);
-  const isMoment = MOMENTS.some(m => m.id === hash);
-  const view = isMoment ? 'moment' : ['setup', 'play', 'wrap'].includes(hash) ? hash : 'setup';
-  const tab = isMoment ? 'play' : view;
-  for (const name of ['setup', 'play', 'moment', 'wrap']) byId('view-' + name).hidden = name !== view;
-  for (const link of document.querySelectorAll('.tabs a')) {
-    if (link.hash === '#' + tab) link.setAttribute('aria-current', 'page');
-    else link.removeAttribute('aria-current');
-  }
-  renderAgeText();
-  if (!moveFocus) return;
-  const heading = byId('view-' + view).querySelector('h2');
-  heading.focus({ preventScroll: true });
-  window.scrollTo(0, document.querySelector('main').offsetTop);
-}
-
-function showCard(button, [name, rule, ask]) {
-  for (const other of byId('cards').children) other.setAttribute('aria-pressed', String(other === button));
-  const title = make('strong', { textContent: name + ': ' });
-  const ruleLine = make('p', {});
-  ruleLine.append(title, rule);
-  byId('card-help').replaceChildren(ruleLine, make('p', { textContent: 'Ask: "' + ask + '"' }));
-}
-
-byId('moments').append(...MOMENTS.map(m => make('a', { href: '#' + m.id, textContent: m.title, className: m.urgent ? 'urgent' : '' })));
-for (const card of CARDS) {
-  const button = make('button', { type: 'button', textContent: card[0] });
-  button.setAttribute('aria-pressed', 'false');
-  button.addEventListener('click', () => showCard(button, card));
-  byId('cards').append(button);
-}
-document.querySelector('.ages').addEventListener('change', renderAgeText);
-addEventListener('hashchange', () => showView(true));
-addEventListener('pageshow', renderAgeText); // browsers may restore the age choice after load
-showView(false);
-
-// Count visits on the live site only, so drafts and previews don't add to the total.
-if (/(^|\.)levelupgloucester\.org$/.test(location.hostname)) {
-  fetch('/api/visit', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ page: 'sorry-play-coach' })
-  }).catch(() => {}); // a missed count should never interrupt a game
-}
-</script>
+<script type="application/json" id="coach-data">{"slug":"sorry","ages":["4–5","6–8","9–13"],"setup":{"lead":["Keep it short and easy to win.","Agree on a few things before the first card.","Let them run the game."],"steps":[["Use two pawns each, and put one on the space just outside Start so nobody waits for a 1 or 2.","Teach them a silly line to say when they get bumped: \"Back to Start, here I come!\" Practice it in a goofy voice, or let them make up their own.","Let them draw the cards and tap each space as they count.","Decide when you'll stop, such as when the first pawn gets Home."],["Use three or four pawns each. Three makes a shorter game.","Say it out loud: \"We're all going to get bumped today. What will we do when it happens?\"","Ask them to teach you the rules. Help only where they get stuck.","Agree on when you'll stop if the game runs long."],["Use all the pawns in your box.","Put them in charge of setup and rules questions.","For more strategy, try a house rule: everyone holds three cards, plays one, then draws one.","Ask: \"What's your plan this game?\" Check back at the end."]]},"rules":["Draw a card and do what it says. If you can't move, your turn is over.","You need a 1 or a 2 to leave Start. A Sorry! card also gets you out.","Land on someone's pawn and it goes back to their Start.","Land on the triangle of a slide that isn't your color and you slide to the end. Every pawn on the slide gets bumped, even your own.","Pawns are safe in their own color's Safety Zone.","You need the exact number to get Home. First to bring all their pawns Home wins."],"moments":[{"id":"bumped","title":"They got bumped","do":["Wait a second, then name the feeling. When they're ready, say a silly line together to shake it off.","Wait a second before you talk. Then name the feeling and leave it there.","Wait a second before you talk. Then name the feeling and leave it there."],"say":["\"Oh no, back to Start! That stinks. Let's say it together: Back to Start, here I come!\"","\"That was frustrating. You were so close.\"","\"Ouch. That one hurt. What's your move from here?\""],"nextLabel":"When you get bumped","next":["Say the silly line yourself, as goofy as you can: \"Back to Start, here I come!\"","Show them how it's done: \"Aw! Oh well. Maybe my next card is better.\"","Show them how it's done: \"Aw! Oh well. Maybe my next card is better.\""]},{"id":"upset","title":"Tears or a meltdown","urgent":true,"do":"Stop the game. Get down at their level and keep your voice low. Skip the lesson for now.","say":["\"You're really sad. I'm right here. The game can wait.\"","\"That felt really unfair. Let's take a break. The game will be here.\"","\"Looks like you need a minute. Take it. We can finish or not, your call.\""],"nextLabel":"Once they're calm","next":"Offer two choices: keep playing, or stop for today. Stopping is fine. If they come back to the table, tell them you noticed."},{"id":"mean","title":"A “Sorry!” got mean","do":"Pause the game with a calm voice and no blame. Bumping is allowed. Gloating or going after one person is what you're talking about.","say":["\"Let's try that again with a kind voice. Sorry!\"","\"Let's stop for a second. How do you think that felt for them?\"","\"You can bump anyone you want. What made you pick them again?\""],"nextLabel":"Then","next":"Ask if there was another move they could have made, and keep playing."},{"id":"choosing","title":"They're choosing who to bump","do":"Give them time, and don't point out the best move.","say":["\"You get to pick! Which pawn?\"","\"Who are you picking, and why?\"","\"What would a kind player do? What would a smart one do? Can it be both?\""],"nextLabel":"After they pick","next":["Help them say \"Sorry!\" in a kind voice.","Any answer is fine. Try: \"You thought about who to pick. That's what good players do.\"","Try: \"Walk me through that choice. I want to hear how you thought about it.\""]},{"id":"restless","title":"They're bored or can't wait","do":["Give them a job: flip everyone's cards, or count your spaces with you.","Have them guess where each pawn will land before it moves.","Ask them to predict what the next player will do, and why."],"say":["\"Can you be my counter? Tap the spaces with me.\"","\"Where do you think I'll land?\"","\"If you were me, which pawn would you move?\""],"nextLabel":"Still restless?","next":"End the game early: whoever is closest to Home on the next three turns wins. A short, happy game beats a long one."},{"id":"cheating","title":"They bent the rules","do":"Assume it was a mistake first. Fix the move together without making it a big deal.","say":["\"Let's count that one again together.\"","\"Hmm, I counted different. Let's check it.\"","\"That's not the rule we agreed on. Do you want to change it for everyone?\""],"nextLabel":"If it keeps happening","next":"They may be worried about losing. Try: \"It's hard when you're behind. I still like playing with you.\""},{"id":"lost","title":"They lost","do":"Let them be disappointed. Don't rush to cheer them up or explain that it's only a game.","say":["\"You got sent back and you kept playing. That was hard, and you did it!\"","\"Losing stinks. You stuck with it to the end.\"","\"Tough one. You played it out, and I noticed.\""],"nextLabel":"Then","next":"Shake hands, say \"Good game,\" and ask if they want to play again today or another day."},{"id":"won","title":"They won","do":"Celebrate, and talk about how they played more than the win.","say":["\"You did it! And you took such good turns.\"","\"Good game! You were kind to play with.\"","\"Nice game. Which move made the difference?\""],"nextLabel":"Then","next":"Have them say \"Good game\" to everyone and tell one player something they did well."}],"lookup":{"title":"What does this card do?","prompt":"Tap the card you drew.","items":[["1","Move a pawn out of Start, or move forward 1.","Which pawn needs it more?"],["2","Move a pawn out of Start, or move forward 2. Then draw again.","What are you hoping to draw next?"],["3","Move forward 3.","Where will you land?"],["4","Move backward 4.","Where will you land? When is going backward smart?"],["5","Move forward 5.","Where will you land?"],["7","Move forward 7, or split the 7 between two pawns. You can't use it to leave Start.","What are all the ways to make 7?"],["8","Move forward 8.","Will you land on a slide?"],["10","Move forward 10, or move backward 1.","Which one gets you closer to Home?"],["11","Move forward 11, or swap places with another player's pawn.","Who does the swap help? Who does it hurt?"],["12","Move forward 12.","Where will you land?"],["Sorry!","Take a pawn from your Start and trade places with another player's pawn. Theirs goes back to Start.","Who are you picking, and why?"]]},"wrap":{"do":"Shake hands and say \"Good game.\" Do it every time, win or lose, and let them see you do it when you lose.","say":["\"I loved playing with you. You waited for your turns!\"","\"You got bumped and you kept going. I saw that.\"","\"I liked hearing how you thought through your moves.\""],"ask":["\"What was the silliest part?\"","\"How did it feel to get bumped? How about when you bumped someone?\"","\"What would you do differently next game?\""],"next":["Let them choose your pawn color.","Let them explain the rules to someone new.","Have them invent one new card, then play with it."]}}</script>
+<script src="assets/play-coach.js"></script>
 </body>
 </html>

@@ -1,0 +1,23 @@
+// Every source was checked against its Crossref record. Use a key as {key} in guide text.
+export const SOURCES = {
+  zelazo: ["Zelazo (2006). The Dimensional Change Card Sort (DCCS): a method of assessing executive function in children.", "Nature Protocols", "10.1038/nprot.2006.46"],
+  diamond: ["Diamond (2013). Executive functions.", "Annual Review of Psychology", "10.1146/annurev-psych-113011-143750"],
+  tominey: ["Tominey &amp; McClelland (2011). Red light, purple light: Findings from a randomized trial using circle time games to improve behavioral self-regulation in preschool.", "Early Education and Development", "10.1080/10409289.2011.574258"],
+  stroop: ["Stroop (1935). Studies of interference in serial verbal reactions.", "Journal of Experimental Psychology", "10.1037/h0054651"],
+  uttal: ["Uttal et al. (2013). The malleability of spatial skills: A meta-analysis of training studies.", "Psychological Bulletin", "10.1037/a0028446"],
+  klayman: ["Klayman &amp; Ha (1987). Confirmation, disconfirmation, and information in hypothesis testing.", "Psychological Review", "10.1037/0033-295X.94.2.211"],
+  roseth: ["Roseth, Johnson &amp; Johnson (2008). Promoting early adolescents' achievement and peer relationships: The effects of cooperative, competitive, and individualistic goal structures.", "Psychological Bulletin", "10.1037/0033-2909.134.2.223"],
+  bayhinitz: ["Bay-Hinitz, Peterson &amp; Quilitch (1994). Cooperative games: A way to modify aggressive and cooperative behaviors in young children.", "Journal of Applied Behavior Analysis", "10.1901/jaba.1994.27-435"],
+  hidi: ["Hidi &amp; Renninger (2006). The four-phase model of interest development.", "Educational Psychologist", "10.1207/s15326985ep4102_4"],
+  fehr: ["Fehr, Bernhard &amp; Rockenbach (2008). Egalitarianism in young children.", "Nature", "10.1038/nature07155"],
+  chi: ["Chi et al. (1994). Eliciting self-explanations improves understanding.", "Cognitive Science", "10.1207/s15516709cog1803_3"],
+  ruggeri: ["Ruggeri &amp; Lombrozo (2015). Children adapt their questions to achieve efficient search.", "Cognition", "10.1016/j.cognition.2015.07.004"],
+  mody: ["Mody &amp; Carey (2016). The emergence of reasoning by the disjunctive syllogism in early childhood.", "Cognition", "10.1016/j.cognition.2016.05.012"],
+  kirschner: ["Kirschner &amp; Tomasello (2010). Joint music making promotes prosocial behavior in 4-year-old children.", "Evolution and Human Behavior", "10.1016/j.evolhumbehav.2010.04.004"],
+  booth: ["Siegler &amp; Booth (2004). Development of numerical estimation in young children.", "Child Development", "10.1111/j.1467-8624.2004.00684.x"],
+  levine: ["Levine et al. (2012). Early puzzle play: A predictor of preschoolers' spatial transformation skill.", "Developmental Psychology", "10.1037/a0025913"],
+  leonard: ["Leonard, Lee &amp; Schulz (2017). Infants make more attempts to achieve a goal when they see adults persist.", "Science", "10.1126/science.aan2317"],
+  praise: ["Mueller &amp; Dweck (1998). Praise for intelligence can undermine children's motivation and performance.", "Journal of Personality and Social Psychology", "10.1037/0022-3514.75.1.33"],
+  feelings: ["Eisenberg, Spinrad &amp; Eggum (2010). Emotion-related self-regulation and its relation to children's maladjustment.", "Annual Review of Clinical Psychology", "10.1146/annurev.clinpsy.121208.131208"],
+  empathy: ["Eisenberg &amp; Miller (1987). The relation of empathy to prosocial and related behaviors.", "Psychological Bulletin", "10.1037/0033-2909.101.1.91"],
+};

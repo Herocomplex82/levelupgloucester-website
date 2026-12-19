@@ -10,7 +10,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -304,8 +304,8 @@
             --g-aqua-soft: #E3F5F2; --g-teal-soft: #E2F0F4; --g-navy-soft: #E4EBF1;
             --g-sun: #F4B63F; --g-sun-soft: #FDF3DC; --g-coral: #D9604C; --g-coral-soft: #FBE9E5;
             --g-ink: #1B2A36; --g-muted: #4E6170; --g-rule: #CFDAE2;
-            --g-head: 'Fredoka', 'Trebuchet MS', sans-serif;
-            --g-body: 'Atkinson Hyperlegible', Verdana, sans-serif;
+            --g-head: 'Space Grotesk', Arial, sans-serif;
+            --g-body: 'Nunito', Arial, sans-serif;
             font-family: var(--g-body); color: var(--g-ink); font-size: 1.05rem; line-height: 1.55;
             padding: 2.5rem 0 4rem;
         }
@@ -329,6 +329,9 @@
         .guide .g-hero h1 span { color: var(--g-aqua); }
         .guide .g-hero p { font-size: 1.2rem; color: #DCE8F0; margin: .6rem 0 1.4rem; max-width: 36rem; }
         .guide .g-btn { display: inline-flex; align-items: center; gap: .55rem; background: var(--g-aqua); color: var(--g-navy); font-family: var(--g-head); font-weight: 600; font-size: 1.05rem; padding: .7rem 1.3rem; border-radius: 999px; text-decoration: none; transition: transform .15s ease, background-color .15s ease; }
+        .guide .g-hero .g-coach { font-size: 1.05rem; margin: 1rem 0 0; }
+        .guide .g-coach a { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+        .guide .g-coach a:hover { color: #5FD0C4; }
         .guide .g-btn:hover { background: #5FD0C4; transform: translateY(-2px); }
         .guide .g-btn:focus-visible { outline: 3px solid var(--g-sun); outline-offset: 3px; }
         .guide .g-steps { position: absolute; right: 2.2rem; bottom: 2.2rem; display: flex; align-items: flex-end; gap: 6px; }
@@ -433,6 +436,7 @@
           <h1>Sorry!<span> ·</span> Behind the Game</h1>
           <p>You've played it a hundred times. Here's what kids are practicing, and how you can turn the next game into a lesson they won't notice.</p>
           <a class="g-btn" href="assets/guides/sorry-game-guide.pdf" download><i class="fa-solid fa-print" aria-hidden="true"></i> Download the printable PDF</a>
+          <p class="g-coach"><a href="sorry-play-coach.html">Playing right now? Open the Play Coach</a></p>
           <div class="g-steps" aria-hidden="true"><i></i><i></i><i></i></div>
         </section>
 
@@ -513,7 +517,7 @@
 
           <section class="g-panel g-reflect">
             <span class="g-tag">From our Level Up tables</span>
-            <h2>When a "Sorry!" gets mean</h2>
+            <h2>When a “Sorry!” gets mean</h2>
             <p class="g-mean"><b>What it looks like:</b> picking on the same player, bumping someone way behind, or gloating.</p>
             <ol class="g-steps-list">
               <li><strong>Pause the game.</strong> Calm voice, no blame: "Let's stop for a second."</li>

@@ -34,6 +34,10 @@
                 <h2>Photo Releases <a href="/api/admin/entries?type=photo_releases&format=csv" download>Download CSV</a></h2>
                 <div id="photo-releases-table"></div>
 
+                <h2>Page Visits <a href="/api/admin/entries?type=page_visits&format=csv" download>Download CSV</a></h2>
+                <p>One visit per device per day. Return visits are devices that also opened the page on an earlier day.</p>
+                <div id="page-visits-table"></div>
+
                 <h2>Baskets</h2>
                 <div id="baskets-table"></div>
 
@@ -130,6 +134,7 @@
                 ["registrations", "registrations-table"],
                 ["donations", "donations-table"],
                 ["photo_releases", "photo-releases-table"],
+                ["page_visits", "page-visits-table"],
             ]) {
                 const response = await fetch(`/api/admin/entries?type=${type}`);
                 if (response.ok) {

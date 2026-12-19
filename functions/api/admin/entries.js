@@ -1,6 +1,6 @@
 // functions/api/admin/entries.js
 import { isAuthorized } from "../../../lib/auth.js";
-import { listRaffleEntries, listRegistrations, listDonations, listPhotoReleases } from "../../../lib/db.js";
+import { listRaffleEntries, listRegistrations, listDonations, listPhotoReleases, listPageVisits } from "../../../lib/db.js";
 
 function sanitizeCsvValue(v) {
   const str = String(v ?? "");
@@ -36,9 +36,11 @@ export async function onRequestGet({ request, env }) {
     rows = await listDonations(env.DB);
   } else if (type === "photo_releases") {
     rows = await listPhotoReleases(env.DB);
+  } else if (type === "page_visits") {
+    rows = await listPageVisits(env.DB);
   } else {
     return Response.json(
-      { error: "type must be raffle, registrations, donations, or photo_releases" },
+      { error: "type must be raffle, registrations, donations, photo_releases, or page_visits" },
       { status: 400 }
     );
   }

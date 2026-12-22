@@ -418,6 +418,21 @@
         .gg-card .gg-go { margin-top: auto; font-family: var(--g-head); font-weight: 600; color: var(--g-aqua); }
         .gg-soon { border: 2px dashed var(--g-rule); border-radius: 16px; padding: 1.5rem; display: flex; flex-direction: column; justify-content: center; gap: .4rem; color: var(--g-muted); }
         .gg-soon h2 { font-size: 1.4rem; font-weight: 600; }
+        .sb { margin-top: 4rem; padding-top: 2.5rem; border-top: 3px solid var(--g-aqua); }
+        .sb .gg-no-light { font-family: var(--g-head); font-weight: 600; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--g-navy); opacity: .75; }
+        .sb h2 { font-size: 2.2rem; color: var(--g-navy); margin: .2rem 0 .6rem; }
+        .sb-lede { max-width: 46rem; }
+        .sb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2rem; margin-top: 1.8rem; }
+        .sb-item { margin: 0; display: flex; flex-direction: column; gap: 1rem; }
+        .sb-cards { display: flex; gap: .8rem; justify-content: center; align-items: flex-start; }
+        .sb-cards img { width: 46%; height: auto; border-radius: 10px; box-shadow: 4px 4px 0 var(--g-aqua); }
+        .sb-cards img.sb-poster { width: 72%; border-radius: 6px; }
+        .sb-item h3 { color: var(--g-navy); font-size: 1.3rem; margin-bottom: .3rem; }
+        .sb-btn { display: inline-block; margin-top: .6rem; background: var(--g-navy); color: #fff; font-family: var(--g-head); font-weight: 600; padding: .6rem 1.1rem; border-radius: 999px; text-decoration: none; box-shadow: 3px 3px 0 var(--g-aqua); transition: transform .15s ease; }
+        .sb-btn:hover, .sb-btn:focus-visible { transform: translateY(-2px); }
+        .sb-btn:focus-visible { outline: 3px solid var(--g-sun); outline-offset: 3px; }
+        .sb-fine { margin-top: 2rem; font-size: .8rem; opacity: .7; }
+        @media (prefers-reduced-motion: reduce) { .sb-btn { transition: none; } .sb-btn:hover { transform: none; } }
         @media (prefers-reduced-motion: reduce) { .gg-card { transition: none; } .gg-card:hover { transform: none; } }
     </style>
 </head>
@@ -531,6 +546,34 @@
             <span class="gg-go">Read the guide &rarr;</span>
           </a>
         </div>
+
+        <section class="sb" aria-labelledby="sb-title">
+          <p class="gg-no-light">Level Up Original Game</p>
+          <h2 id="sb-title">Speed Battle</h2>
+          <p class="sb-lede">A quick Pokémon card game we play at our tables. Each player picks one card, flips the coin, and compares one number. First to 3 points wins. The picture card teaches it to kids who aren't reading yet.</p>
+          <div class="sb-grid">
+            <figure class="sb-item">
+              <div class="sb-cards">
+                <img src="images/speed-battle-card-front.webp" width="400" height="560" loading="lazy" alt="Front of the Speed Battle card: four picture steps. Pick a card, flip the coin, find the picture by you, big or small number wins. Three stars wins.">
+                <img src="images/speed-battle-card-back.webp" width="400" height="560" loading="lazy" alt="Back of the Speed Battle card: a sample Pokémon card showing where to find hit points, weight, height, Pokédex number, card number and retreat cost.">
+              </div>
+              <figcaption>
+                <h3>Picture card (two-sided)</h3>
+                <p>Pokémon card size, nine to a page. Print in color at 100%, two-sided (flip on long edge), then cut on the marks.</p>
+                <a class="sb-btn" href="assets/guides/speed-battle-card.pdf" download>Download the card (PDF) &darr;</a>
+              </figcaption>
+            </figure>
+            <figure class="sb-item">
+              <div class="sb-cards"><img class="sb-poster" src="images/speed-battle-rules.webp" width="640" height="853" loading="lazy" alt="Speed Battle full rules page: choose your Pokémon, youngest goes first, flip the coin, match the icon to a stat, compare stats, first to 3 points wins."></div>
+              <figcaption>
+                <h3>Full rules page</h3>
+                <p>All six steps with every coin icon explained. One letter-size page for the table or the wall.</p>
+                <a class="sb-btn" href="assets/guides/speed-battle-rules.pdf" download>Download the rules (PDF) &darr;</a>
+              </figcaption>
+            </figure>
+          </div>
+          <p class="sb-fine">Fan-made teaching materials, free and not for sale. Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK inc., who don't endorse them.</p>
+        </section>
       </div>
     </main>
 

@@ -23,8 +23,12 @@ Vitest + `@cloudflare/vitest-pool-workers` for testing.
 - Everything ships under `levelupgloucester.org` — no third-party checkout domain.
 - Stripe secret key and webhook signing secret live **only** as Cloudflare Pages
   environment secrets, never in source control, never sent to the browser.
-- No page may claim donations or raffle purchases are tax-deductible — Level Up
-  Inc.'s 501(c)(3) determination is still pending (EIN 35-2976380 only).
+- **UPDATE 2026-10-22 — this constraint is now lifted.** Level Up Inc. is a
+  confirmed 501(c)(3) (IRS Letter 4168C, EIN 35-2976380, determination issued
+  September 2026). Donations can now be represented as tax-deductible;
+  `donate.html` has been updated to say so. (This plan's embedded code snapshots
+  below still show the old pre-determination copy — that's a historical build
+  record, not the live site; the live file is current.)
 - The holiday raffle must work as a legal charity sweepstakes: no purchase
   necessary to enter or win, with a working free alternate method of entry.
 - Registration form fields and waiver/consent language must match

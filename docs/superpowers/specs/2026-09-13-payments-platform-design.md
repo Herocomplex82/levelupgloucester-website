@@ -37,18 +37,20 @@ instead of using a vendor-provided template.
 - **Massachusetts raffle law (M.G.L. c. 271 §7A)** requires a raffle permit from the
   town/city clerk, and eligibility requires the organization to have been active as a
   nonprofit for **at least two years**. Level Up Inc. was incorporated 2026-07-24 —
-  nowhere close. Gloucester's own permit process additionally requires a copy of the
-  org's 501(c)(3) determination, which Level Up also does not yet have (Form 1023-EZ
-  unfiled). **Conclusion: the holiday basket "raffle" must be legally structured as a
-  charity sweepstakes, not a raffle** — chance to win with no purchase required, a
-  free alternate method of entry, and no permit needed.
+  still nowhere close as of this update (2026-10-22), regardless of the 501(c)(3)
+  determination now being confirmed (IRS Letter 4168C) — the two-year duration
+  requirement is the binding constraint, not the 501(c)(3) status that used to also
+  be missing. **Conclusion unchanged: the holiday basket "raffle" must be legally
+  structured as a charity sweepstakes, not a raffle** — chance to win with no
+  purchase required, a free alternate method of entry, and no permit needed.
 - Pokéfest (Nov 15, 2026) has its own in-person $1-ticket raffle in its event plan
   with the identical legal exposure. **Explicitly out of scope for this project** —
   handled separately and manually (in-person, no-purchase-necessary, cash box), per
   Steve's direction 2026-09-13.
-- Level Up Inc. is **not yet a determined 501(c)(3)** (EIN 35-2976380 only, Form
-  1023-EZ unfiled). No page built under this system may claim donations are
-  tax-deductible.
+- **UPDATE 2026-10-22:** Level Up Inc. is now a confirmed 501(c)(3) (IRS Letter
+  4168C, EIN 35-2976380, determination issued September 2026). Pages built under
+  this system may now say donations are tax-deductible — `donate.html` has been
+  updated accordingly.
 
 ## Goals
 
@@ -185,8 +187,10 @@ scale.
   registration."* Unchecked donations are `designation = 'general'`; checked ones are
   `designation = 'sponsor_a_child'`.
 - One-time payment only (no recurring/subscription billing in v1).
-- Explicit note that Level Up Inc. is a Massachusetts nonprofit corporation and that
-  501(c)(3) status is pending — donations are **not** represented as tax-deductible.
+- Explicit note that Level Up Inc. is a Massachusetts nonprofit corporation recognized
+  by the IRS as tax-exempt under §501(c)(3) — donations are represented as
+  tax-deductible to the extent allowed by law (updated 2026-10-22, determination
+  confirmed via IRS Letter 4168C).
 
 ### 4. Admin view (`admin.html`)
 

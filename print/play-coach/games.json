@@ -1,0 +1,146 @@
+[
+ {
+  "slug": "sorry",
+  "name": "Sorry!",
+  "ages": "4–13",
+  "legal": "Sorry! is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.",
+  "moments": [
+   "They got bumped",
+   "Tears or a meltdown",
+   "They bent the rules",
+   "They lost"
+  ]
+ },
+ {
+  "slug": "clue",
+  "name": "Clue",
+  "ages": "8–13",
+  "legal": "Clue is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.",
+  "moments": [
+   "They want to accuse too soon",
+   "Their notes are a mess",
+   "Someone yelled \"You cheated!\"",
+   "They lost"
+  ]
+ },
+ {
+  "slug": "dnd",
+  "name": "D&D",
+  "ages": "6–13+",
+  "legal": "Dungeons & Dragons and D&D are trademarks of Wizards of the Coast. Level Up Gloucester is not affiliated with or endorsed by Wizards of the Coast.",
+  "moments": [
+   "They rolled low",
+   "Someone is being left out",
+   "It got too scary",
+   "The party is arguing"
+  ]
+ },
+ {
+  "slug": "uno",
+  "name": "UNO",
+  "ages": "4–13",
+  "legal": "UNO is a trademark of Mattel. Level Up Gloucester is not affiliated with or endorsed by Mattel.",
+  "moments": [
+   "They got hit with a Draw Four",
+   "Someone keeps getting picked on",
+   "Tears or a meltdown",
+   "They lost"
+  ]
+ },
+ {
+  "slug": "taco-cat",
+  "name": "Taco Cat",
+  "ages": "6–13",
+  "legal": "Taco Cat Goat Cheese Pizza is a trademark of its owner. Level Up Gloucester is not affiliated with or endorsed by its publisher.",
+  "moments": [
+   "They slapped too soon",
+   "The slapping got rough",
+   "They can't keep up",
+   "Tears or a meltdown"
+  ]
+ },
+ {
+  "slug": "battleship",
+  "name": "Battleship",
+  "ages": "7–13",
+  "legal": "Battleship is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.",
+  "moments": [
+   "Miss after miss",
+   "Their ship got sunk",
+   "That \"miss\" was really a hit",
+   "They lost"
+  ]
+ },
+ {
+  "slug": "forbidden-island",
+  "name": "Forbidden Island",
+  "ages": "7–13",
+  "legal": "Forbidden Island is a trademark of Gamewright. Level Up Gloucester is not affiliated with or endorsed by Gamewright.",
+  "moments": [
+   "One player is running everything",
+   "The team can't agree",
+   "Someone stopped talking",
+   "The island sank"
+  ]
+ },
+ {
+  "slug": "guess-who",
+  "name": "Guess Who?",
+  "ages": "5–13",
+  "legal": "Guess Who? is a trademark of Hasbro. Level Up Gloucester is not affiliated with or endorsed by Hasbro.",
+  "moments": [
+   "They keep guessing names",
+   "They flipped the wrong faces",
+   "A question got unkind",
+   "They lost"
+  ]
+ },
+ {
+  "slug": "the-mind",
+  "name": "The Mind",
+  "ages": "8–13",
+  "legal": "The Mind is a trademark of its owner. Level Up Gloucester is not affiliated with or endorsed by its publisher.",
+  "moments": [
+   "The team lost a life",
+   "Someone is getting blamed",
+   "They're talking or signaling",
+   "Nobody will play a card"
+  ]
+ },
+ {
+  "slug": "puzzles",
+  "name": "Puzzles",
+  "ages": "3–13",
+  "legal": "Level Up Gloucester is a 501(c)(3) nonprofit. This guide works with any jigsaw puzzle.",
+  "moments": [
+   "They're stuck",
+   "They want to quit",
+   "Someone took over",
+   "A piece is missing"
+  ]
+ },
+ {
+  "slug": "pokemon",
+  "name": "Pokémon TCG",
+  "ages": "6–13",
+  "legal": "Pokémon is a trademark of Nintendo, Creatures Inc. and GAME FREAK inc. Level Up Gloucester is not affiliated with or endorsed by them.",
+  "moments": [
+   "Their favorite got Knocked Out",
+   "A trade feels unfair",
+   "A card is hard to read",
+   "They lost"
+  ]
+ },
+ {
+  "slug": "magic",
+  "name": "Magic",
+  "ages": "9–13+",
+  "legal": "Magic: The Gathering is a trademark of Wizards of the Coast. Level Up Gloucester is not affiliated with or endorsed by Wizards of the Coast.",
+  "moments": [
+   "A card is confusing",
+   "Their best creature got destroyed",
+   "It isn't a fair fight",
+   "They lost"
+  ]
+ }
+]

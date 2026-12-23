@@ -8,6 +8,7 @@ export default defineWorkersProject(async () => {
 
   return {
     test: {
+      exclude: ["**/node_modules/**", "**/dist/**", "scripts/sweepstakes/**"],
       setupFiles: ["./test/apply-migrations.js"],
       poolOptions: {
         workers: {

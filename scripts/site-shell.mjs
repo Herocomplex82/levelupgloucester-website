@@ -10,9 +10,9 @@ import { pathToFileURL } from "node:url";
 
 export const SITE_URL = "https://www.levelupgloucester.org";
 
-// Set to the public mailing address, for example "PO Box 1, Gloucester, MA 01930".
-// While this is null the pages show a marker, and a production build refuses to run.
-export const MAILING_ADDRESS = null;
+// The public mailing address, shown in the footer and on About, Contact, Donate and Privacy.
+// If it is null the pages show a marker, and a production build refuses to run.
+export const MAILING_ADDRESS = "53 Wheeler St, Gloucester, MA 01930";
 export const ADDRESS_MARKER = "Mailing address to be confirmed";
 
 const EMAIL = "levelupgloucester@gmail.com";

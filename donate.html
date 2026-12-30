@@ -4,32 +4,53 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Donate | Level Up Gloucester</title>
+    <meta name="description" content="Sponsor a child's game workshop or support free community programs. Level Up Inc. is a 501(c)(3) nonprofit, EIN 35-2976380.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site.css">
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/pages.css">
+    <link rel="canonical" href="https://www.levelupgloucester.org/donate">
+    <link rel="stylesheet" href="/assets/shell.css">
 </head>
 <body>
     <header>
         <div class="container header-inner">
-            <a href="index.html" class="logo"><img src="images/logo.png" alt="Level Up Gloucester" style="height:100px;width:auto;display:block;"></a>
-            <nav>
-                <a href="index.html#about">About</a>
-                <a href="register.html">Workshop Days</a>
-                <a href="donate.html">Donate</a>
-                <a href="index.html#contact">Contact</a>
+            <a href="/index.html" class="logo"><img src="/images/logo.png" alt="Level Up Gloucester home" width="215" height="100" style="height:100px;width:auto;display:block;"></a>
+            <nav aria-label="Main">
+                <a href="/about.html">About</a>
+                <a href="/programs.html">Programs</a>
+                <a href="/register.html">Workshop Days</a>
+                <a href="/get-involved.html">Get Involved</a>
+                <a href="/contact.html">Contact</a>
+                <a href="/donate.html" aria-current="page">Donate</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <section class="hero">
+        <section class="page-intro">
             <div class="container">
                 <h1>Support Level Up Gloucester</h1>
-                <p class="lead">Level Up Inc. is a Massachusetts nonprofit corporation, recognized by the IRS as tax-exempt under Section 501(c)(3). Donations are tax-deductible to the extent allowed by law.</p>
+                <p class="lead">Your gift helps kids learn teamwork, communication and leadership around a game table.</p>
             </div>
         </section>
 
         <section>
-            <div class="container">
+            <div class="container split even top">
+                <div>
+                    <h2>What Your Gift Does</h2>
+                    <div class="gift"><strong>$30</strong><p>sponsors a half-day workshop for a child</p></div>
+                    <div class="gift"><strong>$60</strong><p>sponsors a full-day workshop for a child</p></div>
+                    <p style="margin-top:2rem;">General donations buy games, train facilitators and keep our community programs free.</p>
+                    <p>If you'd like your gift to pay for another child's registration, check the box on the form. Families who need help with cost can ask us privately.</p>
+                    <h3>Your donation and taxes</h3>
+                    <p>Level Up Inc. is a Massachusetts nonprofit corporation, recognized by the IRS as tax-exempt under Section 501(c)(3). <strong>EIN 35-2976380.</strong> Donations are tax-deductible to the extent allowed by law.</p>
+                    <h3>Questions, or another way to give</h3>
+                    <p>To ask about a receipt, a sponsorship, or donating games, email <a href="mailto:levelupgloucester@gmail.com">levelupgloucester@gmail.com</a> or call <a href="tel:978-309-9001">978-309-9001</a>. Our mailing address is <!--address--><mark class="todo">[Mailing address to be confirmed]</mark><!--/address-->.</p>
+                </div>
+                <div class="form-panel">
+                    <h2>Give Today</h2>
                 <div id="form-error" class="form-error" hidden></div>
                 <form id="donate-form">
                     <div class="form-field">
@@ -58,13 +79,40 @@
                     </div>
                     <button type="submit" class="btn">Continue to Payment &rarr;</button>
                 </form>
+                    <p class="fine" style="margin:1.5rem 0 0;">You'll pay on Stripe's secure checkout page. See our <a href="/privacy.html">Privacy Policy</a>.</p>
+                </div>
             </div>
         </section>
     </main>
 
     <footer id="contact">
         <div class="container">
-            <p>&copy; Level Up Inc. | levelupgloucester@gmail.com</p>
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Level Up Gloucester</h4>
+                    <p>Level Up Inc. is a 501(c)(3) nonprofit youth development organization. EIN 35-2976380.</p>
+                    <p>Building leaders and community, one game at a time.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Us</h4>
+                    <a href="mailto:levelupgloucester@gmail.com">levelupgloucester@gmail.com</a>
+                    <a href="tel:978-309-9001">978-309-9001</a>
+                    <p><mark class="todo">[Mailing address to be confirmed]</mark></p>
+                </div>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="/board-of-directors.html">Board of Directors</a>
+                    <a href="/game-guides.html">Free Game Guides</a>
+                    <a href="/privacy.html">Privacy Policy</a>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/LevelupGloucester" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2h-3c-3.3 0-4.5 2.2-4.5 4.300v2.2H7V12h2.500v10H14V12h2.700l.5-3.500H14z"/></svg></a>
+                        <a href="https://www.instagram.com/levelupgloucester/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; Level Up Inc. All rights reserved.</p>
+            </div>
         </div>
     </footer>
 

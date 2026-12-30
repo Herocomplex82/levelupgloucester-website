@@ -3,826 +3,139 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Level Up Gloucester | Youth Tabletop Gaming Program</title>
-    <meta name="description" content="Level Up Gloucester is a youth program in Gloucester, MA, using tabletop gaming to teach life skills like collaboration and sportsmanship.">
-
-    <!-- Google Fonts: Lato -->
+    <title>Level Up Gloucester | Tabletop Gaming for Youth Development</title>
+    <meta name="description" content="Level Up Gloucester is a nonprofit that uses board games and role playing games to teach kids ages 6 to 15 teamwork, communication and leadership.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        /* CSS Custom Properties */
-        :root {
-            --color-white: #ffffff;
-            --color-blue: #226e93;
-            --color-gray: #8c8c8c;
-            --color-dark: #212121;
-
-            --color-bg-light: #fafafa;
-
-            --font-family: 'Lato', sans-serif;
-            --header-height: 120px;
-            --spacing-section: 6rem;
-            --container-width: 1200px;
-        }
-
-        /* Reset & Base Styles */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: var(--header-height);
-        }
-
-        body {
-            font-family: var(--font-family);
-            color: var(--color-dark);
-            background-color: var(--color-white);
-            line-height: 1.6;
-            padding-top: var(--header-height);
-            -webkit-font-smoothing: antialiased;
-        }
-
-        img {
-            max-width: 100%;
-            height: auto;
-            display: block;
-            object-fit: cover;
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: color 0.3s ease;
-        }
-
-        /* Typography */
-        h1, h2, h3, h4 {
-            line-height: 1.2;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: var(--color-dark);
-        }
-
-        h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 900;
-            letter-spacing: -0.02em;
-        }
-
-        h2 {
-            font-size: clamp(2rem, 4vw, 3rem);
-            position: relative;
-            padding-bottom: 1rem;
-            margin-bottom: 3rem;
-        }
-
-        h2::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 60px;
-            height: 4px;
-            background-color: var(--color-blue);
-        }
-
-        h3 {
-            font-size: 1.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        p {
-            font-size: 1.125rem;
-            margin-bottom: 1.5rem;
-            color: var(--color-dark);
-            opacity: 0.9;
-        }
-
-        /* Layout & Containers */
-        .container {
-            width: 100%;
-            max-width: var(--container-width);
-            margin: 0 auto;
-            padding: 0 2rem;
-        }
-
-        section {
-            padding: var(--spacing-section) 0;
-            position: relative;
-        }
-
-        .bg-light {
-            background-color: var(--color-bg-light);
-            border-top: 1px solid rgba(140, 140, 140, 0.1);
-            border-bottom: 1px solid rgba(140, 140, 140, 0.1);
-        }
-
-        /* Header & Navigation */
-        header {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: var(--header-height);
-            background-color: rgba(255, 255, 255, 0.98);
-            border-bottom: 1px solid rgba(140, 140, 140, 0.2);
-            z-index: 300;
-            display: flex;
-            align-items: center;
-        }
-
-        .header-inner {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            height: 100%;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 900;
-            color: var(--color-blue);
-            letter-spacing: -0.02em;
-            text-transform: uppercase;
-        }
-
-        nav {
-            display: flex;
-            gap: 2.5rem;
-        }
-
-        nav a {
-            font-weight: 700;
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            position: relative;
-        }
-
-        nav a::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: -4px;
-            width: 100%;
-            height: 2px;
-            background-color: var(--color-blue);
-            transform: scaleX(0);
-            transform-origin: right;
-            transition: transform 0.3s ease;
-        }
-
-        nav a:hover::after {
-            transform: scaleX(1);
-            transform-origin: left;
-        }
-
-        /* Buttons & CTAs */
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem 2.5rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            background-color: var(--color-blue);
-            color: var(--color-white);
-            border: 2px solid var(--color-blue);
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background-color: transparent;
-            color: var(--color-blue);
-        }
-
-        .btn-placeholder {
-            border: 2px dashed var(--color-blue);
-            background-color: transparent;
-            color: var(--color-blue);
-        }
-
-        .btn-placeholder:hover {
-            background-color: rgba(34, 110, 147, 0.05);
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: calc(100vh - var(--header-height));
-            display: flex;
-            align-items: center;
-            padding-top: 4rem;
-            padding-bottom: 4rem;
-        }
-
-        .hero-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero-image-wrapper {
-            position: relative;
-            width: 100%;
-            height: 600px;
-            background-color: var(--color-bg-light);
-        }
-
-        .hero-image-wrapper::before {
-            content: '';
-            position: absolute;
-            top: -20px;
-            left: -20px;
-            width: 100%;
-            height: 100%;
-            border: 2px solid var(--color-gray);
-            z-index: 1;
-            opacity: 0.3;
-        }
-
-        .hero-image-wrapper img {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            z-index: 2;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 5fr 7fr;
-            gap: 6rem;
-            align-items: center;
-        }
-
-        .lead {
-            font-size: 1.35rem;
-            font-weight: 300;
-            color: var(--color-blue);
-            margin-bottom: 2rem;
-        }
-
-        /* Founder Section */
-        .founder-text {
-            max-width: 760px;
-            margin-bottom: 3rem;
-        }
-
-        .founder-photos {
-            display: grid;
-            grid-template-columns: 3fr 2fr;
-            gap: 2rem;
-        }
-
-        .founder-photos img {
-            width: 100%;
-            height: 460px;
-            object-fit: cover;
-            border: 2px solid rgba(140, 140, 140, 0.2);
-        }
-
-        /* Values Grid */
-        .values-container {
-            margin-top: 4rem;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            border-top: 1px solid rgba(140, 140, 140, 0.2);
-            padding-top: 3rem;
-        }
-
-        .value-item {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-
-        .value-icon {
-            width: 40px;
-            height: 4px;
-            background-color: var(--color-gray);
-            transition: background-color 0.3s ease;
-        }
-
-        .value-item:hover .value-icon {
-            background-color: var(--color-blue);
-        }
-
-        .value-title {
-            font-weight: 900;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-size: 1rem;
-        }
-
-        /* Programs Section */
-        .programs-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 2rem;
-        }
-
-        .program-card {
-            background-color: var(--color-white);
-            padding: 3rem;
-            border: 1px solid rgba(140, 140, 140, 0.2);
-            position: relative;
-            transition: transform 0.4s ease, box-shadow 0.4s ease;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .program-card::before {
-            content: '';
-            position: absolute;
-            top: -1px;
-            left: -1px;
-            width: calc(100% + 2px);
-            height: 4px;
-            background-color: var(--color-blue);
-            transform: scaleX(0);
-            transform-origin: left;
-            transition: transform 0.4s ease;
-        }
-
-        .program-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(33, 33, 33, 0.05);
-        }
-
-        .program-card:hover::before {
-            transform: scaleX(1);
-        }
-
-        .program-card h3 {
-            color: var(--color-blue);
-            margin-bottom: 1.5rem;
-        }
-
-        .program-card p {
-            margin-bottom: 0;
-            font-size: 1rem;
-            flex-grow: 1;
-        }
-
-        .program-card .btn {
-            align-self: flex-start;
-            margin-top: 1.5rem;
-            padding: 0.85rem 2rem;
-        }
-
-        .link-secondary {
-            display: inline-block;
-            margin-top: 1rem;
-            font-weight: 700;
-            font-size: 0.9rem;
-            color: var(--color-blue);
-            border-bottom: 1px solid transparent;
-        }
-
-        .program-card .link-secondary {
-            align-self: flex-start;
-        }
-
-        .link-secondary:hover {
-            border-bottom-color: var(--color-blue);
-        }
-
-        .link-secondary.link-lg {
-            font-size: 1.2rem;
-            font-weight: 900;
-            margin-top: 1.5rem;
-        }
-
-        /* Visual Break Section */
-        .visual-break {
-            height: 50vh;
-            min-height: 400px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .visual-break::after {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(34, 110, 147, 0.8) 0%, rgba(33, 33, 33, 0.6) 100%);
-            z-index: 1;
-        }
-
-        .visual-break-content {
-            position: relative;
-            z-index: 2;
-            text-align: center;
-            color: var(--color-white);
-            max-width: 800px;
-        }
-
-        .visual-break-content h2 {
-            color: var(--color-white);
-            border-bottom: none;
-            margin-bottom: 0;
-        }
-
-        .visual-break-content h2::after {
-            display: none;
-        }
-
-        /* Footer */
-        footer {
-            background-color: var(--color-dark);
-            color: var(--color-white);
-            padding: 5rem 0 3rem;
-        }
-
-        .footer-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 4rem;
-            margin-bottom: 4rem;
-        }
-
-        .footer-col h4 {
-            color: var(--color-white);
-            font-size: 1.25rem;
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-bottom: 0.5rem;
-        }
-
-        .footer-col h4::after {
-            content: '';
-            position: absolute;
-            left: 0;
-            bottom: 0;
-            width: 30px;
-            height: 2px;
-            background-color: var(--color-gray);
-        }
-
-        .footer-col p, .footer-col a {
-            color: var(--color-gray);
-            font-size: 1rem;
-            margin-bottom: 0.75rem;
-            display: block;
-        }
-
-        .footer-col a:hover {
-            color: var(--color-white);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1.5rem;
-            margin-top: 1rem;
-        }
-
-        .social-links a {
-            font-size: 1.5rem;
-            color: var(--color-gray);
-        }
-
-        .social-links a:hover {
-            color: var(--color-blue);
-        }
-
-        .footer-bottom {
-            border-top: 1px solid rgba(140, 140, 140, 0.2);
-            padding-top: 2rem;
-            text-align: center;
-            color: var(--color-gray);
-            font-size: 0.875rem;
-        }
-
-        .footer-bottom p {
-            color: inherit;
-        }
-
-        /* Responsive Design */
-        @media (max-width: 992px) {
-            .hero-grid, .about-grid {
-                grid-template-columns: 1fr;
-                gap: 3rem;
-            }
-
-            .founder-photos {
-                grid-template-columns: 1fr;
-            }
-
-            .founder-photos img {
-                height: 320px;
-            }
-
-            .hero-image-wrapper {
-                height: 400px;
-                order: -1;
-            }
-
-            .footer-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (max-width: 768px) {
-            :root {
-                --spacing-section: 4rem;
-            }
-
-            nav {
-                display: none;
-            }
-
-            .programs-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .footer-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            h1 {
-                font-size: 2.5rem;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/site.css">
+    <link rel="stylesheet" href="/assets/pages.css">
+    <link rel="canonical" href="https://www.levelupgloucester.org/">
+    <link rel="stylesheet" href="/assets/shell.css">
 </head>
 <body>
-
-    <!-- Header Navigation -->
     <header>
         <div class="container header-inner">
-            <a href="#" class="logo"><img src="images/logo.png" alt="Level Up Gloucester" style="height:100px;width:auto;display:block;"></a>
-            <nav>
-                <a href="#about">About</a>
-                <a href="#programs">Programs</a>
-                <a href="#get-involved">Get Involved</a>
-                <a href="register.html">Workshop Days</a>
-                <a href="donate.html">Donate</a>
-                <a href="#contact">Contact</a>
+            <a href="/index.html" class="logo"><img src="/images/logo.png" alt="Level Up Gloucester home" width="215" height="100" style="height:100px;width:auto;display:block;"></a>
+            <nav aria-label="Main">
+                <a href="/about.html">About</a>
+                <a href="/programs.html">Programs</a>
+                <a href="/register.html">Workshop Days</a>
+                <a href="/get-involved.html">Get Involved</a>
+                <a href="/contact.html">Contact</a>
+                <a href="/donate.html">Donate</a>
             </nav>
         </div>
     </header>
 
     <main>
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container hero-grid">
-                <div class="hero-content">
+        <section>
+            <div class="container split even">
+                <div>
                     <h1>Building leaders and community, one game at a time.</h1>
                     <p>Level Up Gloucester uses tabletop gaming, including board games and role playing games (such as Dungeons &amp; Dragons), to teach essential life skills to kids ages 6&ndash;15 through facilitated play.</p>
-                    <a href="register.html" class="btn">February vacation workshops: register &rarr;</a>
-                    <br>
-                    <a href="sample-schedules.html#pilot-day" class="link-secondary">See a sample schedule &rarr;</a>
+                    <div class="actions">
+                        <a href="/register.html" class="btn">February vacation workshops: register &rarr;</a>
+                        <a href="/sample-schedules.html#pilot-day" class="link-secondary">See a sample schedule &rarr;</a>
+                    </div>
                 </div>
-                <div class="hero-image-wrapper">
-                    <img src="images/hero.png" alt="Children laughing and playing a board game together in a bright room">
-                </div>
+                <img src="/images/hero.webp" width="1024" height="1024" fetchpriority="high" alt="Children laughing and playing a board game together in a bright room">
             </div>
         </section>
 
-        <!-- About Section -->
         <section id="about" class="bg-light">
-            <div class="container">
-                <div class="about-grid">
-                    <div class="about-image">
-                        <img src="images/about.png" alt="Diverse children playing a tabletop role-playing game">
-                    </div>
-                    <div class="about-text">
-                        <h2>Mission Driven Play</h2>
-                        <p class="lead">Level Up Gloucester is a mission-driven community program that positions gaming not just as entertainment, but as a primary vehicle for teaching essential social and cognitive skills to the next generation.</p>
-                        <p>We believe in the power of facilitated play. Through structured tabletop gaming and community events, we provide an accessible, educational environment where children develop soft skills, leadership, communication, and conflict resolution in real-time.</p>
-                        <p>Level Up Inc. is a Massachusetts 501(c)(3) nonprofit. Today we run a monthly Board Game Bonanza with the <strong>Sawyer Free Library</strong> and, starting December 2026, the <strong>Level Up Game Club</strong> with the <strong>Cape Ann YMCA</strong>'s after-school program at five elementary school sites.</p>
-                        <p>This summer's two trial days at Lanesville Community Center confirmed what we hoped: real kids, real growth. One parent told us their son &ldquo;definitely gained more confidence in D&amp;D, and also brought back his interest in Pok&eacute;mon cards.&rdquo; Another said hers &ldquo;met new friends and connected with friends from other schools.&rdquo;</p>
-
-                        <div class="values-container">
-                            <div class="value-item">
-                                <div class="value-icon"></div>
-                                <span class="value-title">Collaboration</span>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"></div>
-                                <span class="value-title">Sportsmanship</span>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"></div>
-                                <span class="value-title">Creative Thinking</span>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"></div>
-                                <span class="value-title">Community</span>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"></div>
-                                <span class="value-title">Friendship</span>
-                            </div>
-                            <div class="value-item">
-                                <div class="value-icon"></div>
-                                <span class="value-title">Inclusion</span>
-                            </div>
-                        </div>
-                    </div>
+            <div class="container split">
+                <img src="/images/about.webp" width="1024" height="1024" loading="lazy" alt="Children playing a tabletop role playing game">
+                <div>
+                    <h2>Mission Driven Play</h2>
+                    <p class="lead">Level Up Inc. is a Massachusetts 501(c)(3) nonprofit. We treat games as a way to teach social and thinking skills, not only as entertainment.</p>
+                    <p>Our facilitators sit at the table with kids and coach leadership, communication and conflict resolution while the game is happening. We run a monthly Board Game Bonanza with the <strong>Sawyer Free Library</strong>, and in December 2026 we brought the <strong>Level Up Game Club</strong> to the <strong>Cape Ann YMCA</strong>'s after-school program at five elementary school sites.</p>
+                    <a href="/about.html" class="link-secondary">More about our mission, approach and founder &rarr;</a>
                 </div>
             </div>
         </section>
 
-        <!-- Neurodivergent Support Section -->
-        <section id="inclusion">
-            <div class="container">
-                <h2>Built for Every Kind of Player</h2>
-                <div class="founder-text">
-                    <p class="lead">Some of the best facilitators, DMs, and players we know are neurodivergent &mdash; our programming is designed with that in mind, not as an afterthought.</p>
-                    <p>Our approach is grounded by board member <strong>Shruti Tekwani, LMHC</strong>, a licensed mental health counselor who helps shape how we run sessions for kids who think, focus, and process differently. Facilitators are trained specifically in neurodivergent-inclusive facilitation &mdash; recognizing sensory needs, adjusting pacing, and knowing when a child needs space rather than redirection.</p>
-                    <p>Every session comes equipped with fidgets, noise-reducing headphones, and a quiet space kids can step into if they need a break &mdash; no explanation required. We're also exploring dedicated sessions built around specific needs, including ADHD and Autism Spectrum Disorder. If that's something your family is looking for, email us and let us know &mdash; we're building this out based on real requests from families like yours.</p>
-                </div>
-                <a href="mailto:Levelupgloucester@gmail.com" class="btn">Ask About Accommodations</a>
-            </div>
-        </section>
-
-        <!-- Founder Section -->
-        <section id="founder">
-            <div class="container">
-                <h2>Meet Our Founder</h2>
-                <div class="founder-text">
-                    <p class="lead">Higher education leadership educator, dad of two, and Dungeon Master of 25 years.</p>
-                    <p>Steve Rossi holds a Master's degree in Higher Education and has spent 20 years as a leadership and social justice educator at the college level &mdash; today as an adjunct professor teaching leadership at several Massachusetts colleges &mdash; building programs and large-scale events that help young people find their voice and their community. He brings that same academic grounding in leadership development to Level Up Gloucester &mdash; decades of watching students grow into confident, engaged leaders, now aimed at kids just starting that journey.</p>
-                    <p>A father of two and a Dungeon Master for 25 years, Steve has run more campaigns around the kitchen table than he can count, and he's seen firsthand what a well-run game can teach: how to listen, how to problem-solve under pressure, and how to root for the person next to you. Level Up Gloucester grew out of that belief &mdash; that play, done with intention, is one of the most powerful tools we have for building leaders and community.</p>
-                    <a href="board-of-directors.html" class="link-secondary link-lg">Meet the full Board of Directors &rarr;</a>
-                </div>
-                <div class="founder-photos">
-                    <img src="images/founder-workshop.jpg" alt="Steve Rossi facilitating a tabletop gaming workshop with a group of laughing children">
-                    <img src="images/founder-steve.jpg" alt="Steve Rossi, Founder and Executive Director of Level Up Gloucester">
-                </div>
-            </div>
-        </section>
-
-        <!-- Visual Break with Provided Image as Background -->
-        <section id="impact" class="visual-break" style="background-image: url('images/impact.png'); background-size: cover; background-position: center; background-attachment: fixed;">
-            <div class="container visual-break-content">
-                <h2>Fostering Group Development &amp; Inclusion</h2>
-            </div>
-        </section>
-
-        <!-- Programs Section -->
         <section id="programs">
             <div class="container">
                 <h2>Our Programs</h2>
-                <div class="programs-grid">
-
+                <div class="card-grid">
                     <div class="program-card">
                         <h3>School Vacation Workshops</h3>
-                        <p>Full-day game workshops (9:00am&ndash;3:00pm) at the <strong>Gloucester Fraternity Club</strong> on school vacation and no-school days: <strong>February 17 &amp; 18</strong>, <strong>April 19</strong>, <strong>July 21 &amp; 22</strong>, <strong>August 18 &amp; 19</strong>, <strong>October 11</strong>, <strong>November 11</strong>, and <strong>December 29 &amp; 30</strong>. Plus early-release afternoons (12:30&ndash;3:30pm): Pok&eacute;mon Deck Build + Play, D&amp;D Quest Afternoon, and Paint &amp; Play. Ages 6&ndash;15.</p>
-                        <a href="register.html" class="btn">Register Now &rarr;</a>
+                        <p>Full and half days of games at the Gloucester Fraternity Club on school vacation and no-school days, for ages 6&ndash;15. The next dates are <strong>February 17 and 18, 2027</strong>.</p>
+                        <a href="/register.html" class="btn">Register &rarr;</a>
                     </div>
-
                     <div class="program-card">
-                        <h3>Pok&eacute;fest</h3>
-                        <p>Thank you to everyone who came out for our free, family-friendly Pok&eacute;mon TCG community event on <strong>Sunday, November 15, 2026</strong> at the Gloucester Fraternity Club &mdash; trading, battles, Learn to Play sessions, a Pikachu photo op, food, and local vendors. See you next time!</p>
-                        <a href="https://drive.google.com/drive/folders/1PwKYBqXJuP2Tiv_iYVg3OGTQzHg_GhDC" class="btn" target="_blank" rel="noopener noreferrer">See Event Photos &rarr;</a>
+                        <h3>Board Game Bonanza</h3>
+                        <p>A free monthly drop-in at the Sawyer Free Library for kids and their grown-ups, with friendly facilitators at the tables.</p>
+                        <a href="/programs.html#bonanza" class="btn">See details &rarr;</a>
                     </div>
-
                     <div class="program-card">
-                        <h3>Level Up Game Club (After-school)</h3>
-                        <p>Facilitated tabletop gaming sessions in the <strong>Cape Ann YMCA</strong>'s after-school program, focused on teamwork, sportsmanship, and leadership. Launching December 2026 at five elementary school sites across Gloucester and Rockport.</p>
-                        <a href="https://www.northshoreymca.org/childcare/cape-ann/" class="btn" target="_blank" rel="noopener noreferrer">Click to Learn More</a>
+                        <h3>After-School Game Club</h3>
+                        <p>Facilitated game sessions in the Cape Ann YMCA's after-school program, focused on teamwork, sportsmanship and leadership.</p>
+                        <a href="/programs.html#game-club" class="btn">See details &rarr;</a>
                     </div>
-
                     <div class="program-card">
-                        <h3>Board Game Bonanza at the Sawyer Free Library</h3>
-                        <p>A monthly drop-in game session for kids and their grown-ups at the <strong>Sawyer Free Library</strong>: board games, card games, and friendly facilitators. Free and open to Gloucester families.</p>
-                        <a href="https://www.sawyerfreelibrary.org/" class="btn" target="_blank" rel="noopener noreferrer">See the Library Calendar</a>
+                        <h3>Free Game Guides</h3>
+                        <p>Printable guides and phone-friendly Play Coaches for 12 popular games. See what each game teaches and how to coach it at home.</p>
+                        <a href="/game-guides.html" class="btn">Browse the guides &rarr;</a>
                     </div>
+                </div>
+                <a href="/programs.html" class="link-secondary">See all programs, including private D&amp;D, school partnerships and Junior Facilitators &rarr;</a>
+            </div>
+        </section>
 
-                    <div class="program-card">
-                        <h3>School Partnerships</h3>
-                        <p>Collaborative programs that bring tabletop gaming curriculum and life-skills development directly to local schools and organizations.</p>
-                    </div>
-
-                    <div class="program-card">
-                        <h3>Private D&amp;D &amp; Family Game Nights</h3>
-                        <p>Facilitated, private tabletop game sessions tailored for families, birthday groups, or small circles of friends at their preferred location.</p>
-                        <a href="mailto:Levelupgloucester@gmail.com" class="btn">Email for More Information</a>
-                        <a href="sample-schedules.html#private-dnd" class="link-secondary">See sample schedules &rarr;</a>
-                    </div>
-
-                    <div class="program-card">
-                        <h3>Game Guides</h3>
-                        <p>Free, printable guides for the grown-ups who play games with kids. See what a game is really teaching, and how to coach those skills at home, at every age. Our first guide covers <strong>Sorry!</strong>, with more coming soon.</p>
-                        <a href="game-guides.html" class="btn">Browse Game Guides &rarr;</a>
-                    </div>
-
-                    <div class="program-card">
-                        <h3>Junior Facilitator Program</h3>
-                        <p>A volunteer leadership role for high schoolers ages 15&ndash;18 (mature 15-year-olds welcome). Junior Facilitators train alongside our adult facilitators, mentor younger kids, and earn verified community service hours &mdash; plus a reference letter after three or more sessions.</p>
-                        <a href="mailto:Levelupgloucester@gmail.com" class="btn">Email to Apply</a>
-                    </div>
-
+        <section id="inclusion" class="bg-light">
+            <div class="container split even top">
+                <h2>Built for Every Kind of Player</h2>
+                <div>
+                    <p>Our sessions are designed with neurodivergent kids in mind from the start. Every session has fidgets, noise-reducing headphones and a quiet space kids can step into if they need a break, no explanation required.</p>
+                    <a href="/about.html#inclusion" class="link-secondary">How we support every player &rarr;</a>
                 </div>
             </div>
         </section>
 
-        <!-- Get Involved Section -->
-        <section id="get-involved" class="bg-light">
+        <section id="get-involved">
             <div class="container">
                 <h2>Get Involved</h2>
-                <div class="programs-grid">
-
-                    <div class="program-card">
-                        <h3>Donate</h3>
-                        <p>Every dollar buys games, trains facilitators, and keeps our community programs free. Level Up Inc. is a 501(c)(3) nonprofit, so your gift is tax-deductible to the extent allowed by law.</p>
-                        <a href="donate.html" class="btn">Give Now &rarr;</a>
-                    </div>
-
-                    <div class="program-card">
-                        <h3>Volunteer</h3>
-                        <p>Teach a game, run a table, or help at events. Adult volunteers complete a CORI/SORI background check and facilitator training. High schoolers can join our Junior Facilitator Program.</p>
-                        <a href="mailto:Levelupgloucester@gmail.com?subject=Volunteering%20with%20Level%20Up" class="btn">Email to Volunteer</a>
-                    </div>
-
-                    <div class="program-card">
-                        <h3>Partner or Sponsor</h3>
-                        <p>Local businesses can sponsor a program, a game library, or a community event, with recognition on our site and at events. Schools and youth organizations: let's talk about bringing Level Up to your kids.</p>
-                        <a href="mailto:Levelupgloucester@gmail.com?subject=Sponsoring%20Level%20Up" class="btn">Become a Partner</a>
-                    </div>
-
-                    <div class="program-card">
-                        <h3>Join Our Board</h3>
-                        <p>We're growing our Board of Directors. We're especially looking for people with finance or bookkeeping, education or school counseling, and fundraising experience, and for parents of kids in our programs.</p>
-                        <a href="mailto:Levelupgloucester@gmail.com?subject=Board%20interest" class="btn">Express Interest</a>
-                    </div>
-
+                <p class="prose">Donations buy games, train facilitators and keep our community programs free. You can also volunteer at a table, sponsor a program or join our board.</p>
+                <div class="actions">
+                    <a href="/donate.html" class="btn">Donate &rarr;</a>
+                    <a href="/get-involved.html" class="link-secondary">Volunteer, partner or join the board &rarr;</a>
                 </div>
-                <p style="margin-top:2rem;">With thanks to our partners and supporters: Cape Ann YMCA &middot; Sawyer Free Library &middot; Gloucester Fraternity Club &middot; Cummings Foundation</p>
+                <p style="margin:3rem 0 0;">With thanks to our partners and supporters: Cape Ann YMCA &middot; Sawyer Free Library &middot; Gloucester Fraternity Club &middot; Cummings Foundation</p>
             </div>
         </section>
-
-        <!-- Bottom Image Accent -->
-        <section style="padding: 0;">
-            <div style="width: 100%; height: 300px; background-image: url('images/accent.png'); background-size: cover; background-position: center;"></div>
-        </section>
-
     </main>
 
-    <!-- Footer -->
     <footer id="contact">
         <div class="container">
             <div class="footer-grid">
-
                 <div class="footer-col">
                     <h4>Level Up Gloucester</h4>
                     <p>Level Up Inc. is a 501(c)(3) nonprofit youth development organization. EIN 35-2976380.</p>
                     <p>Building leaders and community, one game at a time.</p>
                 </div>
-
                 <div class="footer-col">
                     <h4>Contact Us</h4>
-                    <a href="mailto:Levelupgloucester@gmail.com">Levelupgloucester@gmail.com</a>
+                    <a href="mailto:levelupgloucester@gmail.com">levelupgloucester@gmail.com</a>
                     <a href="tel:978-309-9001">978-309-9001</a>
-                    <a href="https://www.levelupgloucester.org/" target="_blank" rel="noopener noreferrer">www.levelupgloucester.org</a>
+                    <p><mark class="todo">[Mailing address to be confirmed]</mark></p>
                 </div>
-
                 <div class="footer-col">
-                    <h4>Connect</h4>
-                    <p>Follow our journey and join the community.</p>
+                    <h4>Explore</h4>
+                    <a href="/board-of-directors.html">Board of Directors</a>
+                    <a href="/game-guides.html">Free Game Guides</a>
+                    <a href="/privacy.html">Privacy Policy</a>
                     <div class="social-links">
-                        <a href="https://www.facebook.com/LevelupGloucester" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                            <i class="fa-brands fa-facebook-f"></i>
-                        </a>
-                        <a href="https://www.instagram.com/levelupgloucester/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                            <i class="fa-brands fa-instagram"></i>
-                        </a>
+                        <a href="https://www.facebook.com/LevelupGloucester" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M14 8.5V6.8c0-.8.5-1 .9-1H17V2h-3c-3.3 0-4.5 2.2-4.5 4.300v2.2H7V12h2.500v10H14V12h2.700l.5-3.500H14z"/></svg></a>
+                        <a href="https://www.instagram.com/levelupgloucester/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
                     </div>
                 </div>
-
             </div>
-
             <div class="footer-bottom">
-                <p>&copy; Level Up Gloucester. All rights reserved.</p>
+                <p>&copy; Level Up Inc. All rights reserved.</p>
             </div>
         </div>
     </footer>
-
 </body>
 </html>

@@ -1,0 +1,36 @@
+/* Header, menu and footer for every page. The markup comes from
+   scripts/site-shell.mjs. Loaded last so it wins over older inline styles. */
+.header-inner { gap: 2rem; }
+nav[aria-label="Main"] { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; justify-content: flex-end; }
+nav[aria-label="Main"] a { font-family: 'Lato', sans-serif; font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.4rem 0; border-bottom: 2px solid transparent; }
+nav[aria-label="Main"] a::after { display: none; }
+nav[aria-label="Main"] a:hover, nav[aria-label="Main"] a[aria-current] { color: #226e93; border-bottom-color: #226e93; }
+a:focus-visible, button:focus-visible, .btn:focus-visible { outline: 3px solid #226e93; outline-offset: 3px; }
+
+footer .footer-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4rem; margin-bottom: 4rem; }
+footer .footer-col h4 { color: #fff; font-size: 1.25rem; margin-bottom: 1.5rem; }
+footer .footer-col p, footer .footer-col a { color: #b5b5b5; font-size: 1rem; margin-bottom: 0.75rem; display: block; opacity: 1; overflow-wrap: anywhere; }
+footer .footer-col a:hover { color: #fff; }
+footer .social-links { display: flex; gap: 1.5rem; margin-top: 1rem; }
+footer .footer-bottom { border-top: 1px solid rgba(140, 140, 140, 0.2); padding-top: 2rem; text-align: center; }
+footer .footer-bottom p { color: #b5b5b5; font-size: 0.875rem; margin: 0; opacity: 1; }
+.todo { background: #ffe58a; color: #212121; padding: 0.1rem 0.4rem; font-weight: 700; }
+
+@media (max-width: 992px) {
+    /* The menu wraps under the logo and scrolls away with the page. */
+    html { scroll-padding-top: 1rem; }
+    body { padding-top: 0; }
+    header:has(> .header-inner) { position: static; height: auto; padding: 0.75rem 0; }
+    .header-inner { flex-direction: column; gap: 0.5rem; }
+    nav[aria-label="Main"] { justify-content: center; gap: 0 1.5rem; }
+    nav[aria-label="Main"] a { padding: 0.6rem 0; font-size: 0.9rem; }
+}
+@media (max-width: 768px) {
+    footer .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    header .logo img { height: 64px !important; }
+    nav[aria-label="Main"] { gap: 0 1.1rem; }
+    nav[aria-label="Main"] a { font-size: 0.8rem; letter-spacing: 0.02em; padding: 0.55rem 0; }
+}
+@media print {
+    body { padding-top: 0; }
+}

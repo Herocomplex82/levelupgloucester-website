@@ -1,0 +1,69 @@
+/* Layouts for the main content pages. Tokens and base styles are in site.css. */
+section { padding: clamp(3rem, 7vw, 5.5rem) 0; }
+h2 { margin-bottom: 2rem; font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+main p a:not(.btn), main li a:not(.btn), main dd a { color: var(--color-blue); text-decoration: underline; text-underline-offset: 3px; }
+.lead { font-size: 1.35rem; font-weight: 300; color: var(--color-blue); max-width: 60ch; }
+.prose { max-width: 760px; }
+.prose ul { margin: 0 0 1.5rem 1.25rem; font-size: 1.125rem; }
+.prose li { margin-bottom: 0.6rem; }
+.prose h3 { margin-top: 2rem; }
+.page-intro { background: var(--color-bg-light); border-bottom: 1px solid rgba(140, 140, 140, 0.2); }
+.page-intro h1 { max-width: 20ch; font-size: clamp(2.25rem, 5vw, 3.5rem); }
+.page-intro .lead { margin-bottom: 0; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.actions .link-secondary { margin-top: 0; }
+
+.split { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.split.even { grid-template-columns: 1fr 1fr; }
+.split.top { align-items: start; }
+.split > img, .split figure img { width: 100%; }
+.framed { box-shadow: -16px -16px 0 -14px var(--color-gray); }
+
+.card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.program-card .btn, .program-card .link-secondary { align-self: flex-start; margin-top: 1.5rem; padding: 0.85rem 2rem; }
+.program-card .link-secondary { padding: 0; }
+.program-card h3 { margin-bottom: 1rem; }
+
+/* Programs page: one ruled row per program, name on the left. */
+.program-row { display: grid; grid-template-columns: 4fr 8fr; gap: clamp(1rem, 4vw, 4rem); padding: 3rem 0; border-top: 1px solid rgba(140, 140, 140, 0.3); }
+.program-row:last-child { border-bottom: 1px solid rgba(140, 140, 140, 0.3); }
+.program-row h2 { font-size: 1.75rem; padding: 0; margin-bottom: 0.75rem; }
+.program-row h2::after { display: none; }
+.program-row dl { font-size: 1rem; }
+.program-row dt { font-weight: 700; color: var(--color-blue); }
+.program-row dd { margin-bottom: 0.75rem; }
+
+.values { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 2rem; list-style: none; border-top: 4px solid var(--color-blue); padding-top: 2rem; }
+.values li { font-weight: 900; text-transform: uppercase; letter-spacing: 0.05em; }
+
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
+.quotes blockquote { font-size: 1.35rem; font-weight: 300; line-height: 1.5; border-left: 4px solid var(--color-blue); padding-left: 1.5rem; }
+.quotes cite { display: block; margin-top: 0.75rem; font-size: 1rem; font-style: normal; font-weight: 700; }
+
+.facts { border-top: 1px solid rgba(140, 140, 140, 0.3); }
+.facts div { display: grid; grid-template-columns: 12rem 1fr; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(140, 140, 140, 0.3); }
+.facts dt { font-weight: 700; }
+.facts dd { overflow-wrap: anywhere; }
+
+.gift { display: grid; grid-template-columns: 8rem 1fr; gap: 1.5rem; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid rgba(140, 140, 140, 0.3); }
+.gift strong { font-size: 2.5rem; font-weight: 900; line-height: 1; color: var(--color-blue); }
+.gift p { margin: 0; }
+.form-panel { background: var(--color-white); border: 1px solid rgba(140, 140, 140, 0.3); border-top: 4px solid var(--color-blue); padding: clamp(1.5rem, 4vw, 2.5rem); }
+.fine { font-size: 0.95rem; }
+
+@media (max-width: 992px) {
+    .split, .split.even { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 768px) {
+    .card-grid, .quotes, .program-row { grid-template-columns: 1fr; }
+    .program-row { padding: 2rem 0; }
+    .program-card { padding: 2rem; }
+    .values { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .values li { font-size: 0.85rem; }
+    .gift { grid-template-columns: 5.5rem 1fr; gap: 1rem; }
+    .facts div { grid-template-columns: 1fr; gap: 0.25rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+}

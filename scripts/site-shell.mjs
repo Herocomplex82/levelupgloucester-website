@@ -36,6 +36,10 @@ const INSTAGRAM_ICON =
 
 const addressHtml = () => MAILING_ADDRESS ?? `<mark class="todo">[${ADDRESS_MARKER}]</mark>`;
 
+// Visit counting stays off pages a parent signs for photos on. Play Coach, raffle and admin pages have no shell.
+const ANALYTICS_TAG = `    <script src="/assets/analytics.js" defer></script>\n`;
+const NO_ANALYTICS = ["photo-release.html"];
+
 export function pageUrl(file) {
   return file === "index.html" ? `${SITE_URL}/` : `${SITE_URL}/${file.replace(/\.html$/, "")}`;
 }
@@ -94,9 +98,11 @@ function footerHtml() {
 export function applyShell(file, html) {
   if (!html.includes('<footer id="contact">')) return html;
   const canonical = file === "404.html" ? "" : `    <link rel="canonical" href="${pageUrl(file)}">\n`;
+  const analytics = NO_ANALYTICS.includes(file) ? "" : ANALYTICS_TAG;
   return html
+    .replace(/ *<script src="\/assets\/analytics\.js"[^>]*><\/script>\n/g, "")
     .replace(/ *<link rel="(?:canonical"|stylesheet" href="\/assets\/shell\.css")[^>]*>\n/g, "")
-    .replace(/<\/head>/, () => `${canonical}    <link rel="stylesheet" href="/assets/shell.css">\n</head>`)
+    .replace(/<\/head>/, () => `${canonical}    <link rel="stylesheet" href="/assets/shell.css">\n${analytics}</head>`)
     .replace(/<header>[\s\S]*?<\/header>/, () => headerHtml(file))
     .replace(/<footer id="contact">[\s\S]*?<\/footer>/, footerHtml)
     .replace(/<!--address-->[\s\S]*?<!--\/address-->/g, () => `<!--address-->${addressHtml()}<!--/address-->`);

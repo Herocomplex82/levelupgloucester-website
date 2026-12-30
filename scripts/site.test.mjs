@@ -41,3 +41,63 @@ test("main pages carry enough content to stand alone", () => {
     assert.ok(words >= 120, `${file}: ${words} words`);
   }
 });
+
+// --- Google Analytics ---------------------------------------------------
+const { runInNewContext } = await import("node:vm");
+const { readFileSync: readText, readdirSync: listDir } = await import("node:fs");
+const ANALYTICS_TAG = '<script src="/assets/analytics.js" defer></script>';
+
+function runAnalytics(url, { referrer = "", stored = {} } = {}) {
+  const scripts = [];
+  const window = {};
+  const context = {
+    window,
+    location: new URL(url),
+    URL,
+    URLSearchParams,
+    Date,
+    document: { referrer, createElement: () => ({}), head: { append: (node) => scripts.push(node) } },
+    sessionStorage: { getItem: (key) => stored[key] ?? null, setItem: (key, value) => { stored[key] = value; } },
+  };
+  runInNewContext(readText("assets/analytics.js", "utf8"), context);
+  const calls = Array.from(window.dataLayer ?? [], (args) => JSON.parse(JSON.stringify([...args])));
+  return { scripts, calls, sent: JSON.stringify(calls), events: calls.filter(([kind]) => kind === "event").map(([, name]) => name) };
+}
+
+test("analytics loads only on the live site", () => {
+  assert.equal(runAnalytics("http://127.0.0.1:8799/").scripts.length, 0);
+  assert.equal(runAnalytics("https://abc.levelup-website-dyf.pages.dev/").scripts.length, 0);
+  assert.equal(runAnalytics("https://www.levelupgloucester.org/").scripts.length, 1);
+});
+
+test("analytics never sends checkout ids or other query text, and keeps campaign labels", () => {
+  const page = runAnalytics("https://www.levelupgloucester.org/donate-success?session_id=cs_live_SECRET&email=a@b.c&utm_source=flyer#x", {
+    referrer: "https://www.levelupgloucester.org/register-success?session_id=cs_live_OTHER",
+  });
+  assert.doesNotMatch(page.sent, /SECRET|OTHER|session_id|a@b\.c/);
+  assert.match(page.sent, /donate-success\?utm_source=flyer/);
+});
+
+test("analytics keeps advertising features off", () => {
+  const { sent } = runAnalytics("https://www.levelupgloucester.org/");
+  for (const setting of ['"ad_storage":"denied"', '"ad_user_data":"denied"', '"ad_personalization":"denied"', '"allow_google_signals":false', '"allow_ad_personalization_signals":false']) {
+    assert.ok(sent.includes(setting), setting);
+  }
+});
+
+test("a finished donation or registration counts once, and only after checkout", () => {
+  const stored = {};
+  const url = "https://www.levelupgloucester.org/donate-success?session_id=cs_1";
+  assert.deepEqual(runAnalytics(url, { stored }).events, ["donation_complete"]);
+  assert.deepEqual(runAnalytics(url, { stored }).events, []);
+  assert.deepEqual(runAnalytics("https://www.levelupgloucester.org/register-success.html?session_id=cs_2").events, ["registration_complete"]);
+  assert.deepEqual(runAnalytics("https://www.levelupgloucester.org/donate-success").events, []);
+});
+
+test("analytics stays off Play Coach, photo release, raffle and admin pages", () => {
+  const tagged = listDir(".").filter((file) => file.endsWith(".html") && readText(file, "utf8").includes("analytics.js"));
+  assert.deepEqual(tagged.filter((file) => /play-coach|photo-release|raffle|admin/.test(file)), []);
+  for (const file of ["index.html", "register.html", "donate.html", "register-success.html", "donate-success.html"]) {
+    assert.equal(readText(file, "utf8").split(ANALYTICS_TAG).length, 2, file);
+  }
+});

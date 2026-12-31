@@ -68,6 +68,8 @@ test("analytics loads only on the live site", () => {
   assert.equal(runAnalytics("http://127.0.0.1:8799/").scripts.length, 0);
   assert.equal(runAnalytics("https://abc.levelup-website-dyf.pages.dev/").scripts.length, 0);
   assert.equal(runAnalytics("https://www.levelupgloucester.org/").scripts.length, 1);
+  // Copied from the "Measurement ID" field of our own web stream in Google Analytics.
+  assert.match(runAnalytics("https://www.levelupgloucester.org/").scripts[0].src, /id=G-LXN9KE95VG$/);
 });
 
 test("analytics never sends checkout ids or other query text, and keeps campaign labels", () => {

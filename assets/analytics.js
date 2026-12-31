@@ -8,7 +8,7 @@
 //   Google ads, so Google Ads can count the donation or registration that followed;
 //   ad personalization and Google signals stay off for everyone
 (function () {
-  const MEASUREMENT_ID = "G-K83D5QED08";
+  const MEASUREMENT_ID = "G-LXN9KE95VG";
   const LIVE_HOSTS = ["www.levelupgloucester.org", "levelupgloucester.org"];
   const COMPLETIONS = { "/donate-success": "donation_complete", "/register-success": "registration_complete" };
   const AD_CLICK_LABELS = ["gclid", "gbraid", "wbraid"];

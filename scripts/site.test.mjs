@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { test } from "node:test";
-import { applyShell } from "./site-shell.mjs";
+import { applyShell, ORG_EMAIL_HTML } from "./site-shell.mjs";
 
 const pages = readdirSync(".").filter((file) => file.endsWith(".html"));
 const html = Object.fromEntries(pages.map((file) => [file, readFileSync(file, "utf8").replace(/\r\n/g, "\n")]));
@@ -100,4 +100,10 @@ test("analytics stays off Play Coach, photo release, raffle and admin pages", ()
   for (const file of ["index.html", "register.html", "donate.html", "register-success.html", "donate-success.html"]) {
     assert.equal(readText(file, "utf8").split(ANALYTICS_TAG).length, 2, file);
   }
+});
+
+test("the organization's own email is readable without JavaScript in every footer and on Contact and About", () => {
+  const visible = (text) => text.split(ORG_EMAIL_HTML).length - 1;
+  for (const file of withShell) assert.ok(visible(html[file]) >= 1, `${file}: footer`);
+  for (const file of ["contact.html", "about.html"]) assert.equal(visible(html[file]), 2, file);
 });

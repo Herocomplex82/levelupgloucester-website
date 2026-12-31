@@ -17,6 +17,11 @@ export const ADDRESS_MARKER = "Mailing address to be confirmed";
 
 const EMAIL = "levelupgloucester@gmail.com";
 
+// The address on the organization's own domain. email_off keeps Cloudflare from hiding it from
+// visitors without JavaScript, including Google's nonprofit reviewers.
+const ORG_EMAIL = "info@levelupinc.org";
+export const ORG_EMAIL_HTML = `<!--email_off--><a href="mailto:${ORG_EMAIL}">${ORG_EMAIL}</a><!--/email_off-->`;
+
 const NAV = [
   ["about.html", "About"],
   ["programs.html", "Programs"],
@@ -67,7 +72,7 @@ function footerHtml() {
                 <div class="footer-col">
                     <h4>Level Up Gloucester</h4>
                     <p>Level Up Inc. is a 501(c)(3) nonprofit youth development organization. EIN 35-2976380.</p>
-                    <p>Level Up Inc. also owns and uses the domain levelupinc.org.</p>
+                    <p>Level Up Inc. also owns and uses the domain levelupinc.org. Official email: ${ORG_EMAIL_HTML}</p>
                     <p>Building leaders and community, one game at a time.</p>
                 </div>
                 <div class="footer-col">

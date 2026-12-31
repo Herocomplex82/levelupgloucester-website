@@ -78,11 +78,49 @@ test("analytics never sends checkout ids or other query text, and keeps campaign
   assert.match(page.sent, /donate-success\?utm_source=flyer/);
 });
 
-test("analytics keeps advertising features off", () => {
-  const { sent } = runAnalytics("https://www.levelupgloucester.org/");
-  for (const setting of ['"ad_storage":"denied"', '"ad_user_data":"denied"', '"ad_personalization":"denied"', '"allow_google_signals":false', '"allow_ad_personalization_signals":false']) {
-    assert.ok(sent.includes(setting), setting);
+const AD_CLICK_URL = "https://www.levelupgloucester.org/register?gclid=CLICK1&utm_source=google&email=a@b.c";
+const consentOf = ({ calls }) => calls.find(([kind]) => kind === "consent")[2];
+
+test("visitors who did not come from our Google ads get no advertising permissions", () => {
+  for (const url of ["https://www.levelupgloucester.org/", "https://www.levelupgloucester.org/?gclid=", "https://www.levelupgloucester.org/?utm_source=google"]) {
+    const stored = {};
+    assert.deepEqual(consentOf(runAnalytics(url, { stored })), { analytics_storage: "granted", ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied" }, url);
+    assert.deepEqual(stored, {}, url);
   }
+});
+
+test("an ad click is measured from landing until the visitor is back from checkout", () => {
+  for (const label of ["gclid", "gbraid", "wbraid"]) {
+    const stored = {};
+    const landing = runAnalytics(`https://www.levelupgloucester.org/register?${label}=CLICK1`, { stored });
+    assert.match(landing.sent, new RegExp(`register\\?${label}=CLICK1`));
+    const done = runAnalytics("https://www.levelupgloucester.org/register-success?session_id=cs_live_SECRET", { stored });
+    for (const page of [landing, done]) {
+      assert.equal(consentOf(page).ad_storage, "granted", label);
+      assert.equal(consentOf(page).ad_user_data, "granted", label);
+    }
+    assert.deepEqual(done.events, ["registration_complete"]);
+    assert.doesNotMatch(done.sent, /SECRET|session_id/);
+    assert.doesNotMatch(JSON.stringify(stored), /CLICK1/);
+  }
+});
+
+test("ad personalization and Google signals stay off, even after an ad click", () => {
+  for (const url of ["https://www.levelupgloucester.org/", AD_CLICK_URL]) {
+    const { sent } = runAnalytics(url);
+    for (const setting of ['"ad_personalization":"denied"', '"allow_google_signals":false', '"allow_ad_personalization_signals":false']) {
+      assert.ok(sent.includes(setting), `${url}: ${setting}`);
+    }
+    assert.doesNotMatch(sent, /a@b\.c/);
+  }
+});
+
+test("the privacy policy describes ad-click cookies and no longer denies having any", () => {
+  const policy = readText("privacy.html", "utf8");
+  assert.doesNotMatch(policy, /no advertising cookies|keep its advertising features off/);
+  assert.match(policy, /Google ads/);
+  assert.match(policy, /90 days/);
+  assert.match(policy, /myadcenter\.google\.com/);
 });
 
 test("a finished donation or registration counts once, and only after checkout", () => {

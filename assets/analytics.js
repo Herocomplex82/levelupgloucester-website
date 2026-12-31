@@ -2,21 +2,35 @@
 // Privacy rules (privacy.html describes them, so change both together):
 // - runs only on the live site, never on previews
 // - page addresses go out without their query string, so checkout ids never leave;
-//   only utm_ campaign labels are kept
-// - no form contents, and advertising features stay off
+//   only utm_ campaign labels and Google's ad-click labels are kept
+// - no form contents
+// - ad measurement is on only for a visit that began with a click on one of our
+//   Google ads, so Google Ads can count the donation or registration that followed;
+//   ad personalization and Google signals stay off for everyone
 (function () {
   const MEASUREMENT_ID = "G-K83D5QED08";
   const LIVE_HOSTS = ["www.levelupgloucester.org", "levelupgloucester.org"];
   const COMPLETIONS = { "/donate-success": "donation_complete", "/register-success": "registration_complete" };
+  const AD_CLICK_LABELS = ["gclid", "gbraid", "wbraid"];
+  const AD_VISIT_KEY = "from_google_ad";
 
   if (!LIVE_HOSTS.includes(location.hostname)) return;
 
   function cleanUrl(address) {
     if (!address) return "";
     const url = new URL(address);
-    const campaign = new URLSearchParams([...url.searchParams].filter(([name]) => name.startsWith("utm_")));
+    const campaign = new URLSearchParams([...url.searchParams].filter(([name]) => name.startsWith("utm_") || AD_CLICK_LABELS.includes(name)));
     return url.origin + url.pathname + (campaign.size ? `?${campaign}` : "");
   }
+
+  // Remembered for this tab only, because Stripe's return address has no ad-click label.
+  function isAdVisit() {
+    const query = new URLSearchParams(location.search);
+    if (AD_CLICK_LABELS.some((label) => query.get(label))) sessionStorage.setItem(AD_VISIT_KEY, "yes");
+    return sessionStorage.getItem(AD_VISIT_KEY) === "yes";
+  }
+
+  const adMeasurement = isAdVisit() ? "granted" : "denied";
 
   window.dataLayer = window.dataLayer || [];
   function gtag() {
@@ -25,8 +39,8 @@
 
   gtag("consent", "default", {
     analytics_storage: "granted",
-    ad_storage: "denied",
-    ad_user_data: "denied",
+    ad_storage: adMeasurement,
+    ad_user_data: adMeasurement,
     ad_personalization: "denied",
   });
   gtag("js", new Date());
